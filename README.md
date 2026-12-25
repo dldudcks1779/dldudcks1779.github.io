@@ -1,17 +1,24 @@
-# 이영찬의 포트폴리오
+# 이영찬 이력서 및 포트폴리오
 
-[홈페이지](https://dldudcks1779.github.io/) · [전체 이력](https://dldudcks1779.github.io/history.html) · [GitHub 프로필](https://github.com/dldudcks1779)
+[이력서](https://dldudcks1779.github.io/) · [전체 이력](https://dldudcks1779.github.io/history.html) · [이력서 PDF](https://dldudcks1779.github.io/resume.pdf) · [GitHub 프로필](https://github.com/dldudcks1779)
 
-AI와 소프트웨어를 가르치며 진행한 강의, 멘토링, 개발 프로젝트와 연구를 기록합니다.
+경력과 개발 프로젝트, 강의·멘토링, 연구 논문, 수상·수료, 행사·봉사 이력을 정리한 개인 사이트입니다. 정적 HTML과 CSS, JavaScript로 구성되며 GitHub Pages에서 제공합니다.
 
-## 기록 추가하기
+## 기록 관리
 
-- 강의, 멘토링·심사, 논문, 경력과 학력은 [이력 데이터](assets/history.js)에 최신순으로 입력합니다. 홈페이지의 최근 강의 세 건은 이 목록을 사용합니다.
-- [상세 페이지](assets/archive.js)에서 개발 프로젝트의 설명과 링크를 관리합니다. 활동과 연도 필터, 검색어는 주소에 남아 있어 결과를 그대로 공유할 수 있습니다.
-- 새 분야를 소개할 때는 [첫 화면](index.html)의 주요 활동과 [전체 이력](history.html)의 분야 메뉴를 함께 확인합니다.
+| 파일 | 내용 |
+| --- | --- |
+| [이력](assets/history.js) | 연락처, 경력, 강의, 멘토링·심사, 학술지 논문 |
+| [프로젝트](assets/projects.js) | 프로젝트별 작업 내용, 소스 코드와 배포 링크 |
+| [활동](assets/activities.js) | 학술대회 논문, 수상·선발, 교육 수료, 행사와 봉사 |
+| [메인](assets/site.js) | 공통 이력 표시와 대표 활동 선정 |
+| [전체 이력](assets/archive.js) | 분야, 검색어, 활동 구분과 연도별 필터 |
+| [디자인 기준](DESIGN.md) | 웹과 인쇄용 문서의 정보 구성 및 표현 원칙 |
 
-HTML, CSS, JavaScript만 사용하며 별도 빌드 없이 GitHub Pages에서 제공합니다. 개인정보가 담긴 이력서 원본은 저장소에 포함하지 않습니다.
+분야별 기록은 최근 순으로 정리합니다. 상세 페이지에서 검색하고 필터를 선택하면 해당 결과의 URL을 공유할 수 있습니다.
+
+웹 데이터와 다운로드용 PDF는 별도로 관리합니다. 이력을 갱신한 뒤에는 공개용 PDF도 갱신하고, 첫 화면과 전체 이력에서 다운로드 결과를 확인합니다. 증빙 자료와 개인 문서 원본은 저장소에 올리지 않습니다.
 
 ## 글꼴
 
-[Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)과 이 사이트에서 쓰는 문자만 추린 YC Text를 사용합니다. 두 글꼴에는 [SIL 오픈 폰트 라이선스 1.1](assets/fonts/OFL.txt)이 적용됩니다.
+[Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)와 사이트에서 쓰는 문자를 추린 YC Text를 사용합니다. 두 글꼴에는 [SIL 오픈 폰트 라이선스 1.1](assets/fonts/OFL.txt)이 적용됩니다.

@@ -1,5 +1,7 @@
 # Local source documents and browser logs
+/1. 이력/
 *.pdf
+!/resume.pdf
 *.log
 .DS_Store
 Thumbs.db

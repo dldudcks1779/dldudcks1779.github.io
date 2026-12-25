@@ -15,42 +15,22 @@ window.PORTFOLIO = {
       "note": ""
     },
     {
-      "date": "2023.03 – 현재",
+      "date": "2022.09 – 현재",
       "org": "(주)생각을코딩하다",
-      "title": "대표이사",
-      "note": "AI 교육 및 개발 기업"
+      "title": "대표",
+      "note": "AI 교육 및 소프트웨어 개발"
     },
     {
       "date": "2022.06 – 현재",
       "org": "아롯",
       "title": "대표",
-      "note": "IoT를 만드는 예술가"
+      "note": "IoT 기기 제작 및 콘텐츠 기획"
     },
     {
       "date": "2021.01 – 현재",
       "org": "네이버",
-      "title": "프로그래머 인플루언서 및 eXpert IT 개발·외주 전문가",
-      "note": ""
-    }
-  ],
-  "education": [
-    {
-      "date": "2020.03 – 2024.08",
-      "org": "대구가톨릭대학교",
-      "title": "컴퓨터소프트웨어학전공 석사",
-      "note": "졸업"
-    },
-    {
-      "date": "2014.03 – 2020.02",
-      "org": "대구가톨릭대학교",
-      "title": "컴퓨터공학전공 학사",
-      "note": "졸업"
-    },
-    {
-      "date": "2011.03 – 2014.02",
-      "org": "대구동부고등학교",
-      "title": "졸업",
-      "note": ""
+      "title": "프로그래머 인플루언서",
+      "note": "eXpert IT 개발·외주 전문가"
     }
   ],
   "lectures": [
@@ -99,13 +79,13 @@ window.PORTFOLIO = {
     {
       "date": "2026.07",
       "org": "대구가톨릭대학교 인공지능부트캠프사업단",
-      "title": "MLOps+클라우드 비상(고급) 과정 PBL 교육",
+      "title": "MLOps+클라우드 비상(고급) 과정 PBL",
       "url": "https://blog.naver.com/dldudcks1779/224440215823"
     },
     {
       "date": "2026.07",
       "org": "대구동부고등학교",
-      "title": "Python을 이용한 영상 처리 및 인공지능 기초",
+      "title": "Python을 이용한 영상 처리 및 인공지능",
       "url": "https://blog.naver.com/dldudcks1779/224441339881"
     },
     {
@@ -171,7 +151,7 @@ window.PORTFOLIO = {
     {
       "date": "2025.03 – 2025.04",
       "org": "대구가톨릭대학교 SW전문인재양성사업단",
-      "title": "풀스택 개발자 양성과정 6기 개인 프로젝트 - Spring Boot를 이용한 중고 거래 플랫폼 만들기",
+      "title": "풀스택 개발자 양성과정 6기 개인 프로젝트 - Spring Boot를 이용한 중고거래 플랫폼 만들기",
       "url": "https://blog.naver.com/dldudcks1779/223892384311"
     },
     {
@@ -261,7 +241,7 @@ window.PORTFOLIO = {
     {
       "date": "2024.04 – 2024.10",
       "org": "진량고등학교",
-      "title": "Python을 이용한 인공지능 기초",
+      "title": "Python을 이용한 영상 처리 및 인공지능 기초",
       "url": "https://blog.naver.com/dldudcks1779/223625687497"
     },
     {
@@ -564,7 +544,7 @@ window.PORTFOLIO = {
       "kind": "멘토링"
     },
     {
-      "date": "2025.05 – 2025.06",
+      "date": "2025.06 – 2025.07",
       "org": "국제e-모빌리티엑스포 조직위원회, 세계EV협의회",
       "title": "제4회 국제 대학생 EV 자율주행 경진대회",
       "url": "https://blog.naver.com/dldudcks1779/223942090981",
@@ -652,24 +632,28 @@ window.PORTFOLIO = {
     {
       "date": "2024",
       "org": "Applied Sciences",
+      "role": "제1저자",
       "title": "GLBRF: Group-Based Lightweight Human Behavior Recognition Framework in Video Camera",
       "url": "https://doi.org/10.3390/app14062424"
     },
     {
       "date": "2021",
       "org": "Multimedia Tools and Applications",
+      "role": "공동저자",
       "title": "Network virtualization for real-time processing of object detection using deep learning",
       "url": "https://doi.org/10.1007/s11042-020-09603-0"
     },
     {
       "date": "2020",
       "org": "Journal of Platform Technology (JPT)",
+      "role": "공동저자",
       "title": "공공 WiFi 지역을 경유하는 경로 찾기 시스템 구현",
       "url": "https://doi.org/10.23023/JPT.2020.8.2.010"
     },
     {
       "date": "2019",
       "org": "Journal of Internet Computing and Services (JICS)",
+      "role": "제1저자",
       "title": "사물인터넷을 위한 신경망 기반의 지능형 액세스 포인트 시스템의 구현",
       "url": "https://doi.org/10.7472/jksii.2019.20.5.95"
     }
