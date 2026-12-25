@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" fill="none" stroke="#205946" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="p" patternUnits="userSpaceOnUse" width="9" height="9"><circle cx="1" cy="1" r=".62" fill="#90b39e" stroke="none"/></pattern>
+    <g id="tyre">
+      <path d="M-6 -20L7 -24C28 -28 34 10 15 19L2 23" fill="#51866e"/>
+      <path d="M-2 -20L9 -23M4 -18L15 -21M10 -14L21 -17M14 -8L25 -11M16 -2L26 -5M17 5L27 2M15 12L25 9M11 18L22 15"/>
+      <ellipse rx="17.5" ry="22.5" transform="rotate(-15)" fill="#25664f"/>
+      <ellipse rx="12" ry="16" transform="rotate(-15)" fill="#eef5e9"/>
+      <ellipse rx="6" ry="8" transform="rotate(-15)" fill="#91bba6"/>
+      <circle r="2" fill="#16533d"/>
+    </g>
+  </defs>
+  <path fill="url(#p)" stroke="none" d="M18 30h284v128H18z"/>
+  <g stroke-width="1" stroke="#719985" stroke-dasharray="4 5">
+    <path d="M35 148l213-62M148 173l140-43M125 170L39 112M226 21v144M160 12v143"/>
+    <path d="M135 54L42 23v51l93-12M42 23l-15 8v51l15-8"/>
+  </g>
+  <path d="M61 126l101 44 109-34-102-43z" fill="#bfd7c6" stroke="none"/>
+  <use href="#tyre" x="207" y="101"/>
+  <use href="#tyre" x="98" y="121"/>
+  <path d="M88 99l100-32 57 33-2 19-102 31-53-29z" fill="#95bba6"/>
+  <path d="M88 99l53 31 104-30-56-34z" fill="#fafaf0"/>
+  <path d="M141 130v20M91 109l44 25M95 117l15 9M120 131l14 8"/>
+  <path d="M99 98V82l88-25 44 24v16l-89 26z" fill="#d6e9da"/>
+  <path d="M99 82l43 24 89-25-44-24zM142 106v17M149 112l74-22"/>
+  <path d="M91 78l94-27 53 28v4l-96 29-51-29z" fill="#fcfcf4"/>
+  <path d="M91 78l51 29 96-28M142 107v5M108 78l22 12m-14-15l22 12m-14-15l22 12" stroke-width="1.35"/>
+  <use href="#tyre" x="161" y="136"/>
+  <use href="#tyre" x="227" y="116"/>
+  <path d="M149 76V48l17 8v27l-8 2z" fill="#669f82"/>
+  <path d="M133 45l13-5 33 14v14l-13 5-33-14z" fill="#f5fbf2"/>
+  <path d="M133 45l33 14v14l-33-14z" fill="#285b49"/>
+  <path d="M166 59l13-5"/>
+  <g fill="#eff9e7" stroke="none"><ellipse cx="140" cy="55" rx="3" ry="3.6"/><ellipse cx="158" cy="62" rx="3" ry="3.6"/></g>
+  <path d="M178 63v11c0 6 27 6 27 0V63" fill="#84ae99"/>
+  <ellipse cx="191.5" cy="63" rx="13.5" ry="5.2" fill="#f5fbf2"/>
+  <path d="M215 76V35M215 37v-7" stroke-width="2.7"/>
+  <path d="M59 35h-6v9m0 12v9h6m17-30h6v9m0 12v9h-6M228 30h30l12 12m-45 20h32l13-13" stroke-width="1.35"/>
+  <circle cx="271" cy="45.5" r="3.5" fill="#f7faf4"/>
+</svg>

@@ -1,10 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8">
-    <title>LeeYoungChan Portfolio</title>
-  </head>
-  <body>
-    <h1>LeeYoungChan Portfolio</h1>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이영찬 — AI 교육과 소프트웨어 개발</title>
+  <meta name="description" content="생각을코딩하다 대표 이영찬입니다. AI와 소프트웨어 강의, 직접 만든 노트북과 문서 편집기, 컴퓨터 비전 연구를 소개합니다.">
+  <meta name="theme-color" content="#fbfbf6">
+  <meta property="og:title" content="이영찬 — AI 교육과 소프트웨어 개발">
+  <meta property="og:description" content="강의실에서 나눈 이야기와 직접 만든 소프트웨어, 하드웨어, 연구 기록을 모았습니다.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://dldudcks1779.github.io/">
+  <meta property="og:image" content="https://dldudcks1779.github.io/assets/youngchan.jpg">
+  <meta property="og:image:alt" content="이영찬">
+  <link rel="canonical" href="https://dldudcks1779.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/yc.svg">
+  <link rel="preload" href="assets/fonts/intro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/history.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="wrap mast">
+    <a class="logo" href="./" aria-label="이영찬 홈"><img src="assets/yc.svg" width="50" height="38" alt=""></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#top" aria-current="page">소개</a>
+      <a href="#work">주요 활동</a>
+      <a href="history.html">전체 이력</a>
+      <a class="outside" href="https://github.com/dldudcks1779">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="identity">
+        <h1 id="name">이영찬 <span lang="en" translate="no">Young Chan Lee</span></h1>
+        <p class="roles">생각을코딩하다 대표이사 <span>·</span> 모두의연구소 강사</p>
+      </div>
+      <div class="portrait">
+        <img src="assets/youngchan.jpg" width="413" height="531" fetchpriority="high" alt="이영찬 프로필 사진">
+      </div>
+      <p class="intro-copy">대학과 기업에서 AI와 소프트웨어를 가르칩니다.<br>직접 만든 한글 문서 편집기와 노트북 이야기를 <br class="wide-break">블로그와 영상으로 나눕니다.</p>
+      <div class="contacts" data-contacts aria-label="연락처"></div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading">주요 활동</h2>
+        <a class="forward" href="history.html">전체 이력 보기</a>
+      </div>
+      <div class="subjects">
+        <a href="history.html?field=teaching">
+          <img src="assets/robot.svg" width="320" height="188" alt="">
+          <h3>교육</h3>
+          <p>생성형 AI 업무 자동화부터 자율주행 로봇 실습까지</p>
+        </a>
+        <a href="history.html?field=projects">
+          <img src="assets/notebook.svg" width="320" height="188" alt="">
+          <h3>개발</h3>
+          <p>마인드 한글, 직접 만든 노트북, KOICA 평가 대시보드</p>
+        </a>
+        <a href="history.html?field=research">
+          <img src="assets/motion.svg" width="320" height="188" alt="">
+          <h3>연구</h3>
+          <p>실시간 객체 탐지와 영상 속 사람의 행동 인식</p>
+        </a>
+        <a href="history.html?field=business">
+          <img src="assets/boards.svg" width="320" height="188" alt="">
+          <h3>사업</h3>
+          <p>생각을코딩하다의 AI 교육과 아롯의 IoT 기기 제작</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="journal" aria-labelledby="notes-heading">
+      <div class="section-head">
+        <h2 id="notes-heading">최근 강의 기록</h2>
+        <a class="outside" href="https://blog.naver.com/dldudcks1779">블로그</a>
+      </div>
+      <ul class="entries" id="recent"></ul>
+    </section>
+    <noscript><p>강의 기록은 <a href="https://blog.naver.com/dldudcks1779">생각을코딩하다 블로그</a>에서 확인하실 수 있습니다.</p></noscript>
+  </main>
+  <footer>
+    <div class="wrap">
+      <h2>강의와 협업 문의</h2>
+      <div class="contacts" data-contacts></div>
+      <div class="footline">
+        <span>© 이영찬</span>
+        <a class="outside" href="https://blog.naver.com/dldudcks1779">블로그</a>
+        <a class="outside" href="https://www.youtube.com/@ar-ot">YouTube</a>
+        <a class="outside" href="https://github.com/dldudcks1779">GitHub</a>
+        <a class="up" href="#top" aria-label="맨 위로"></a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

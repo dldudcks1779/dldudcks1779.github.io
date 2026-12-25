@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전체 이력 — 이영찬</title>
+  <meta name="description" content="이영찬의 경력과 학력, 강의와 멘토링, 개발 프로젝트, 연구 논문, 사업 이력을 분야별로 살펴볼 수 있습니다.">
+  <meta name="theme-color" content="#fbfbf6">
+  <meta property="og:title" content="이영찬의 전체 이력">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://dldudcks1779.github.io/assets/youngchan.jpg">
+  <link rel="canonical" href="https://dldudcks1779.github.io/history.html">
+  <link rel="icon" type="image/svg+xml" href="assets/yc.svg">
+  <link rel="preload" href="assets/fonts/intro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/history.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/archive.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="wrap mast">
+    <a class="logo" href="./" aria-label="이영찬 홈"><img src="assets/yc.svg" width="50" height="38" alt=""></a>
+    <nav aria-label="주요 메뉴">
+      <a href="./">소개</a>
+      <a href="./#work">주요 활동</a>
+      <a href="history.html" aria-current="page">전체 이력</a>
+      <a class="outside" href="https://github.com/dldudcks1779">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap archive">
+    <a class="return" href="./#work">주요 활동으로</a>
+    <div class="archive-title">
+      <h1>전체 이력</h1>
+      <form role="search" action="history.html" id="search">
+        <label for="keyword" class="sr">선택한 분야에서 이력 검색</label>
+        <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+        <input type="search" placeholder="기관, 주제, 연도 검색…" name="q" id="keyword" autocomplete="off" spellcheck="false" maxlength="80">
+      </form>
+    </div>
+    <nav class="fields" id="fields" aria-label="이력 분야">
+      <a href="history.html" data-field="">전체</a>
+      <a href="?field=teaching" data-field="teaching">교육</a>
+      <a href="?field=projects" data-field="projects">개발</a>
+      <a href="?field=research" data-field="research">연구</a>
+      <a href="?field=business" data-field="business">사업</a>
+      <a href="?field=profile" data-field="profile">경력·학력</a>
+    </nav>
+    <div id="teaching-tools" hidden>
+      <label>활동
+        <select id="activity" name="kind">
+          <option value="">전체 활동</option>
+          <option value="lecture">강의</option>
+          <option value="mentor">멘토링</option>
+          <option value="judge">심사</option>
+        </select>
+      </label>
+      <label>연도<select id="year" name="year"><option value="">전체 연도</option></select></label>
+    </div>
+    <div class="search-status" role="status" aria-live="polite" id="status"></div>
+    <div id="records"></div>
+    <noscript><p>전체 이력 검색에는 자바스크립트가 필요합니다. <a href="https://blog.naver.com/dldudcks1779">블로그에서 강의 기록 보기</a></p></noscript>
+  </main>
+  <footer>
+    <div class="wrap">
+      <h2>강의와 협업 문의</h2>
+      <div class="contacts" data-contacts></div>
+      <div class="footline">
+        <a href="./">© 이영찬</a>
+        <a class="outside" href="https://blog.naver.com/dldudcks1779">블로그</a>
+        <a class="outside" href="https://www.youtube.com/@ar-ot">YouTube</a>
+        <a class="outside" href="https://github.com/dldudcks1779">GitHub</a>
+        <a class="up" href="#top" aria-label="맨 위로"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
