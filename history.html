@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>전체 이력 | 이영찬</title>
-  <meta name="description" content="이영찬의 경력, 소프트웨어와 하드웨어 개발 프로젝트, 강의 및 멘토링, 연구 논문, 수상과 대외 활동 이력입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="이영찬의 경력과 프로젝트, 강의, 멘토링, 논문, 수상 및 활동 이력을 분야와 연도별로 검색할 수 있습니다.">
   <meta property="og:title" content="이영찬의 전체 이력">
   <meta property="og:description" content="생각을코딩하다 대표, 모두의연구소 강사. AI·소프트웨어 교육과 개발 이력.">
   <meta property="og:type" content="website">
@@ -23,50 +24,42 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
-  <header class="toolbar">
-    <nav aria-label="페이지">
-      <a href="./">이력서</a>
-      <a href="history.html" aria-current="page">전체 이력</a>
+  <header class="archive sidebar">
+    <nav class="actions" aria-label="이력서">
+      <a href="./">이영찬 이력서</a>
+      <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" aria-label="이력서 PDF 다운로드">PDF 다운로드</a>
     </nav>
-    <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf">이력서 PDF 다운로드</a>
-  </header>
-  <main id="main" class="archive">
-    <div class="title-row">
-      <h1>전체 이력 <span>이영찬</span></h1>
-      <form role="search" action="history.html" id="search">
-        <label for="keyword" class="sr">이력 검색</label>
-        <input type="search" placeholder="기관명, 주제, 연도 검색" name="q" id="keyword" autocomplete="off" spellcheck="false" maxlength="80">
-      </form>
-    </div>
+    <h1>전체 이력</h1>
+    <form role="search" action="history.html" id="search">
+      <label for="keyword" class="sr">기관명, 주제, 연도 검색</label>
+      <input type="search" placeholder="기관명, 주제, 연도 검색…" name="q" id="keyword" autocomplete="off" spellcheck="false" maxlength="80">
+    </form>
     <nav class="fields" aria-label="이력 분류">
       <a href="history.html" data-field="">전체</a>
       <a href="?field=profile" data-field="profile">경력</a>
       <a href="?field=projects" data-field="projects">프로젝트</a>
-      <a href="?field=teaching" data-field="teaching">강의·멘토링</a>
+      <a href="?field=teaching" data-field="teaching">강의·멘토링·심사</a>
       <a href="?field=research" data-field="research">논문</a>
       <a href="?field=awards" data-field="awards">수상·수료</a>
       <a href="?field=activities" data-field="activities">행사·봉사</a>
     </nav>
-    <div id="teaching-tools" hidden>
-      <label>구분
-        <select id="activity" name="kind">
-          <option value="">전체 활동</option>
-          <option value="lecture">강의</option>
-          <option value="mentor">멘토링</option>
-          <option value="judge">심사</option>
-        </select>
+  </header>
+  <main id="main">
+    <div id="filters" hidden>
+      <label><span class="sr">활동 구분</span>
+        <select id="activity" name="kind"><option value="">전체 유형</option></select>
       </label>
-      <label>연도 <select id="year" name="year"><option value="">전체 연도</option></select></label>
+      <label><span class="sr">연도</span><select id="year" name="year"><option value="">전체 연도</option></select></label>
     </div>
     <div class="search-status" role="status" aria-live="polite" id="status"></div>
     <div id="records"></div>
     <noscript>
       <p>웹에서 전체 이력을 보려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download="이영찬_이력서.pdf">이력서 PDF 다운로드</a></p>
     </noscript>
+    <footer>
+      <a href="./">이력서로 돌아가기</a>
+      <a href="#top">맨 위로</a>
+    </footer>
   </main>
-  <footer>
-    <a href="./">이력서로 돌아가기</a>
-    <a href="#top">맨 위로</a>
-  </footer>
 </body>
 </html>

@@ -8,73 +8,83 @@
   const year = find('#year');
   const records = find('#records');
   const status = find('#status');
-  const tools = find('#teaching-tools');
-  const courses = groups.filter(group => group.field === 'teaching').flatMap(group => group.items);
-  const years = Array.from(new Set(courses.flatMap(item => item.date.match(/20\d\d/g) || []))).sort().reverse();
-  for (const value of years) year.add(new Option(value + '년', value));
-  const typeNames = { lecture: '강의', mentor: '멘토링', judge: '심사' };
+  const filters = find('#filters');
+  let selected;
 
   function makeUrl(field, query, kind, date) {
     const params = new URLSearchParams();
     if (field) params.set('field', field);
     if (query) params.set('q', query);
-    if (field === 'teaching' && kind) params.set('kind', kind);
-    if (field === 'teaching' && date) params.set('year', date);
+    if (kind) params.set('kind', kind);
+    if (date) params.set('year', date);
     const suffix = params.toString();
     return 'history.html' + (suffix ? '?' + suffix : '');
   }
 
-  let selected;
   function render() {
-    const current = nav.find(a => a.dataset.field === selected);
-    const label = selected ? current.textContent : '전체 이력';
+    const field = selected?.field || '';
+    const label = selected?.name || '전체 이력';
     document.title = label + ' | 이영찬';
     const query = search.value.trim().normalize('NFC').toLowerCase();
     const terms = query.split(/\s+/).filter(Boolean);
+    const type = selected?.kinds?.[activity.value];
     for (const a of nav) {
       a.href = makeUrl(a.dataset.field, a.dataset.field ? search.value.trim() : '');
-      if (a === current) a.setAttribute('aria-current', 'page');
+      if (a.dataset.field === field) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    const teaching = selected === 'teaching';
-    tools.hidden = !teaching;
+
     const source = document.createDocumentFragment();
     let count = 0;
-    for (const group of groups) {
-      if (selected && selected !== group.field) continue;
+    for (const group of selected ? [selected] : groups) {
       const items = group.items.filter(item => {
-        if (teaching && year.value && !item.date.includes(year.value)) return false;
-        if (teaching && activity.value && typeNames[activity.value] !== (item.kind || '강의')) return false;
-        const content = [item.kind || group.name, item.date, item.org, item.title, item.note, item.role].join(' ').normalize('NFC').toLowerCase();
+        if (year.value && !item.date.includes(year.value)) return false;
+        if (type && type !== item.kind) return false;
+        const category = group.field === 'research' ? item.kind + ' 논문' : item.kind || group.name;
+        const content = [category, item.date, item.org, item.title, item.note, item.role]
+          .filter(Boolean).join(' ').normalize('NFC').toLowerCase();
         return terms.every(term => content.includes(term));
       });
       if (!items.length) continue;
       count += items.length;
-      source.append(section({ ...group, items }, null, true));
+      source.append(section({ ...group, items }, !selected && !query));
     }
-    const filtered = query || (teaching && (activity.value || year.value));
+    const filtered = query || type || year.value;
     status.classList.toggle('sr', !!count && !filtered);
-    status.textContent = count ? label + ' ' + count + '건' : '조건에 맞는 이력이 없습니다.';
-    if (filtered) status.append(link('조건 지우기', makeUrl(selected)));
+    status.textContent = count ? '검색 결과 ' + count + '건' : '조건에 맞는 이력이 없습니다.';
+    if (count && !filtered) status.textContent = label + ' ' + count + '건';
+    if (filtered) status.append(link('조건 지우기', makeUrl(field)));
     records.replaceChildren(source);
   }
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
     const name = params.get('field') === 'business' ? 'profile' : params.get('field');
-    selected = nav.some(a => a.dataset.field === name) ? name : '';
+    selected = groups.find(group => group.field === name);
     search.value = (params.get('q') || '').slice(0, 80);
-    const kind = params.get('kind');
-    const date = params.get('year');
-    activity.value = Object.prototype.hasOwnProperty.call(typeNames, kind) ? kind : '';
-    year.value = years.includes(date) ? date : '';
+
+    filters.hidden = !selected?.kinds;
+    activity.replaceChildren(new Option('전체 유형', ''));
+    year.replaceChildren(new Option('전체 연도', ''));
+    if (selected?.kinds) {
+      const kinds = selected.kinds;
+      for (const [value, label] of Object.entries(kinds)) activity.add(new Option(label, value));
+      const years = [...new Set(selected.items.flatMap(item => item.date.match(/20\d\d/g)))].sort().reverse();
+      for (const value of years) year.add(new Option(value + '년', value));
+      const kind = params.get('kind');
+      if (Object.hasOwn(kinds, kind)) activity.value = kind;
+      const date = params.get('year');
+      if (years.includes(date)) year.value = date;
+    }
     render();
   }
+
   function update() {
-    const url = makeUrl(selected, search.value.trim(), activity.value, year.value);
+    const url = makeUrl(selected?.field, search.value.trim(), activity.value, year.value);
     history.replaceState(null, '', url);
     render();
   }
+
   search.addEventListener('input', event => { if (!event.isComposing) update(); });
   search.addEventListener('compositionend', update);
   find('#search').addEventListener('submit', event => { event.preventDefault(); update(); });
