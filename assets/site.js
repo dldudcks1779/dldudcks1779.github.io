@@ -81,27 +81,99 @@
     return row;
   }
 
-  function section(group, preview) {
+  function disclosure(block, group, remaining, initiallyOpen) {
+    const area = el('div', '', 'continuation');
+    const toggle = el('button', '', 'more');
+    const panel = el('ul', '', 'extra-records');
+    const label = group.name + ' 전체 ' + group.items.length + '건';
+    panel.id = block.id + '-extra';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', panel.id);
+    area.append(toggle, panel);
+    block.append(area);
+
+    let motion;
+    let returnTop;
+    function setOpen(open, initial = false) {
+      const top = initial ? 0 : area.getBoundingClientRect().top;
+      const from = motion ? panel.getBoundingClientRect().height : null;
+      motion?.cancel();
+      motion = null;
+      if (!initial && open) returnTop = top;
+      // Restore the fifth record before folding a list that is many screens long.
+      if (!initial && !open && top < 0) {
+        const target = Math.min(returnTop ?? innerHeight / 2, innerHeight - 64);
+        window.scrollBy({ top: top - target, behavior: 'instant' });
+      }
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.replaceChildren(open ? label : label + ' 보기');
+      if (open) toggle.append(el('span', '접기'));
+      if (open && !panel.childElementCount) {
+        panel.append(...remaining.map(item => record(item, group.field)));
+      }
+      panel.inert = !open;
+      panel.hidden = false;
+      function finish() {
+        motion = null;
+        panel.hidden = !open;
+        if (!open) panel.replaceChildren();
+      }
+
+      const animate = !initial && panel.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (animate) {
+        // Reveal only the visible distance, even for a category with dozens of rows.
+        const height = Math.min(innerHeight, panel.scrollHeight);
+        motion = panel.animate([
+          { height: (from ?? (open ? 0 : height)) + 'px', opacity: open ? .45 : 1 },
+          { height: (open ? height : 0) + 'px', opacity: open ? 1 : .45 }
+        ], { duration: open ? 250 : 180, easing: 'cubic-bezier(.22,.7,.25,1)' });
+        motion.onfinish = finish;
+      } else {
+        finish();
+      }
+      if (open && !initial) {
+        // Leave room for the first new entry when the button was at the fold.
+        const shift = top - innerHeight * .60;
+        if (shift > 0) window.scrollBy({ top: shift, behavior: animate ? 'smooth' : 'instant' });
+      }
+    }
+    toggle.onclick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    area.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      toggle.focus({ preventScroll: true });
+      setOpen(false);
+    });
+    setOpen(initiallyOpen, true);
+  }
+
+  function renderItems(block, group, preview, open = false) {
+    const { field, items } = group;
+    const list = block.querySelector('ul');
+    block.querySelector('.continuation')?.remove();
+    const limited = preview && items.length > previewSize;
+    const oldestFirst = field === 'profile';
+    let visible = items;
+    if (limited) visible = oldestFirst ? items.slice(-previewSize) : items.slice(0, previewSize);
+    list.replaceChildren(...visible.map(item => record(item, field)));
+    if (limited) {
+      const remaining = oldestFirst ? items.slice(0, -previewSize) : items.slice(previewSize);
+      disclosure(block, group, remaining, open);
+    }
+  }
+
+  function section(group, preview, open = false) {
     const { field, items, name } = group;
     const block = el('section', '', 'section');
     block.dataset.category = field;
     block.id = field === 'projects' ? 'work' : field;
     const title = el('h2', name, 'section-heading');
     if (!preview) title.append(el('span', items.length + '건', 'count'));
-    const list = el('ul');
-    let visible = items;
-    if (preview) {
-      visible = field === 'profile' ? items.slice(-previewSize) : items.slice(0, previewSize);
-    }
-    list.append(...visible.map(item => record(item, field)));
-    block.append(title, list);
-    if (preview && items.length > previewSize) {
-      block.append(link(name + ' 전체 ' + items.length + '건 보기', 'history.html?field=' + field, 'more'));
-    }
+    block.append(title, el('ul'));
+    renderItems(block, group, preview, open);
     return block;
   }
 
-  window.resumeUI = { groups, el, link, record, section, previewSize };
+  window.resumeUI = { groups, el, link, section, renderItems };
   const resume = document.getElementById('resume');
   if (!resume) return;
   const mail = link(email, 'mailto:' + email);

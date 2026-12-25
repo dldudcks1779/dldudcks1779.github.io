@@ -216,7 +216,7 @@ html:has(#gallery[open]) { overflow: hidden; }
 #gallery .choices { justify-content: center; margin-top: 5px; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
-  .item, #gallery[open], .screen img { animation: reveal 190ms ease-out; }
+  .section > ul > .item, #gallery[open], .screen img { animation: reveal 190ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

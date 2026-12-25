@@ -93,7 +93,21 @@ a:hover { text-decoration-color: currentColor; }
 /* Entries share one text edge and one date edge, including multi-line titles. */
 .section + .section { border-top: 1px solid var(--rule); padding-top: 38px; margin-top: 42px; }
 .section-heading { margin-bottom: 25px; }
-.more { color: var(--link); margin-block: 12px -10px; }
+.continuation { margin-block: 12px -10px; }
+.more {
+  font-family: inherit; line-height: inherit; padding: 0; border: 0; text-align: left; letter-spacing: inherit;
+  background: white; color: var(--link); cursor: pointer; touch-action: manipulation;
+  scroll-margin: 12px; -webkit-tap-highlight-color: #225ca716;
+}
+.more:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.more[aria-expanded="true"] {
+  position: sticky; top: 0; z-index: 1; width: 100%;
+  justify-content: space-between; gap: 12px; color: var(--body);
+  box-shadow: 0 1px var(--rule);
+}
+.more span { color: var(--link); flex-shrink: 0; font-weight: 620; }
+.extra-records { overflow: clip; padding-block: 18px 10px; }
+.extra-records a { scroll-margin-top: 62px; }
 .more:hover, footer a:hover { color: var(--link); text-decoration: underline; text-underline-offset: .25em; }
 .section li {
   display: grid;
@@ -151,6 +165,8 @@ select { cursor: pointer; }
   .actions { gap: 0 17px; }
 }
 @media (max-width: 860px), (pointer: coarse) and (max-height: 540px) {
+  /* Keep desktop controls out of the document while the layout changes. */
+  .preview, .period, .toc, .copy, .calendar, .section-controls { display: none; }
   body {
     display: block; max-width: 660px; width: auto;
     margin-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));

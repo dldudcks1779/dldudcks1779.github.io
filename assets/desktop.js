@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { groups, el, link, record, section, previewSize } = window.resumeUI;
+  const { groups, el, link, section, renderItems } = window.resumeUI;
   const resume = document.getElementById('resume');
   const sidebar = document.querySelector('.profile');
   const gallery = document.getElementById('gallery');
@@ -188,7 +188,6 @@
   function categories(block, group) {
     const filters = choices(group.name + ' 구분');
     const items = block.querySelector('ul');
-    const more = block.querySelector('.more');
     items.setAttribute('aria-live', 'polite');
     for (const [id, label] of [['', '전체'], ...Object.entries(group.kinds)]) {
       const option = button(label);
@@ -198,12 +197,7 @@
         if (option.getAttribute('aria-pressed') === 'true') return;
         pressed(filters, option);
         const matches = id ? group.items.filter(item => item.kind === label) : group.items;
-        items.replaceChildren(...matches.slice(0, previewSize).map(item => record(item, group.field)));
-        if (more) {
-          more.hidden = matches.length <= previewSize;
-          more.textContent = (id ? label : group.name) + ' 전체 ' + matches.length + '건 보기';
-          more.href = 'history.html?field=' + group.field + (id ? '&kind=' + id : '');
-        }
+        renderItems(block, { ...group, name: id ? label : group.name, items: matches }, true);
       };
       filters.append(option);
     }
@@ -286,7 +280,9 @@
     if (state) {
       state.abort();
       state = null;
-      resume.replaceChildren(...groups.map(group => section(group, true)));
+      const expanded = new Set([...resume.querySelectorAll('.more[aria-expanded="true"]')]
+        .map(control => control.closest('section').dataset.category));
+      resume.replaceChildren(...groups.map(group => section(group, true, expanded.has(group.field))));
     }
     if (!wide.matches) return;
     state = new AbortController();
