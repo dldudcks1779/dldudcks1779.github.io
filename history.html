@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>전체 이력 | 이영찬</title>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="이영찬의 경력과 프로젝트, 강의, 멘토링, 논문, 수상 및 활동 이력을 분야와 연도별로 검색할 수 있습니다.">
+  <meta name="description" content="이영찬의 경력, 프로젝트, 강의와 멘토링, 논문, 수상 및 활동을 분야별로 정리했습니다.">
   <meta property="og:title" content="이영찬의 전체 이력">
   <meta property="og:description" content="생각을코딩하다 대표, 모두의연구소 강사. AI·소프트웨어 교육과 개발 이력.">
   <meta property="og:type" content="website">
@@ -14,13 +14,13 @@
   <meta property="og:image" content="https://dldudcks1779.github.io/assets/youngchan.jpg">
   <meta property="og:image:alt" content="이영찬">
   <link rel="canonical" href="https://dldudcks1779.github.io/history.html">
-  <link rel="preload" href="assets/fonts/intro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=96d9ffb">
+  <link rel="preload" href="assets/fonts/intro.woff2?v=c4368e8" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=fa61045">
   <script defer src="assets/history.js"></script>
   <script defer src="assets/activities.js"></script>
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
-  <script defer src="assets/site.js?v=195f0ea"></script>
-  <script defer src="assets/archive.js"></script>
+  <script defer src="assets/site.js?v=13a2200"></script>
+  <script defer src="assets/archive.js?v=28f4031"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -30,10 +30,6 @@
       <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" aria-label="이력서 PDF 다운로드">PDF 다운로드</a>
     </nav>
     <h1>전체 이력</h1>
-    <form role="search" action="history.html" id="search">
-      <label for="keyword" class="sr">기관명, 주제, 연도 검색</label>
-      <input type="search" placeholder="기관명, 주제, 연도 검색…" name="q" id="keyword" autocomplete="off" spellcheck="false" maxlength="80">
-    </form>
     <nav class="fields" aria-label="이력 분류">
       <a href="history.html" data-field="">전체</a>
       <a href="?field=profile" data-field="profile">경력</a>
@@ -51,7 +47,7 @@
       </label>
       <label><span class="sr">연도</span><select id="year" name="year"><option value="">전체 연도</option></select></label>
     </div>
-    <div class="search-status" role="status" aria-live="polite" id="status"></div>
+    <div class="filter-status" role="status" id="status"></div>
     <div id="records"></div>
     <noscript>
       <p>웹에서 전체 이력을 보려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download="이영찬_이력서.pdf">이력서 PDF 다운로드</a></p>

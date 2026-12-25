@@ -37,8 +37,14 @@
   function contents(signal) {
     const nav = el('nav', '', 'toc');
     nav.setAttribute('aria-label', '이력서 목차');
-    const sections = [...resume.children];
-    const anchors = sections.map((block, i) => link(groups[i].name, '#' + block.id));
+    const sections = [document.getElementById('years'), ...resume.children];
+    const anchors = [link('연도별 활동', '#years'), ...groups.map((group, i) => {
+      const anchor = link(group.name, '#' + sections[i + 1].id);
+      const count = el('span', group.items.length);
+      count.setAttribute('aria-hidden', 'true');
+      anchor.append(count);
+      return anchor;
+    })];
     nav.append(...anchors);
     sidebar.append(nav);
 
@@ -63,6 +69,7 @@
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(resume);
+    observer.observe(sections[0]);
     signal.addEventListener('abort', () => {
       observer.disconnect();
       nav.remove();
@@ -129,7 +136,7 @@
     const list = button('목록');
     chart.dataset.mode = 'timeline';
     list.dataset.mode = 'list';
-    modes.append(chart, list);
+    modes.append(list, chart);
     addControls(block, modes);
 
     const calendar = el('div', '', 'calendar');
@@ -182,7 +189,7 @@
     }
     chart.onclick = () => show(chart);
     list.onclick = () => show(list);
-    show(chart);
+    show(list);
   }
 
   function categories(block, group) {
@@ -196,6 +203,7 @@
       option.onclick = () => {
         if (option.getAttribute('aria-pressed') === 'true') return;
         pressed(filters, option);
+        block.classList.add('switching');
         const matches = id ? group.items.filter(item => item.kind === label) : group.items;
         renderItems(block, { ...group, name: id ? label : group.name, items: matches }, true);
       };
@@ -224,7 +232,7 @@
       caption.textContent = description;
       pressed(tabs, tabs.children[index]);
     }
-    function open(item) {
+    function open(item, index) {
       project = item;
       gallery.querySelector('h2').textContent = item.title;
       visit.href = item.links[0][1];
@@ -234,7 +242,7 @@
         option.onclick = () => select(i);
         return option;
       }));
-      select(0);
+      select(index);
       gallery.showModal();
     }
     gallery.querySelector('.close').onclick = () => gallery.close();
@@ -265,13 +273,42 @@
       const preview = button('', 'preview');
       preview.setAttribute('aria-label', item.title + ' 화면 크게 보기');
       preview.setAttribute('aria-haspopup', 'dialog');
-      const cover = new Image(1440, 900);
-      cover.alt = '';
-      cover.loading = 'lazy';
-      cover.src = 'assets/previews/' + item.screens[0][0];
-      preview.append(cover, el('span', '화면 크게 보기'));
-      preview.onclick = () => open(item);
-      row.querySelector('.date').after(preview);
+      const switches = choices(item.title + ' 화면 선택');
+      switches.classList.add('screens');
+      let frame = 0;
+      const shots = item.screens.map(([file, label], index) => {
+        const image = new Image(1440, 900);
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = 'assets/previews/' + file;
+        preview.append(image);
+        const option = button(label);
+        option.onclick = () => show(index);
+        switches.append(option);
+        return image;
+      });
+      function show(index) {
+        frame = index;
+        shots.forEach((shot, i) => shot.classList.toggle('front', i === index));
+        pressed(switches, switches.children[index]);
+        preview.setAttribute('aria-label', item.title + ' ' + item.screens[index][1] + ' 화면 크게 보기');
+      }
+      preview.onpointermove = event => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = preview.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const next = Math.floor(x * shots.length);
+        if (shots[next] && next !== frame) show(next);
+      };
+      preview.onkeydown = event => {
+        if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+        event.preventDefault();
+        show((frame + shots.length + (event.key === 'ArrowRight' ? 1 : -1)) % shots.length);
+      };
+      preview.append(el('span', '화면 크게 보기'));
+      preview.onclick = () => open(item, frame);
+      show(0);
+      row.querySelector('.date').after(preview, switches);
     });
   }
 

@@ -14,14 +14,16 @@
   <meta property="og:image" content="https://dldudcks1779.github.io/assets/youngchan.jpg">
   <meta property="og:image:alt" content="이영찬">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
-  <link rel="preload" href="assets/fonts/intro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=96d9ffb">
-  <link id="desktop-css" rel="stylesheet" href="assets/desktop.css?v=17efbe3" media="screen and (min-width: 861px) and (min-height: 541px), screen and (min-width: 861px) and (pointer: fine)">
+  <link rel="preload" href="assets/fonts/intro.woff2?v=c4368e8" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=fa61045">
+  <link rel="stylesheet" href="assets/years.css?v=800bab3">
+  <link id="desktop-css" rel="stylesheet" href="assets/desktop.css?v=24622c0" media="screen and (min-width: 861px) and (min-height: 541px), screen and (min-width: 861px) and (pointer: fine)">
   <script defer src="assets/history.js"></script>
   <script defer src="assets/activities.js"></script>
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
-  <script defer src="assets/site.js?v=195f0ea"></script>
-  <script defer src="assets/desktop.js?v=cc03ce1"></script>
+  <script defer src="assets/site.js?v=13a2200"></script>
+  <script defer src="assets/years.js?v=c2c6e06"></script>
+  <script defer src="assets/desktop.js?v=130a6a3"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -40,17 +42,34 @@
       <a href="https://www.youtube.com/@ar-ot" translate="no">YouTube</a>
     </div>
     <nav class="actions" aria-label="이력서">
-      <a href="history.html">전체 이력 검색</a>
+      <button type="button" id="browse-years" hidden aria-controls="years" aria-expanded="false">연도별 보기</button>
       <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" aria-label="이력서 PDF 다운로드">PDF 다운로드</a>
     </nav>
   </header>
   <main id="main">
+    <section id="years" hidden aria-label="연도별 활동">
+      <div class="year-overview">
+        <div class="year-story">
+          <h2 id="year-title"></h2>
+          <p></p>
+          <button type="button" aria-controls="year-records" aria-expanded="false"></button>
+        </div>
+        <div class="stacks" role="group" aria-label="연도별 기록 보기"></div>
+      </div>
+      <div id="year-records" hidden>
+        <div class="year-head">
+          <h3></h3>
+          <button type="button">접기</button>
+        </div>
+        <ol></ol>
+      </div>
+    </section>
     <div id="resume"></div>
     <noscript>
       <p>웹에서 전체 이력을 보려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download="이영찬_이력서.pdf">이력서 PDF 다운로드</a></p>
     </noscript>
     <footer>
-      <a href="history.html">전체 이력 검색</a>
+      <a href="history.html">전체 이력</a>
       <a href="#top">맨 위로</a>
     </footer>
   </main>

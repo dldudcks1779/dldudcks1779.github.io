@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  // Old shared bookmarks can include a retired query alongside valid filters.
+  const pageUrl = new URL(location.href);
+  if (pageUrl.searchParams.has('q') && pageUrl.protocol !== 'file:') {
+    pageUrl.searchParams.delete('q');
+    history.replaceState(history.state, '', pageUrl);
+  }
+
   const { email, phone, careers, lectures, mentoring, papers } = window.PORTFOLIO;
   const { awards, certifications, conferences, volunteering, events } = window.ACTIVITIES;
   const previewSize = 5;
