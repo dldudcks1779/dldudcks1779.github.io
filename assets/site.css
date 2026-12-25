@@ -150,13 +150,15 @@ select { cursor: pointer; }
   .section li { column-gap: 15px; }
   .actions { gap: 0 17px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) and (max-height: 540px) {
   body {
     display: block; max-width: 660px; width: auto;
     margin-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
     padding-top: 38px;
   }
   .sidebar { position: static; margin-bottom: 42px; }
+  .profile { padding-bottom: 25px; border-bottom: 1px solid var(--rule); }
+  .home .profile { margin-bottom: 29px; }
   .identity { display: flex; align-items: center; gap: 20px; }
   .identity h1 { display: block; font-size: 2rem; }
   .identity h1 span { display: block; margin-top: 2px; font-size: 1rem; }
@@ -177,7 +179,7 @@ select { cursor: pointer; }
   .section + .section { margin-top: 34px; padding-top: 32px; }
   .section li + li { margin-top: 23px; }
 }
-@media (min-width: 709px) and (max-width: 860px) {
+@media (min-width: 709px) and (max-width: 860px), (min-width: 709px) and (pointer: coarse) and (max-height: 540px) {
   body { margin-inline: auto; }
 }
 @media (max-width: 600px) {
@@ -207,6 +209,7 @@ select { cursor: pointer; }
   .title { font-size: 1rem; }
 }
 @media print {
+  .toc, .preview, .period, .calendar, .choices, .copy, .section-controls, #gallery { display: none !important; }
   body { width: 100%; display: block; padding: 0; }
   .sidebar { position: static; margin-bottom: 1rem; }
   .actions, nav, .skip, footer, #search, .fields, #filters:not([hidden]), .search-status, .more { display: none; }

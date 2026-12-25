@@ -101,7 +101,7 @@
     return block;
   }
 
-  window.resumeUI = { groups, link, section };
+  window.resumeUI = { groups, el, link, record, section, previewSize };
   const resume = document.getElementById('resume');
   if (!resume) return;
   const mail = link(email, 'mailto:' + email);

@@ -15,13 +15,15 @@
   <meta property="og:image:alt" content="이영찬">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
   <link rel="preload" href="assets/fonts/intro.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=2b19e54">
+  <link id="desktop-css" rel="stylesheet" href="assets/desktop.css" media="screen and (min-width: 861px) and (min-height: 541px), screen and (min-width: 861px) and (pointer: fine)">
   <script defer src="assets/history.js"></script>
   <script defer src="assets/activities.js"></script>
-  <script defer src="assets/projects.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/projects.js?v=fcd6e3e"></script>
+  <script defer src="assets/site.js?v=8a70330"></script>
+  <script defer src="assets/desktop.js"></script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <a class="skip" href="#main">본문 바로가기</a>
   <header class="profile sidebar">
     <div class="identity">
@@ -52,5 +54,16 @@
       <a href="#top">맨 위로</a>
     </footer>
   </main>
+  <dialog id="gallery" aria-labelledby="project-title">
+    <div class="gallery-header">
+      <h2 id="project-title"></h2>
+      <button type="button" class="close" autofocus>닫기</button>
+    </div>
+    <figure>
+      <div class="screen"></div>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div class="choices" role="group" aria-label="미리보기 화면"></div>
+  </dialog>
 </body>
 </html>
