@@ -1,12 +1,34 @@
 (() => {
   'use strict';
 
-  // Old shared bookmarks can include a retired query alongside valid filters.
-  const pageUrl = new URL(location.href);
-  if (pageUrl.searchParams.has('q') && pageUrl.protocol !== 'file:') {
-    pageUrl.searchParams.delete('q');
-    history.replaceState(history.state, '', pageUrl);
+  const paths = {
+    search: 'M17 17l5 5M19.5 10.7a8.8 8.8 0 1 1-17.6 0 8.8 8.8 0 0 1 17.6 0',
+    copy: 'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h11',
+    check: 'M3 12l6 6L21 6',
+    download: 'M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+    up: 'M12 21V3m-7 7 7-7 7 7',
+    open: 'M5 19 19 5M7 5h12v12',
+    close: 'M5 5l14 14M5 19 19 5',
+    expand: 'M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5',
+  };
+  const channels = {
+    mail: '<rect x="1" y="3.5" width="22" height="17" rx="3.5" fill="#357af6"/><path d="m3.8 7 7 5.2a2 2 0 0 0 2.4 0l7-5.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>',
+    phone: '<path fill="#03b85a" d="M7.6 2.8 10 7.7a1.8 1.8 0 0 1-.5 2.2L7.9 11a13.4 13.4 0 0 0 5.2 5.2l1.2-1.6c.5-.7 1.4-.9 2.2-.5l4.8 2.3c1.8.9.3 5.7-2.7 5.7C11 22.1 1.9 13 1.9 5.4c0-3 4.8-4.5 5.7-2.6Z"/><path d="M14.4 2.9a8.2 8.2 0 0 1 6.7 6.7m-7-2.7a4.2 4.2 0 0 1 3 3" fill="none" stroke="#03b85a" stroke-width="2" stroke-linecap="round"/>',
+    instagram: '<defs><linearGradient id="instagram-color" x1="12%" y1="100%" x2="88%" y2="0%"><stop stop-color="#ffb52c"/><stop offset=".38" stop-color="#fc344d"/><stop offset=".7" stop-color="#d70083"/><stop offset="1" stop-color="#7045d8"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-color)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="4.2"/><circle cx="12" cy="12" r="3.4"/></g><circle cx="16.3" cy="7.8" r="1" fill="#fff"/>',
+    github: '<path fill="#1d1e20" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.8-.25.8-.56l-.02-2.15c-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.29-1.67-1.29-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.7 1.25 3.37.95.1-.75.4-1.26.73-1.55-2.56-.3-5.25-1.28-5.25-5.7 0-1.25.45-2.28 1.2-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.75 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04a4.43 4.43 0 0 1 1.2 3.09c0 4.43-2.7 5.4-5.27 5.7.41.35.78 1.05.78 2.13l-.01 3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7"/>',
+    blog: '<rect x="1" y="1" width="22" height="22" rx="6" fill="#03c75a"/><path fill="#fff" fill-rule="evenodd" d="M7 5h3.4v4.4C18.4 5.9 20.5 19 12.7 19c-1 0-2-.4-2.5-1v.8H7Zm5.3 6.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4"/>',
+  };
+  function icon(id) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('icon');
+    svg.innerHTML = channels[id] || '<path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" d="' + paths[id] + '"/>';
+    return svg;
   }
+  document.querySelectorAll('[data-icon]').forEach(node => node.prepend(icon(node.dataset.icon)));
 
   const { email, phone, careers, lectures, mentoring, papers } = window.PORTFOLIO;
   const { awards, certifications, conferences, volunteering, events } = window.ACTIVITIES;
@@ -16,26 +38,18 @@
   const groups = [
     { field: 'profile', name: '경력', items: careers },
     { field: 'projects', name: '프로젝트', items: window.PROJECTS },
-    {
-      field: 'teaching', name: '강의·멘토링·심사',
-      items: [...tag(lectures, '강의'), ...mentoring],
-      kinds: { lecture: '강의', mentor: '멘토링', judge: '심사' }
-    },
+    { field: 'teaching', name: '강의', items: lectures },
+    { field: 'mentoring', name: '멘토링', items: mentoring.filter(item => item.kind !== '심사') },
+    { field: 'judging', name: '심사', items: mentoring.filter(item => item.kind === '심사') },
     {
       field: 'research', name: '논문',
       items: [...tag(papers, '학술지'), ...tag(conferences, '학술대회')],
       kinds: { journal: '학술지', conference: '학술대회' }
     },
-    {
-      field: 'awards', name: '수상·수료',
-      items: [...tag(awards, '수상 및 선발'), ...tag(certifications, '교육 수료')],
-      kinds: { award: '수상 및 선발', course: '교육 수료' }
-    },
-    {
-      field: 'activities', name: '행사·봉사',
-      items: [...tag(events, '행사 참여'), ...tag(volunteering, '봉사 활동')],
-      kinds: { event: '행사 참여', volunteer: '봉사 활동' }
-    }
+    { field: 'awards', name: '수상', items: awards },
+    { field: 'certifications', name: '수료', items: certifications },
+    { field: 'events', name: '행사', items: events },
+    { field: 'volunteering', name: '봉사', items: volunteering }
   ];
 
   // Keep the source order for ties. The first year/month is the start of a range.
@@ -67,6 +81,7 @@
     const heading = el('div', '', 'entry');
     const name = url ? link(title, url, 'title') : el('strong', title, 'title');
     if (project) name.translate = false;
+    if (url) name.append(icon('open'));
     heading.append(name);
     if (career) {
       const role = el('span', '', 'role');
@@ -79,7 +94,6 @@
 
     if (career) return row;
     const detail = project ? item.note : [
-      field === 'teaching' && item.kind,
       item.org,
       item.role,
       item.note
@@ -108,7 +122,7 @@
       motion = null;
       if (!initial && open) returnTop = top;
       // Restore the fifth record before folding a list that is many screens long.
-      if (!initial && !open && top < 0) {
+      if (!initial && !open && top < 70) {
         const target = Math.min(returnTop ?? innerHeight / 2, innerHeight - 64);
         window.scrollBy({ top: top - target, behavior: 'instant' });
       }
@@ -174,19 +188,99 @@
     block.dataset.category = field;
     block.id = field === 'projects' ? 'work' : field;
     const title = el('h2', name, 'section-heading');
-    if (!preview) title.append(el('span', items.length + '건', 'count'));
+    title.append(el('span', items.length, 'count'));
     block.append(title, el('ul'));
     renderItems(block, group, preview, open);
     return block;
   }
 
-  window.resumeUI = { groups, el, link, section, renderItems };
-  const resume = document.getElementById('resume');
-  if (!resume) return;
+  const nav = document.querySelector('.fields');
+  for (const group of groups) {
+    const anchor = link(group.name, '#' + group.field);
+    anchor.dataset.field = group.field;
+    nav.append(anchor);
+  }
+
+  function keywords(value) {
+    const text = value.normalize('NFKC').toLowerCase();
+    return text.replace(/[\s.·_()\-–]/g, '') || text;
+  }
+
+  function matches(item, group, query) {
+    const data = [group.name, item.kind, item.title, item.org, item.note, item.role, item.date]
+      .filter(Boolean).map(keywords).join(' ');
+    return query.trim().split(/\s+/).every(word => data.includes(keywords(word)));
+  }
+
+  function searchHash(q, field, year, kind) {
+    const params = new URLSearchParams({ q });
+    if (field) params.set('field', field);
+    if (year) params.set('year', year);
+    if (kind) params.set('kind', kind);
+    return '#' + params;
+  }
+
+  function setupSearch() {
+    // Show only fields containing matches. A normal form submission searches all fields.
+    const search = document.querySelector('.search');
+    const input = search.querySelector('input');
+    const suggestions = el('div', '', 'suggestions');
+    suggestions.hidden = true;
+    search.append(suggestions);
+    function suggest() {
+      const q = input.value.trim();
+      suggestions.replaceChildren();
+      let total = 0;
+      if (q) {
+        for (const group of groups) {
+          const count = group.items.filter(item => matches(item, group, q)).length;
+          if (!count) continue;
+          total += count;
+          const a = link(group.name, searchHash(q, group.field));
+          a.append(el('span', count + '건'));
+          suggestions.append(a);
+        }
+        if (total) {
+          const all = link('모든 분야에서 검색', searchHash(q));
+          all.append(el('span', total + '건'));
+          suggestions.prepend(all);
+        } else {
+          suggestions.append(el('p', '일치하는 이력이 없습니다.'));
+        }
+      }
+      suggestions.hidden = !q;
+    }
+    input.addEventListener('input', suggest);
+    search.addEventListener('focusout', event => {
+      if (!search.contains(event.relatedTarget)) suggestions.hidden = true;
+    });
+    search.addEventListener('submit', () => { suggestions.hidden = true; });
+    search.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (suggestions.hidden && event.key === 'ArrowDown') suggest();
+      if (suggestions.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        suggestions.hidden = true;
+        input.focus();
+      } else if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
+        const entries = [input, ...suggestions.querySelectorAll('a')];
+        const next = entries.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
+        event.preventDefault();
+        entries[(next + entries.length) % entries.length].focus();
+      }
+    });
+  }
+
+  window.resumeUI = { groups, el, link, icon, section, renderItems, matches, searchHash };
+  setupSearch();
   const mail = link(email, 'mailto:' + email);
   const call = link(phone, 'tel:+82' + phone.replace(/\D/g, '').slice(1));
+  mail.prepend(icon('mail'));
+  call.prepend(icon('phone'));
   mail.setAttribute('aria-label', '이메일 ' + email);
   call.setAttribute('aria-label', '전화 ' + phone);
-  document.getElementById('contact').append(mail, call);
-  resume.append(...groups.map(group => section(group, true)));
+  const emailGroup = el('span', '', 'email');
+  emailGroup.append(mail);
+  document.getElementById('contact').append(emailGroup, call);
 })();

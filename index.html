@@ -5,78 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>이영찬 | 이력서 및 포트폴리오</title>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="생각을코딩하다 대표, 모두의연구소 강사 이영찬의 이력서입니다. KOICA 평가 대시보드와 mind-pdf, 강의와 멘토링, 논문과 활동 기록을 소개합니다.">
+  <meta name="description" content="이영찬의 경력, 프로젝트, 강의, 멘토링, 심사, 논문, 수상, 수료, 행사와 봉사 기록을 소개합니다.">
   <meta property="og:title" content="이영찬 | 이력서 및 포트폴리오">
-  <meta property="og:description" content="생각을코딩하다 대표, 모두의연구소 강사. AI·소프트웨어 교육과 개발 이력.">
+  <meta property="og:description" content="이영찬의 경력, 프로젝트, 강의, 멘토링, 심사, 논문, 수상, 수료, 행사와 봉사 기록을 소개합니다.">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://dldudcks1779.github.io/">
-  <meta property="og:image" content="https://dldudcks1779.github.io/assets/youngchan.jpg">
-  <meta property="og:image:alt" content="이영찬">
+  <meta property="og:image" content="https://dldudcks1779.github.io/assets/character.png">
+  <meta property="og:image:alt" content="이영찬 프로필 캐릭터">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
-  <link rel="preload" href="assets/fonts/intro.woff2?v=c4368e8" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=fa61045">
-  <link rel="stylesheet" href="assets/years.css?v=800bab3">
-  <link id="desktop-css" rel="stylesheet" href="assets/desktop.css?v=24622c0" media="screen and (min-width: 861px) and (min-height: 541px), screen and (min-width: 861px) and (pointer: fine)">
-  <script defer src="assets/history.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=resume3">
+  <link rel="stylesheet" href="assets/site.css?v=profile9">
+  <link rel="stylesheet" href="assets/portfolio.css?v=profile9">
+  <script defer src="assets/history.js?v=resume7"></script>
   <script defer src="assets/activities.js"></script>
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
-  <script defer src="assets/site.js?v=13a2200"></script>
-  <script defer src="assets/years.js?v=c2c6e06"></script>
-  <script defer src="assets/desktop.js?v=130a6a3"></script>
+  <script defer src="assets/site.js?v=profile9"></script>
+  <script defer src="assets/portfolio.js?v=profile9"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">본문 바로가기</a>
-  <header class="profile sidebar">
-    <div class="identity">
-      <div class="portrait">
-        <img src="assets/youngchan.jpg" width="413" height="531" alt="이영찬" fetchpriority="high">
-      </div>
-      <h1>이영찬 <span lang="en" translate="no">Young Chan Lee</span></h1>
+  <header class="profile wrap">
+    <div class="portrait">
+      <img src="assets/character.png" width="474" height="526" alt="이영찬 프로필 캐릭터" fetchpriority="high">
     </div>
-    <p class="intro">생각을코딩하다 대표이자 모두의연구소 강사입니다.<br>AI와 소프트웨어 개발을 가르칩니다.</p>
-    <address id="contact"></address>
-    <div class="public-links">
-      <a href="https://github.com/dldudcks1779" translate="no">GitHub</a>
-      <a href="https://blog.naver.com/dldudcks1779">기술 블로그</a>
-      <a href="https://www.youtube.com/@ar-ot" translate="no">YouTube</a>
-    </div>
-    <nav class="actions" aria-label="이력서">
-      <button type="button" id="browse-years" hidden aria-controls="years" aria-expanded="false">연도별 보기</button>
-      <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" aria-label="이력서 PDF 다운로드">PDF 다운로드</a>
+    <h1 translate="no" tabindex="-1">이영찬 <span lang="en">Young Chan Lee</span></h1>
+    <nav class="social" aria-label="외부 채널">
+      <a href="https://github.com/dldudcks1779" data-icon="github" translate="no">GitHub</a>
+      <a href="https://www.instagram.com/_ychan2/" data-icon="instagram" aria-label="인스타그램 @_ychan2">인스타그램</a>
+      <a href="https://blog.naver.com/dldudcks1779" data-icon="blog">블로그</a>
     </nav>
+    <address id="contact" translate="no"></address>
+    <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" data-icon="download" aria-label="이력서 PDF 다운로드">이력서 PDF</a>
   </header>
-  <main id="main">
-    <section id="years" hidden aria-label="연도별 활동">
-      <div class="year-overview">
-        <div class="year-story">
-          <h2 id="year-title"></h2>
-          <p></p>
-          <button type="button" aria-controls="year-records" aria-expanded="false"></button>
-        </div>
-        <div class="stacks" role="group" aria-label="연도별 기록 보기"></div>
+  <div class="navigation">
+    <div class="nav-row wrap">
+      <form role="search" class="search">
+        <input type="search" name="q" aria-label="이력 검색" placeholder="이력 검색" autocomplete="off" maxlength="100">
+        <button aria-label="검색하기" type="submit" data-icon="search"></button>
+      </form>
+      <nav class="fields" aria-label="이력 카테고리"></nav>
+    </div>
+  </div>
+  <main id="main" class="wrap">
+    <div class="toolbar" hidden>
+      <p id="status" role="status"></p>
+      <div id="filters">
+        <select id="activity" aria-label="논문 유형" hidden></select>
+        <select id="year" aria-label="연도"><option value="">전체 연도</option></select>
+        <button type="button" id="clear-search" data-icon="close">검색 닫기</button>
       </div>
-      <div id="year-records" hidden>
-        <div class="year-head">
-          <h3></h3>
-          <button type="button">접기</button>
-        </div>
-        <ol></ol>
-      </div>
-    </section>
+    </div>
     <div id="resume"></div>
-    <noscript>
-      <p>웹에서 전체 이력을 보려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download="이영찬_이력서.pdf">이력서 PDF 다운로드</a></p>
-    </noscript>
-    <footer>
-      <a href="history.html">전체 이력</a>
-      <a href="#top">맨 위로</a>
-    </footer>
+    <noscript>이력을 탐색하려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download>이력서 PDF 다운로드</a></noscript>
   </main>
+  <footer class="wrap">
+    <a href="#top" data-icon="up">맨 위로</a>
+  </footer>
   <dialog id="gallery" aria-labelledby="project-title">
-    <div class="gallery-header">
+    <div class="dialog-head">
       <h2 id="project-title"></h2>
-      <button type="button" class="close" autofocus>닫기</button>
+      <button type="button" class="close" aria-label="닫기" autofocus data-icon="close"></button>
     </div>
     <figure>
       <div class="screen"></div>

@@ -1,0 +1,324 @@
+(() => {
+  'use strict';
+  const { groups, el, link, icon, section, renderItems, matches, searchHash } = window.resumeUI;
+  const resume = document.getElementById('resume');
+  const gallery = document.getElementById('gallery');
+
+  function button(text, className) {
+    const node = el('button', text, className);
+    node.type = 'button';
+    return node;
+  }
+
+  function choices(label) {
+    const box = el('div', '', 'choices');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', label);
+    return box;
+  }
+
+  function pressed(box, active) {
+    for (const control of box.children) {
+      control.setAttribute('aria-pressed', String(control === active));
+    }
+  }
+
+  function addControls(block, controls) {
+    const heading = block.querySelector('h2');
+    const top = el('div', '', 'section-top');
+    heading.before(top);
+    controls.classList.add('section-controls');
+    top.append(heading, controls);
+  }
+
+  // Keep the contact header, category bar and project gallery in place across views.
+  function setupViews() {
+    const nav = document.querySelector('.fields');
+    const anchors = [...nav.querySelectorAll('a')];
+    const blocks = new Map();
+    const form = document.querySelector('.search');
+    const input = form.querySelector('input');
+    const suggestions = form.querySelector('.suggestions');
+    const toolbar = document.querySelector('.toolbar');
+    const status = document.getElementById('status');
+    const year = document.getElementById('year');
+    const kind = document.getElementById('activity');
+    const years = new Set(groups.flatMap(group => group.items.flatMap(item => item.date.match(/20\d\d/g))));
+    for (const value of [...years].sort().reverse()) year.add(new Option(value + '년', value));
+    let current = groups[0].field;
+    let query = '';
+    let scope;
+
+    function buildSection(group) {
+      const block = section(group, false);
+      if (group.field === 'projects') projectGallery(block, group);
+      if (!group.kinds) return block;
+      const controls = choices(group.name + ' 구분');
+      for (const [id, label] of [['', '모든 ' + group.name], ...Object.entries(group.kinds)]) {
+        const option = button(label);
+        option.dataset.kind = id;
+        option.onclick = () => {
+          pressed(controls, option);
+          const items = id ? group.items.filter(item => item.kind === label) : group.items;
+          block.querySelector('.count').textContent = items.length;
+          renderItems(block, { ...group, items }, false);
+        };
+        controls.append(option);
+      }
+      pressed(controls, controls.firstElementChild);
+      addControls(block, controls);
+      return block;
+    }
+
+    function updateTabs(active) {
+      for (const anchor of anchors) {
+        const field = anchor.dataset.field;
+        anchor.href = query ? searchHash(query, field, year.value) : '#' + field;
+        if (field === active) anchor.setAttribute('aria-current', 'page');
+        else anchor.removeAttribute('aria-current');
+      }
+    }
+
+    function display(field) {
+      const selected = groups.find(group => group.field === field) || groups[0];
+      current = selected.field;
+      query = input.value = '';
+      toolbar.hidden = true;
+      updateTabs(current);
+      // Reuse visited sections to preserve the selected paper filter and project view.
+      if (!blocks.has(current)) blocks.set(current, buildSection(selected));
+      resume.replaceChildren(blocks.get(current));
+      document.title = selected.name + ' | 이영찬';
+    }
+
+    function inYear(date) {
+      if (!year.value) return true;
+      const [start, end = start] = date.split(' – ');
+      const last = end === '현재' ? new Date().getFullYear() : Number(end.slice(0, 4));
+      return Number(start.slice(0, 4)) <= Number(year.value) && Number(year.value) <= last;
+    }
+
+    function showResults(params) {
+      toolbar.hidden = false;
+      input.value = query;
+      scope = groups.find(group => group.field === params.get('field'));
+      year.value = years.has(params.get('year')) ? params.get('year') : '';
+      kind.hidden = !scope?.kinds;
+      kind.replaceChildren(new Option('모든 논문', ''));
+      for (const [id, label] of Object.entries(scope?.kinds || {})) {
+        kind.add(new Option(label, id, false, id === params.get('kind')));
+      }
+      updateTabs(scope?.field);
+      const results = document.createDocumentFragment();
+      let total = 0;
+      for (const group of scope ? [scope] : groups) {
+        const items = group.items.filter(item =>
+          inYear(item.date) && (!kind.value || item.kind === group.kinds[kind.value]) &&
+          matches(item, group, query));
+        if (!items.length) continue;
+        total += items.length;
+        const block = section({ ...group, items }, !scope);
+        if (group.field === 'projects') block.classList.add('compact');
+        results.append(block);
+      }
+      status.textContent = '“' + query + '” 검색 결과 ' + total + '건';
+      if (scope) status.append(link('모든 분야', searchHash(query, '', year.value)));
+      resume.replaceChildren(results);
+      document.title = query + ' 검색 결과 | 이영찬';
+    }
+
+    function readHash() {
+      suggestions.hidden = true;
+      const hash = location.hash.slice(1);
+      if (hash === 'top' || hash === 'main') return;
+      const params = new URLSearchParams(hash);
+      query = (params.get('q') || '').trim().slice(0, input.maxLength);
+      if (query) return showResults(params);
+      if (hash === 'work') return display('projects');
+      if (hash === 'activities') return display('events');
+      display(hash);
+    }
+
+    function navigate(hash) {
+      const main = document.getElementById('main');
+      const scrolled = main.getBoundingClientRect().top < nav.offsetHeight;
+      if (hash !== location.hash) history.pushState(null, '', hash);
+      readHash();
+      if (scrolled) main.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    for (const container of [nav, suggestions, status]) {
+      container.addEventListener('click', event => {
+        const anchor = event.target.closest('a');
+        if (!anchor || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+        event.preventDefault();
+        navigate(anchor.hash);
+      });
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const term = input.value.trim();
+      if (term) input.blur();
+      navigate(term ? searchHash(term) : '#' + current);
+    });
+    input.addEventListener('input', () => {
+      if (!input.value && query) navigate('#' + current);
+    });
+    for (const filter of [year, kind]) {
+      filter.addEventListener('change', () => navigate(searchHash(query, scope?.field, year.value, kind.value)));
+    }
+    document.getElementById('clear-search').addEventListener('click', () => {
+      navigate('#' + current);
+      nav.querySelector('[aria-current]').focus({ preventScroll: true });
+    });
+    document.querySelector('.skip').addEventListener('click', event => {
+      event.preventDefault();
+      const main = document.getElementById('main');
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
+    });
+    window.addEventListener('hashchange', readHash);
+    document.querySelector('footer a[href="#top"]').addEventListener('click', event => {
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+      document.querySelector('.profile h1').focus({ preventScroll: true });
+    });
+    readHash();
+    if (!resume.childElementCount && !query) display(current);
+  }
+
+  function copyAddress() {
+    const email = document.querySelector('#contact .email');
+    const copy = button('', 'copy');
+    copy.append(icon('copy'));
+    copy.setAttribute('aria-label', '이메일 주소 복사');
+    const message = el('span', '', 'copy-message');
+    message.setAttribute('role', 'status');
+    email.append(copy, message);
+    let timer;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(window.PORTFOLIO.email);
+        copy.replaceChildren(icon('check'));
+        message.textContent = '복사됨';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email.querySelector('a'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        message.textContent = '선택됨';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { copy.replaceChildren(icon('copy')); message.textContent = ''; }, 2200);
+    };
+  }
+
+  function projectGallery(block, group) {
+    const tabs = gallery.querySelector('.choices');
+    if (!group.items.length) return;
+    const visit = link('서비스 열기', group.items[0].links[0][1]);
+    visit.target = '_blank';
+    visit.rel = 'noopener noreferrer';
+    gallery.querySelector('.close').before(visit);
+    const screen = gallery.querySelector('.screen');
+    const caption = gallery.querySelector('figcaption');
+    let activeIndex;
+    let project;
+    function select(index) {
+      const [file, , description] = project.screens[index];
+      activeIndex = index;
+      const shot = new Image(1440, 900);
+      shot.src = 'assets/previews/' + file;
+      shot.alt = project.title + ' ' + project.screens[index][1];
+      screen.replaceChildren(shot);
+      caption.textContent = description;
+      pressed(tabs, tabs.children[index]);
+    }
+    function open(item, index) {
+      project = item;
+      gallery.querySelector('h2').textContent = item.title;
+      visit.href = item.links[0][1];
+      visit.setAttribute('aria-label', item.title + ' 서비스 열기 (새 창)');
+      tabs.replaceChildren(...item.screens.map(([, label], i) => {
+        const option = button(label);
+        option.onclick = () => select(i);
+        return option;
+      }));
+      select(index);
+      gallery.showModal();
+    }
+    gallery.addEventListener('keydown', event => {
+      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const total = project.screens.length;
+      select((activeIndex + direction + total) % total);
+      if (tabs.contains(document.activeElement)) tabs.children[activeIndex].focus();
+    });
+    const modes = choices('프로젝트 표시 방식');
+    for (const [mode, label] of [['grid', '이미지 보기'], ['list', '목록 보기']]) {
+      const toggle = button('');
+      toggle.setAttribute('aria-label', label);
+      toggle.append(icon(mode));
+      toggle.onclick = () => {
+        pressed(modes, toggle);
+        block.classList.toggle('compact', mode === 'list');
+      };
+      modes.append(toggle);
+    }
+    pressed(modes, modes.firstElementChild);
+    addControls(block, modes);
+
+    block.querySelectorAll('.project').forEach((row, i) => {
+      const item = group.items[i];
+      if (!item.screens?.length) return;
+      const preview = button('', 'preview');
+      preview.setAttribute('aria-haspopup', 'dialog');
+      const shots = item.screens.map(([file], index) => {
+        const image = new Image(1440, 900);
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = 'assets/previews/' + file;
+        preview.append(image);
+        return image;
+      });
+      let frame = 0;
+      function show(index) {
+        frame = index;
+        shots.forEach((shot, i) => { shot.hidden = i !== index; });
+        preview.setAttribute('aria-label', item.title + ' ' + item.screens[index][1] + ' 화면 크게 보기');
+      }
+      // Only scrub after crossing a boundary, so arriving over a preview never replaces its cover.
+      let previousZone;
+      preview.onpointermove = event => {
+        if (event.pointerType !== 'mouse') return;
+        const zone = Math.floor(event.offsetX * shots.length / preview.clientWidth);
+        if (previousZone !== undefined && zone !== previousZone && shots[zone]) show(zone);
+        previousZone = zone;
+      };
+      preview.onpointerleave = () => { previousZone = undefined; };
+      preview.onkeydown = event => {
+        if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+        event.preventDefault();
+        show((frame + shots.length + (event.key === 'ArrowRight' ? 1 : -1)) % shots.length);
+      };
+      preview.append(icon('expand'));
+      preview.onclick = () => open(item, frame);
+      show(0);
+      row.prepend(preview);
+    });
+  }
+
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.querySelector('.close').onclick = () => dialog.close();
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+  setupViews();
+  copyAddress();
+})();
