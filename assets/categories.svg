@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="50" viewBox="0 0 500 50">
+  <!-- Ten 50 × 50 cells. Order is mapped by data-field in site.css. -->
+  <defs>
+    <linearGradient id="green" x2=".2" y2="1">
+      <stop stop-color="#36df80"/><stop offset="1" stop-color="#04bf5a"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".35" y2="1">
+      <stop stop-color="#719cff"/><stop offset="1" stop-color="#4270fa"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".25" y2="1">
+      <stop stop-color="#a473ff"/><stop offset="1" stop-color="#7445ef"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".25" y2="1">
+      <stop stop-color="#ffda45"/><stop offset="1" stop-color="#ffa20b"/>
+    </linearGradient>
+    <linearGradient id="coral" x2=".3" y2="1">
+      <stop stop-color="#ff8185"/><stop offset="1" stop-color="#ff466b"/>
+    </linearGradient>
+  </defs>
+
+  <g id="profile">
+    <rect x="19" y="11" width="12" height="9" rx="2.5" fill="none" stroke="#048e50" stroke-width="3.4"/>
+    <rect x="9" y="16" width="32" height="23" rx="4" fill="#00b456"/>
+    <path d="M9 25h32v3q-16 5-32 0Z" fill="#069a4c"/>
+    <path d="M13 15h24a4 4 0 0 1 4 4v6q-16 6-32 0v-6a4 4 0 0 1 4-4" fill="url(#green)"/>
+    <rect x="22" y="24.5" width="6" height="6" rx="1.4" fill="white"/>
+  </g>
+
+  <g id="projects" transform="translate(50)">
+    <path d="M8.5 16a4 4 0 0 1 4-4h8l4.5 4h12a3.5 3.5 0 0 1 3.5 3.5V35H8.5Z" fill="#365ce0"/>
+    <rect x="12" y="18" width="25" height="12" rx="2" fill="#e4f1ff"/>
+    <rect x="8.5" y="20.5" width="33" height="18.5" rx="3.5" fill="url(#blue)"/>
+    <path d="m20 26.5-4 3.5 4 3.5m10-7 4 3.5-4 3.5m-3.5-8-3 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g id="teaching" transform="translate(100)">
+    <path d="M25 30v6m-7 4 7-5 7 5" stroke="#11794d" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <rect x="10" y="12" width="30" height="22" rx="3" fill="url(#green)"/>
+    <rect x="8" y="10.5" width="34" height="4" rx="2" fill="#008c4a"/>
+    <path d="M21.5 19.5a1 1 0 0 1 1.5-.9l8 4.6a1 1 0 0 1 0 1.7l-8 4.6a1 1 0 0 1-1.5-.9Z" fill="#fff"/>
+  </g>
+
+  <g id="mentoring" transform="translate(150)">
+    <path d="M23 11h12a6.5 6.5 0 0 1 6.5 6.5v8a6.5 6.5 0 0 1-4.5 6.2l.4 4.4-7-4.1H23a6.5 6.5 0 0 1-6.5-6.5v-8A6.5 6.5 0 0 1 23 11" fill="#cbb6ff"/>
+    <path d="M15 17h12a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7h-7l-6.3 4a.55.55 0 0 1-.9-.5l.4-3.7A7 7 0 0 1 8 30v-6a7 7 0 0 1 7-7" fill="url(#violet)"/>
+    <g fill="#fff"><circle cx="15" cy="27" r="1.8"/><circle cx="21" cy="27" r="1.8"/><circle cx="27" cy="27" r="1.8"/></g>
+  </g>
+
+  <g id="judging" transform="translate(200)">
+    <rect x="12" y="11" width="26" height="30" rx="4" fill="#06bc91"/>
+    <rect x="15.5" y="15" width="19" height="22" rx="1.5" fill="#edfffa"/>
+    <rect x="19" y="9" width="12" height="8" rx="2.5" fill="#008164"/>
+    <path d="m19.5 25.5 4 4 7-8" fill="none" stroke="#00b780" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <g id="research" transform="translate(250)">
+    <rect x="10" y="13" width="24" height="28" rx="3" fill="#c3d9ff"/>
+    <path d="M17 9h14l8 8v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3" fill="url(#blue)"/>
+    <path d="M31 9v6a2 2 0 0 0 2 2h6Z" fill="#234dc9"/>
+    <path d="M19 16h7m-7 6h15m-15 4.5h15M19 31h9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g id="awards" transform="translate(300)">
+    <path d="M16 14h-6c0 9 4 12 10 12m14-12h6c0 9-4 12-10 12" stroke="#ffa61a" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+    <path d="M22.5 29h5l1.5 8h-8Z" fill="#ff951a"/>
+    <path d="M14.5 10h21v9.5C35.5 26 31 31 25 31s-10.5-5-10.5-11.5Z" fill="url(#gold)"/>
+    <path d="m25 13.6 2 4 4.4.7-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.7Z" fill="white"/>
+    <rect x="16.5" y="36" width="17" height="4.5" rx="1.7" fill="#ffb120"/>
+  </g>
+
+  <g id="certifications" transform="translate(350)">
+    <path d="M13 22h24v10q-12 10-24 0Z" fill="#2944b9"/>
+    <path d="M13 22h24v7l-12 5-12-5Z" fill="#1c3694"/>
+    <path d="m24 11.4-16.5 8a1 1 0 0 0 0 1.8L24 29a2.4 2.4 0 0 0 2 0l16.5-7.8a1 1 0 0 0 0-1.8l-16.5-8a2.4 2.4 0 0 0-2 0" fill="url(#blue)"/>
+    <path d="m25 20 14 4v8" stroke="#ffc029" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M37.6 31h2.8l1 5h-4.8Z" fill="#ffb01b"/>
+  </g>
+
+  <g id="events" transform="translate(400)">
+    <rect x="10" y="13" width="30" height="27" rx="4" fill="#ffe1e5"/>
+    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#coral)"/>
+    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#d42f54" stroke-width="3.6" stroke-linecap="round"/>
+    <g fill="#f55473">
+      <rect x="15" y="24.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="24.5" width="5" height="4.5" rx="1"/><rect x="30" y="24.5" width="5" height="4.5" rx="1"/>
+      <rect x="15" y="31.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="31.5" width="5" height="4.5" rx="1"/>
+    </g>
+  </g>
+
+  <g id="volunteering" transform="translate(450)">
+    <path d="M26 26.5c-2.5-2-10-6.8-10-12 0-5.8 6.5-7.6 10-3.1 3.5-4.5 10-2.7 10 3.1 0 5.2-7.5 10-10 12" fill="url(#coral)"/>
+    <path d="M13 29h3l4-2a4 4 0 0 1 3 0l6 2a2.1 2.1 0 0 1-.7 4H23l6.5 1 9-5.3c3-1.7 5.2 1.9 2.5 4l-10 7a6 6 0 0 1-4 .8L13 38Z" fill="url(#green)"/>
+    <rect x="8" y="27" width="7.5" height="13" rx="2" fill="#008950"/>
+  </g>
+</svg>

@@ -15,38 +15,43 @@
   <meta property="og:image:alt" content="이영찬 프로필 캐릭터">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=resume3">
-  <link rel="stylesheet" href="assets/site.css?v=profile9">
-  <link rel="stylesheet" href="assets/portfolio.css?v=profile9">
+  <link rel="stylesheet" href="assets/site.css?v=layout1">
+  <link rel="stylesheet" href="assets/portfolio.css?v=layout1">
+  <link rel="stylesheet" href="assets/intro.css?v=pass1">
+  <script>
+    // Cover the first paint only while the introduction is starting.
+    if (matchMedia('screen and (prefers-reduced-motion: no-preference)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('intro-pending');
+      setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1800);
+    }
+  </script>
   <script defer src="assets/history.js?v=resume7"></script>
   <script defer src="assets/activities.js"></script>
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
-  <script defer src="assets/site.js?v=profile9"></script>
-  <script defer src="assets/portfolio.js?v=profile9"></script>
+  <script defer src="assets/site.js?v=careers1"></script>
+  <script defer src="assets/portfolio.js?v=pass1"></script>
+  <script defer src="assets/intro.js?v=pass1"></script>
 </head>
-<body id="top" class="home">
+<body class="home">
   <a class="skip" href="#main">본문 바로가기</a>
   <header class="profile wrap">
     <div class="portrait">
       <img src="assets/character.png" width="474" height="526" alt="이영찬 프로필 캐릭터" fetchpriority="high">
     </div>
-    <h1 translate="no" tabindex="-1">이영찬 <span lang="en">Young Chan Lee</span></h1>
-    <nav class="social" aria-label="외부 채널">
-      <a href="https://github.com/dldudcks1779" data-icon="github" translate="no">GitHub</a>
-      <a href="https://www.instagram.com/_ychan2/" data-icon="instagram" aria-label="인스타그램 @_ychan2">인스타그램</a>
-      <a href="https://blog.naver.com/dldudcks1779" data-icon="blog">블로그</a>
-    </nav>
+    <h1 translate="no">이영찬 <span lang="en">Young Chan Lee</span></h1>
     <address id="contact" translate="no"></address>
-    <a class="download" href="resume.pdf" download="이영찬_이력서.pdf" type="application/pdf" data-icon="download" aria-label="이력서 PDF 다운로드">이력서 PDF</a>
+    <nav class="social" aria-label="외부 채널">
+      <a href="https://github.com/dldudcks1779" data-icon="github" lang="en" translate="no">GitHub</a>
+      <a href="https://www.instagram.com/_ychan2/" data-icon="instagram" lang="en" translate="no" aria-label="Instagram @_ychan2">Instagram</a>
+      <a href="https://blog.naver.com/dldudcks1779" data-icon="blog" lang="en" translate="no">Blog</a>
+    </nav>
   </header>
-  <div class="navigation">
-    <div class="nav-row wrap">
-      <form role="search" class="search">
-        <input type="search" name="q" aria-label="이력 검색" placeholder="이력 검색" autocomplete="off" maxlength="100">
-        <button aria-label="검색하기" type="submit" data-icon="search"></button>
-      </form>
-      <nav class="fields" aria-label="이력 카테고리"></nav>
-    </div>
-  </div>
+  <form role="search" class="search">
+    <button aria-label="검색하기" type="submit" data-icon="search"></button>
+    <input type="search" name="q" aria-label="이력 검색" placeholder="이력 검색" autocomplete="off" maxlength="100">
+  </form>
+  <nav class="fields" aria-label="이력 카테고리"></nav>
   <main id="main" class="wrap">
     <div class="toolbar" hidden>
       <p id="status" role="status"></p>
@@ -57,11 +62,8 @@
       </div>
     </div>
     <div id="resume"></div>
-    <noscript>이력을 탐색하려면 자바스크립트를 켜 주세요. <a href="resume.pdf" download>이력서 PDF 다운로드</a></noscript>
+    <noscript>이력을 탐색하려면 자바스크립트를 켜 주세요.</noscript>
   </main>
-  <footer class="wrap">
-    <a href="#top" data-icon="up">맨 위로</a>
-  </footer>
   <dialog id="gallery" aria-labelledby="project-title">
     <div class="dialog-head">
       <h2 id="project-title"></h2>
@@ -72,6 +74,25 @@
       <figcaption aria-live="polite"></figcaption>
     </figure>
     <div class="choices" role="group" aria-label="미리보기 화면"></div>
+  </dialog>
+  <dialog id="intro" aria-label="프로필 사원증" aria-describedby="intro-help">
+    <div class="lanyard" aria-hidden="true"></div>
+    <div class="lanyard front" aria-hidden="true"></div>
+    <div class="badge" aria-hidden="true" translate="no">
+      <div class="badge-case"></div>
+      <div class="badge-clip"></div>
+      <div class="badge-heading">
+        <img src="assets/mark.svg" alt="" width="24" height="24">
+        <span>PORTFOLIO</span>
+      </div>
+      <div class="badge-portrait"></div>
+      <div class="badge-name"></div>
+      <div class="badge-contact"></div>
+    </div>
+    <div class="intro-actions">
+      <p id="intro-help">사원증을 당겨 보세요</p>
+      <button type="button" class="intro-skip">건너뛰기 <span aria-hidden="true">→</span></button>
+    </div>
   </dialog>
 </body>
 </html>

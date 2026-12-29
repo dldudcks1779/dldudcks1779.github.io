@@ -1,0 +1,104 @@
+/* The pass is sized in em so its hardware, print and photograph scale together. */
+@media screen {
+  .intro-pending::before {
+    content: ""; position: fixed; inset: 0; z-index: 10; background: #f7f9f8;
+    pointer-events: none;
+  }
+}
+#intro {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; box-shadow: none;
+  background: transparent;
+  color: var(--ink); font-size: min(16px, 4vw, 2.3vh); font-size: min(16px, 4vw, 2.3svh);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#intro::backdrop { background: transparent; }
+#intro:focus-visible { outline: none; }
+#intro::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 46% 38%, #fff 12%, #f8faf9 60%, #edf1f0);
+}
+/* Let the photo clear the search field before the page becomes visible. */
+#intro.revealing::before { opacity: 0; transition: opacity .24s ease-in-out .16s; }
+body:has(#intro.revealing) .profile .portrait { visibility: hidden; }
+.revealing .badge-portrait { background: var(--soft); }
+.revealing .lanyard, .revealing .badge > :not(.badge-portrait), .revealing .badge::after,
+.revealing .intro-actions { opacity: 0; transition: opacity .16s ease; }
+.lanyard, .badge {
+  position: absolute; left: 50%; will-change: transform;
+}
+.lanyard {
+  bottom: 100%; width: 1.95em; height: 130%; margin-left: -.975em;
+  transform-origin: center bottom; pointer-events: none;
+  background: #028447 url("strap.svg") center bottom / 100% auto repeat-y;
+  box-shadow: 2px 2px 5px #102f2024, 10px 8px 24px #0c38291c;
+}
+.lanyard:not(.front) { filter: brightness(.78); }
+.badge {
+  top: 0; width: 20em; height: 32.75em; margin-left: -10em;
+  transform-origin: center top; cursor: grab; isolation: isolate;
+}
+.badge:active { cursor: grabbing; }
+.badge > * { position: absolute; pointer-events: none; }
+.badge-case {
+  inset: 4em 0 0; border-radius: 1.35em;
+  background: linear-gradient(135deg, #fff 2%, #d3dddf 36%, #fafdfd 65%, #ccd4d5);
+  box-shadow: inset 0 0 0 1px #fff9, 0 0 0 1px #c3cdce, 0 2px 0 #b6c2c1,
+    0 .5em .7em -.3em #15291e26, .75em 1.65em 3.3em -.55em #112d222b;
+}
+.badge-case::before {
+  content: ""; position: absolute; inset: .42em; border-radius: 1em;
+  background: linear-gradient(155deg, #fff 15%, #fdfefd 75%, #f4f7f5);
+  box-shadow: 0 0 0 1px #25372f10, 0 2px 3px #263f3114;
+}
+.badge-case::after {
+  content: ""; position: absolute; inset: auto .42em .42em; height: 1.22em;
+  border-radius: 0 0 1em 1em;
+  background: linear-gradient(116deg, #03c75a 0 67%, #01ac55 67% 78%, #00834b 78%);
+}
+.badge-clip {
+  top: -1em; left: 50%; width: 4.5em; height: 7em; margin-left: -2.25em;
+  background: url("clip.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #0c241e30);
+}
+.badge-heading {
+  top: 5.72em; left: 1.78em; right: 1.78em;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.badge-heading img { width: 1.52em; height: 1.52em; }
+.badge-heading span { color: #55645e; font-size: .64em; font-weight: 720; letter-spacing: .15em; }
+.badge-portrait {
+  top: 7.9em; left: 50%; width: 10.25em; height: 10.25em; margin-left: -5.125em;
+  border-radius: 50%; overflow: hidden; background: linear-gradient(155deg, #f3fbf6, #dbf4e6);
+  box-shadow: inset 0 0 0 1px #193e2c08;
+}
+.badge-portrait img { display: block; width: 94%; height: auto; margin: 2% auto 0; }
+.badge-name { top: 19em; width: 100%; text-align: center; line-height: 1.2; }
+.badge-name strong { display: block; font-size: 2.15em; font-weight: 800; letter-spacing: -.045em; }
+.badge-name span { display: block; margin-top: .2em; font-size: 1.08em; font-weight: 500; color: #5e6664; }
+.badge-contact {
+  top: 24.4em; left: 1.8em; right: 1.8em; border-top: 1px solid #e4ebe6;
+  padding-top: 1em; display: grid; justify-content: center; gap: .5em;
+}
+.badge-contact span { display: flex; align-items: center; gap: .65em; font-size: .97em; letter-spacing: -.01em; }
+.badge-contact .icon { width: 1.23em; height: 1.23em; }
+.badge::after {
+  content: ""; position: absolute; inset: 4em 0 0; pointer-events: none; border-radius: 1.35em;
+  background: linear-gradient(120deg, transparent 24%, #fff4 40%, transparent 48%) no-repeat;
+  background-size: 200% 100%; background-position: var(--glint, 70%) 0;
+}
+.intro-actions {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: max(3.5%, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 5px; font-size: 14px; color: #616a65; white-space: nowrap;
+}
+#intro-help { padding: 0 15px; border-right: 1px solid #d3dbd8; line-height: 1; }
+.intro-skip { padding: 0 12px; min-height: 44px; font-weight: 600; color: #33423b; border-radius: 24px; }
+.intro-skip span { margin-left: 5px; }
+.intro-skip:hover { background: #132a1e0a; color: var(--ink); }
+@media (max-height: 480px) {
+  .intro-actions { left: auto; transform: none; right: 2%; bottom: 2%; }
+  #intro-help { display: none; }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  #intro, .intro-pending::before { display: none; }
+}

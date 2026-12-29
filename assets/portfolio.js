@@ -49,25 +49,35 @@
     let query = '';
     let scope;
 
-    function buildSection(group) {
-      const block = section(group, false);
-      if (group.field === 'projects') projectGallery(block, group);
-      if (!group.kinds) return block;
+    function paperSection(group) {
+      const itemsFor = label => group.items.filter(item => item.kind === label);
+      const block = section({ ...group, items: itemsFor(group.kinds.journal) }, false);
       const controls = choices(group.name + ' 구분');
-      for (const [id, label] of [['', '모든 ' + group.name], ...Object.entries(group.kinds)]) {
+      for (const [id, label] of Object.entries(group.kinds)) {
         const option = button(label);
         option.dataset.kind = id;
+        option.setAttribute('aria-pressed', String(id === 'journal'));
         option.onclick = () => {
           pressed(controls, option);
-          const items = id ? group.items.filter(item => item.kind === label) : group.items;
+          const items = itemsFor(label);
           block.querySelector('.count').textContent = items.length;
           renderItems(block, { ...group, items }, false);
         };
         controls.append(option);
       }
-      pressed(controls, controls.firstElementChild);
       addControls(block, controls);
       return block;
+    }
+
+    function categorySection(group) {
+      // Only the paper list starts fresh each time the category opens.
+      if (group.kinds) return paperSection(group);
+      if (!blocks.has(group.field)) {
+        const block = section(group, false);
+        if (group.field === 'projects') projectGallery(block, group);
+        blocks.set(group.field, block);
+      }
+      return blocks.get(group.field);
     }
 
     function updateTabs(active) {
@@ -85,9 +95,7 @@
       query = input.value = '';
       toolbar.hidden = true;
       updateTabs(current);
-      // Reuse visited sections to preserve the selected paper filter and project view.
-      if (!blocks.has(current)) blocks.set(current, buildSection(selected));
-      resume.replaceChildren(blocks.get(current));
+      resume.replaceChildren(categorySection(selected));
       document.title = selected.name + ' | 이영찬';
     }
 
@@ -104,7 +112,7 @@
       scope = groups.find(group => group.field === params.get('field'));
       year.value = years.has(params.get('year')) ? params.get('year') : '';
       kind.hidden = !scope?.kinds;
-      kind.replaceChildren(new Option('모든 논문', ''));
+      kind.replaceChildren();
       for (const [id, label] of Object.entries(scope?.kinds || {})) {
         kind.add(new Option(label, id, false, id === params.get('kind')));
       }
@@ -117,7 +125,8 @@
           matches(item, group, query));
         if (!items.length) continue;
         total += items.length;
-        const block = section({ ...group, items }, !scope);
+        const matchesBothKinds = !scope && group.kinds && items.some(item => item.kind !== items[0].kind);
+        const block = matchesBothKinds ? paperSection({ ...group, items }) : section({ ...group, items }, !scope);
         if (group.field === 'projects') block.classList.add('compact');
         results.append(block);
       }
@@ -130,7 +139,7 @@
     function readHash() {
       suggestions.hidden = true;
       const hash = location.hash.slice(1);
-      if (hash === 'top' || hash === 'main') return;
+      if (hash === 'main') return;
       const params = new URLSearchParams(hash);
       query = (params.get('q') || '').trim().slice(0, input.maxLength);
       if (query) return showResults(params);
@@ -157,6 +166,10 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       const term = input.value.trim();
+      if (!term && !query) {
+        input.focus();
+        return;
+      }
       if (term) input.blur();
       navigate(term ? searchHash(term) : '#' + current);
     });
@@ -178,11 +191,6 @@
       main.scrollIntoView();
     });
     window.addEventListener('hashchange', readHash);
-    document.querySelector('footer a[href="#top"]').addEventListener('click', event => {
-      event.preventDefault();
-      window.scrollTo({ top: 0 });
-      document.querySelector('.profile h1').focus({ preventScroll: true });
-    });
     readHash();
     if (!resume.childElementCount && !query) display(current);
   }
@@ -190,7 +198,10 @@
   function copyAddress() {
     const email = document.querySelector('#contact .email');
     const copy = button('', 'copy');
-    copy.append(icon('copy'));
+    const copyIcon = icon('copy');
+    const checkIcon = icon('check');
+    checkIcon.classList.add('copy-check');
+    copy.append(copyIcon);
     copy.setAttribute('aria-label', '이메일 주소 복사');
     const message = el('span', '', 'copy-message');
     message.setAttribute('role', 'status');
@@ -199,18 +210,22 @@
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(window.PORTFOLIO.email);
-        copy.replaceChildren(icon('check'));
-        message.textContent = '복사됨';
+        copy.replaceChildren(checkIcon);
+        message.textContent = '이메일 주소를 복사했습니다.';
       } catch {
+        copy.replaceChildren(copyIcon);
         const range = document.createRange();
         range.selectNodeContents(email.querySelector('a'));
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        message.textContent = '선택됨';
+        message.textContent = '이메일 주소를 선택했습니다. 직접 복사해 주세요.';
       }
       clearTimeout(timer);
-      timer = setTimeout(() => { copy.replaceChildren(icon('copy')); message.textContent = ''; }, 2200);
+      timer = setTimeout(() => {
+        copy.replaceChildren(copyIcon);
+        message.textContent = '';
+      }, 1500);
     };
   }
 
@@ -310,15 +325,13 @@
     });
   }
 
-  for (const dialog of document.querySelectorAll('dialog')) {
-    dialog.querySelector('.close').onclick = () => dialog.close();
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-  }
+  gallery.querySelector('.close').onclick = () => gallery.close();
+  gallery.addEventListener('click', event => {
+    if (event.target !== gallery) return;
+    const rect = gallery.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) gallery.close();
+  });
   setupViews();
   copyAddress();
 })();

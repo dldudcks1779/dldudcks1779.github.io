@@ -5,16 +5,14 @@
     search: 'M17 17l5 5M19.5 10.7a8.8 8.8 0 1 1-17.6 0 8.8 8.8 0 0 1 17.6 0',
     copy: 'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h11',
     check: 'M3 12l6 6L21 6',
-    download: 'M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5',
     grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
     list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
-    up: 'M12 21V3m-7 7 7-7 7 7',
     open: 'M5 19 19 5M7 5h12v12',
     close: 'M5 5l14 14M5 19 19 5',
     expand: 'M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5',
   };
   const channels = {
-    mail: '<rect x="1" y="3.5" width="22" height="17" rx="3.5" fill="#357af6"/><path d="m3.8 7 7 5.2a2 2 0 0 0 2.4 0l7-5.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>',
+    mail: '<rect x="1" y="3.5" width="22" height="17" rx="3.5" fill="#03b85a"/><path d="m3.8 7 7 5.2a2 2 0 0 0 2.4 0l7-5.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>',
     phone: '<path fill="#03b85a" d="M7.6 2.8 10 7.7a1.8 1.8 0 0 1-.5 2.2L7.9 11a13.4 13.4 0 0 0 5.2 5.2l1.2-1.6c.5-.7 1.4-.9 2.2-.5l4.8 2.3c1.8.9.3 5.7-2.7 5.7C11 22.1 1.9 13 1.9 5.4c0-3 4.8-4.5 5.7-2.6Z"/><path d="M14.4 2.9a8.2 8.2 0 0 1 6.7 6.7m-7-2.7a4.2 4.2 0 0 1 3 3" fill="none" stroke="#03b85a" stroke-width="2" stroke-linecap="round"/>',
     instagram: '<defs><linearGradient id="instagram-color" x1="12%" y1="100%" x2="88%" y2="0%"><stop stop-color="#ffb52c"/><stop offset=".38" stop-color="#fc344d"/><stop offset=".7" stop-color="#d70083"/><stop offset="1" stop-color="#7045d8"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-color)"/><g fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="4.2"/><circle cx="12" cy="12" r="3.4"/></g><circle cx="16.3" cy="7.8" r="1" fill="#fff"/>',
     github: '<path fill="#1d1e20" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.8-.25.8-.56l-.02-2.15c-3.2.7-3.88-1.36-3.88-1.36-.53-1.32-1.29-1.67-1.29-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.76 2.7 1.25 3.37.95.1-.75.4-1.26.73-1.55-2.56-.3-5.25-1.28-5.25-5.7 0-1.25.45-2.28 1.2-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.75 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04a4.43 4.43 0 0 1 1.2 3.09c0 4.43-2.7 5.4-5.27 5.7.41.35.78 1.05.78 2.13l-.01 3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7"/>',
@@ -233,12 +231,18 @@
       let total = 0;
       if (q) {
         for (const group of groups) {
-          const count = group.items.filter(item => matches(item, group, q)).length;
-          if (!count) continue;
-          total += count;
-          const a = link(group.name, searchHash(q, group.field));
-          a.append(el('span', count + '건'));
-          suggestions.append(a);
+          const items = group.items.filter(item => matches(item, group, q));
+          if (!items.length) continue;
+          total += items.length;
+          const kinds = group.kinds ? Object.entries(group.kinds) : [['', '']];
+          for (const [id, label] of kinds) {
+            const count = label ? items.filter(item => item.kind === label).length : items.length;
+            if (!count) continue;
+            const title = label ? group.name + ' · ' + label : group.name;
+            const a = link(title, searchHash(q, group.field, '', id));
+            a.append(el('span', count + '건'));
+            suggestions.append(a);
+          }
         }
         if (total) {
           const all = link('모든 분야에서 검색', searchHash(q));
