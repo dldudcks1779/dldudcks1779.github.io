@@ -96,7 +96,6 @@
       toolbar.hidden = true;
       updateTabs(current);
       resume.replaceChildren(categorySection(selected));
-      document.title = selected.name + ' | 이영찬';
     }
 
     function inYear(date) {
@@ -133,7 +132,6 @@
       status.textContent = '“' + query + '” 검색 결과 ' + total + '건';
       if (scope) status.append(link('모든 분야', searchHash(query, '', year.value)));
       resume.replaceChildren(results);
-      document.title = query + ' 검색 결과 | 이영찬';
     }
 
     function readHash() {

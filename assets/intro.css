@@ -27,7 +27,8 @@
   box-shadow: 0 0 2em #0b1c2566, 0 0 .3em #08191999;
   transition: transform 1s cubic-bezier(.62,.04,.22,1);
 }
-.door-left { left: 0; width: var(--seam); }
+/* Only the glass stops at the seam. The pass and strap can swing across both doors. */
+.door-left { left: 0; width: var(--seam); overflow: visible; z-index: 1; }
 .door-right { left: var(--seam); right: 0; }
 .opening .door-left { transform: translateX(calc(-100% - 5em)); }
 .opening .door-right { transform: translateX(calc(var(--seam) + 5em)); }
@@ -37,7 +38,7 @@
     url("lobby.webp") center / cover no-repeat #94b9bb;
   filter: saturate(.78);
 }
-.door-left::before { left: 0; }
+.door-left::before { left: 0; clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
 .door-right::before { right: 0; }
 .door-panel, .door-right::after {
   position: absolute; inset-block: 0;
@@ -65,6 +66,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
 }
 .access > * { flex: none; }
+.reel, .lanyard, .badge { translate: 0 var(--drop, 0px); }
 .lanyard, .reel::before {
   position: absolute; left: 50%; width: 1.4em; margin-left: -.7em;
   background: repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 3px),
@@ -74,17 +76,21 @@
 .lanyard { top: 2.15em; transform-origin: center top; }
 .reel {
   position: relative; width: 4.3em; height: 4.3em; border-radius: 50%;
-  display: grid; place-items: center; color: white;
   background: conic-gradient(from -50deg,#aab0b0,#fafdff 12%,#777e80 34%,#eaedef 55%,#717979 80%,#b4bcc0);
   box-shadow: 0 0 0 1px #232c30a6, .12em .32em .5em #080f144d;
 }
 .reel::before { content: ""; bottom: 100%; height: 100vh; }
-.reel svg {
-  width: 86%; height: 86%; padding: .32em; border-radius: 50%; background: #272b30;
-  box-shadow: inset 0 .8em 1em #fff2, inset 0 0 0 1px #080d11;
-  transition: background-color .15s;
+.reel::after {
+  content: ""; position: absolute; inset: .24em; border-radius: 50%;
+  background: radial-gradient(ellipse at 32% 15%, #383c41, #24272c 58%, #17191c);
+  border: .14em solid #13171a;
+  box-shadow: inset 0 .1em .12em #fff2, 0 0 0 1px #080d11;
+  transition: border-color .15s, box-shadow .15s;
 }
-.approved .reel svg { background-color: #00893e; }
+.approved .reel::after {
+  border-color: #88ffb2;
+  box-shadow: inset 0 0 .5em #00d97099, 0 0 .65em #00dc74;
+}
 .badge {
   --lift: 0; --glint: 82%;
   position: relative; z-index: 1; width: 20em; height: 32.75em;
@@ -121,12 +127,6 @@
   mask: url("clip.svg") center / contain no-repeat;
   background: linear-gradient(105deg, transparent 41%, #fff9 49%, transparent 55%) var(--glint) 0 / 220% 100% no-repeat;
 }
-.badge-heading {
-  top: 5.72em; left: 1.78em; right: 1.78em;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.badge-heading img { width: 1.52em; height: 1.52em; }
-.badge-heading span { color: #55645e; font-size: .64em; font-weight: 720; letter-spacing: .15em; }
 .badge-portrait {
   top: 7.9em; left: 50%; width: 10.25em; height: 10.25em; margin-left: -5.125em;
   border-radius: 50%; overflow: hidden; background: linear-gradient(155deg, #f3fbf6, #dbf4e6);
@@ -194,7 +194,6 @@
     font-size: min(2vw, (100svh - 72px - var(--safe)) / 42);
   }
   .badge { width: 32em; height: 22em; }
-  .badge-heading { top: 5.5em; left: 1.5em; right: 1.5em; }
   .badge-portrait { top: 8em; left: 1.5em; margin: 0; }
   .badge-name { top: 7.5em; left: 13em; width: auto; text-align: left; }
   .badge-name strong { font-size: 2.45em; }

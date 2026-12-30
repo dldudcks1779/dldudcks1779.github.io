@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="50" viewBox="0 0 500 50">
   <!-- Ten 50 × 50 cells. Order is mapped by data-field in site.css. -->
   <defs>
+    <linearGradient id="leather" x2=".2" y2="1">
+      <stop stop-color="#965f42"/><stop offset="1" stop-color="#693d29"/>
+    </linearGradient>
+    <linearGradient id="folder" x2=".15" y2="1">
+      <stop stop-color="#ffe58b"/><stop offset="1" stop-color="#ffc43a"/>
+    </linearGradient>
     <linearGradient id="green" x2=".2" y2="1">
       <stop stop-color="#36df80"/><stop offset="1" stop-color="#04bf5a"/>
     </linearGradient>
     <linearGradient id="blue" x2=".35" y2="1">
       <stop stop-color="#719cff"/><stop offset="1" stop-color="#4270fa"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2=".4" y2="1">
+      <stop stop-color="#79baff"/><stop offset="1" stop-color="#3b70ee"/>
+    </linearGradient>
+    <linearGradient id="indigo" x2=".25" y2="1">
+      <stop stop-color="#829cff"/><stop offset="1" stop-color="#4656d5"/>
     </linearGradient>
     <linearGradient id="violet" x2=".25" y2="1">
       <stop stop-color="#a473ff"/><stop offset="1" stop-color="#7445ef"/>
@@ -16,34 +28,61 @@
     <linearGradient id="coral" x2=".3" y2="1">
       <stop stop-color="#ff8185"/><stop offset="1" stop-color="#ff466b"/>
     </linearGradient>
+    <linearGradient id="sky" x2=".25" y2="1">
+      <stop stop-color="#54c4ff"/><stop offset="1" stop-color="#188af4"/>
+    </linearGradient>
+    <linearGradient id="palm" x2=".2" y2="1">
+      <stop stop-color="#ffdab6"/><stop offset="1" stop-color="#eb996d"/>
+    </linearGradient>
   </defs>
 
   <g id="profile">
-    <rect x="19" y="11" width="12" height="9" rx="2.5" fill="none" stroke="#048e50" stroke-width="3.4"/>
-    <rect x="9" y="16" width="32" height="23" rx="4" fill="#00b456"/>
-    <path d="M9 25h32v3q-16 5-32 0Z" fill="#069a4c"/>
-    <path d="M13 15h24a4 4 0 0 1 4 4v6q-16 6-32 0v-6a4 4 0 0 1 4-4" fill="url(#green)"/>
-    <rect x="22" y="24.5" width="6" height="6" rx="1.4" fill="white"/>
+    <rect x="19" y="11" width="12" height="9" rx="2.5" fill="none" stroke="#533324" stroke-width="3.4"/>
+    <rect x="9" y="16" width="32" height="23" rx="4" fill="#593424"/>
+    <path d="M9 25h32v3q-16 5-32 0Z" fill="#3d2118"/>
+    <path d="M13 15h24a4 4 0 0 1 4 4v6q-16 6-32 0v-6a4 4 0 0 1 4-4" fill="url(#leather)"/>
+    <rect x="22" y="24.5" width="6" height="6" rx="1.4" fill="#ffda91"/>
   </g>
 
   <g id="projects" transform="translate(50)">
-    <path d="M8.5 16a4 4 0 0 1 4-4h8l4.5 4h12a3.5 3.5 0 0 1 3.5 3.5V35H8.5Z" fill="#365ce0"/>
-    <rect x="12" y="18" width="25" height="12" rx="2" fill="#e4f1ff"/>
-    <rect x="8.5" y="20.5" width="33" height="18.5" rx="3.5" fill="url(#blue)"/>
-    <path d="m20 26.5-4 3.5 4 3.5m10-7 4 3.5-4 3.5m-3.5-8-3 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.5 16a4 4 0 0 1 4-4h8l4.5 4h12a3.5 3.5 0 0 1 3.5 3.5V35H8.5Z" fill="#f5a313"/>
+    <rect x="12" y="18" width="25" height="12" rx="2" fill="#fffdf5"/>
+    <rect x="8.5" y="20.5" width="33" height="18.5" rx="3.5" fill="url(#folder)"/>
+    <path d="m20 26.5-4 3.5 4 3.5m10-7 4 3.5-4 3.5m-3.5-8-3 9" fill="none" stroke="#87500a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <g id="teaching" transform="translate(100)">
-    <path d="M25 30v6m-7 4 7-5 7 5" stroke="#11794d" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <rect x="10" y="12" width="30" height="22" rx="3" fill="url(#green)"/>
-    <rect x="8" y="10.5" width="34" height="4" rx="2" fill="#008c4a"/>
-    <path d="M21.5 19.5a1 1 0 0 1 1.5-.9l8 4.6a1 1 0 0 1 0 1.7l-8 4.6a1 1 0 0 1-1.5-.9Z" fill="#fff"/>
+    <rect x="15" y="9" width="26.5" height="18" rx="2.8" fill="url(#green)"/>
+    <path d="M24 14h12m-6 5h6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <g stroke="#fff" stroke-width="2.6" paint-order="stroke">
+      <circle cx="13.5" cy="15.5" r="4.5" fill="url(#palm)"/>
+      <path d="M7.5 30v-3.3a5.4 5.4 0 0 1 5.4-5.4h6.8l4.6-4.1a2 2 0 0 1 2.7 3l-5.2 4.7a2 2 0 0 1-1.4.5h-2V30Z" fill="url(#blue)"/>
+    </g>
+    <path d="M9 16a4.6 4.6 0 1 1 9-.8l-3.2-1.3Q13 16 9 16Z" fill="#55372e"/>
+    <circle cx="25.8" cy="18.6" r="2.1" fill="#ffc08a"/>
+    <g stroke="#fff" stroke-width="2.4" paint-order="stroke">
+      <circle cx="13" cy="32" r="3.3" fill="#674536"/>
+      <circle cx="25" cy="32" r="3.3" fill="#303858"/>
+      <circle cx="37" cy="32" r="3.3" fill="#99522f"/>
+    </g>
+    <path d="M7.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#gold)"/>
+    <path d="M19.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#sky)"/>
+    <path d="M31.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#coral)"/>
   </g>
 
-  <g id="mentoring" transform="translate(150)">
-    <path d="M23 11h12a6.5 6.5 0 0 1 6.5 6.5v8a6.5 6.5 0 0 1-4.5 6.2l.4 4.4-7-4.1H23a6.5 6.5 0 0 1-6.5-6.5v-8A6.5 6.5 0 0 1 23 11" fill="#cbb6ff"/>
-    <path d="M15 17h12a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7h-7l-6.3 4a.55.55 0 0 1-.9-.5l.4-3.7A7 7 0 0 1 8 30v-6a7 7 0 0 1 7-7" fill="url(#violet)"/>
-    <g fill="#fff"><circle cx="15" cy="27" r="1.8"/><circle cx="21" cy="27" r="1.8"/><circle cx="27" cy="27" r="1.8"/></g>
+  <g id="mentoring" transform="translate(150)" fill="url(#blue)" color="#303858">
+    <path d="M19 8.5h12a4 4 0 0 1 4 4V15a4 4 0 0 1-4 4h-6l-4.5 3.4a.65.65 0 0 1-1-.55V19H19a4 4 0 0 1-4-4v-2.5a4 4 0 0 1 4-4Z" fill="url(#violet)"/>
+    <g fill="#fff">
+      <circle cx="20.5" cy="13.8" r="1.3"/>
+      <circle cx="25" cy="13.8" r="1.3"/>
+      <circle cx="29.5" cy="13.8" r="1.3"/>
+    </g>
+    <g id="speaker">
+      <path d="M18.5 25.7l1.4 2a.8.8 0 0 1-.7 1.3h-1v.8a2.6 2.6 0 0 1-2.6 2.6h-2a5.4 5.4 0 1 1 4.9-6.7Z" fill="url(#palm)"/>
+      <path d="M12.4 32.3a5.6 5.6 0 1 1 5.9-8.2q-1.8 2-5 2.1v1.9l-1.4-.2Z" fill="currentColor"/>
+      <path d="M7 39.6a6 5.7 0 0 1 6-5.7h1.7q2.3 0 4.2 1.6l2.3 1.9H24v3.8H8.6A1.6 1.6 0 0 1 7 39.6Z"/>
+    </g>
+    <use href="#speaker" fill="url(#coral)" color="#985034" transform="translate(50) scale(-1 1)"/>
   </g>
 
   <g id="judging" transform="translate(200)">
@@ -54,10 +93,12 @@
   </g>
 
   <g id="research" transform="translate(250)">
-    <rect x="10" y="13" width="24" height="28" rx="3" fill="#c3d9ff"/>
-    <path d="M17 9h14l8 8v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3" fill="url(#blue)"/>
-    <path d="M31 9v6a2 2 0 0 0 2 2h6Z" fill="#234dc9"/>
-    <path d="M19 16h7m-7 6h15m-15 4.5h15M19 31h9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M13 8h16l8 8v21q0 3-3 3H13q-3 0-3-3V11q0-3 3-3Z" fill="url(#ocean)"/>
+    <path d="M29 8v6q0 2 2 2h6Z" fill="#214abd"/>
+    <path d="M16 14h7m-7 6h13m-13 5h5m-5 5h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="m36 34 6.2 6.2" stroke="#1e3973" stroke-width="4.6" stroke-linecap="round"/>
+    <circle cx="31.3" cy="29.6" r="7.1" fill="#dffaff" stroke="#17428f" stroke-width="3"/>
+    <path d="M28.4 31.7v-2m3 2v-5m3 5v-3.4" stroke="#1195c5" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 
   <g id="awards" transform="translate(300)">
@@ -69,18 +110,19 @@
   </g>
 
   <g id="certifications" transform="translate(350)">
-    <path d="M13 22h24v10q-12 10-24 0Z" fill="#2944b9"/>
-    <path d="M13 22h24v7l-12 5-12-5Z" fill="#1c3694"/>
-    <path d="m24 11.4-16.5 8a1 1 0 0 0 0 1.8L24 29a2.4 2.4 0 0 0 2 0l16.5-7.8a1 1 0 0 0 0-1.8l-16.5-8a2.4 2.4 0 0 0-2 0" fill="url(#blue)"/>
-    <path d="m25 20 14 4v8" stroke="#ffc029" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M37.6 31h2.8l1 5h-4.8Z" fill="#ffb01b"/>
+    <rect x="7.5" y="11" width="35" height="25" rx="3.6" fill="url(#indigo)"/>
+    <rect x="10.6" y="14.1" width="28.8" height="18.8" rx="1.45" fill="#f7f9ff"/>
+    <path d="M18.5 18.6h13m-17 5h9m-9 4.6h6" fill="none" stroke="#6578e7" stroke-width="2.35" stroke-linecap="round"/>
+    <path d="M29.3 31.7h7.5l1.1 9.4-4.8-2.5-4.9 2.5Z" fill="#f35d4d"/>
+    <circle cx="33" cy="28.8" r="6.1" fill="#ffa720"/>
+    <circle cx="33" cy="28.8" r="3.6" fill="#ffe575"/>
   </g>
 
   <g id="events" transform="translate(400)">
-    <rect x="10" y="13" width="30" height="27" rx="4" fill="#ffe1e5"/>
-    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#coral)"/>
-    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#d42f54" stroke-width="3.6" stroke-linecap="round"/>
-    <g fill="#f55473">
+    <rect x="10" y="13" width="30" height="27" rx="4" fill="#d5eeff"/>
+    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#sky)"/>
+    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#1466c4" stroke-width="3.6" stroke-linecap="round"/>
+    <g fill="#1889e7">
       <rect x="15" y="24.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="24.5" width="5" height="4.5" rx="1"/><rect x="30" y="24.5" width="5" height="4.5" rx="1"/>
       <rect x="15" y="31.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="31.5" width="5" height="4.5" rx="1"/>
     </g>
@@ -88,7 +130,7 @@
 
   <g id="volunteering" transform="translate(450)">
     <path d="M26 26.5c-2.5-2-10-6.8-10-12 0-5.8 6.5-7.6 10-3.1 3.5-4.5 10-2.7 10 3.1 0 5.2-7.5 10-10 12" fill="url(#coral)"/>
-    <path d="M13 29h3l4-2a4 4 0 0 1 3 0l6 2a2.1 2.1 0 0 1-.7 4H23l6.5 1 9-5.3c3-1.7 5.2 1.9 2.5 4l-10 7a6 6 0 0 1-4 .8L13 38Z" fill="url(#green)"/>
+    <path d="M13 29h3l4-2a4 4 0 0 1 3 0l6 2a2.1 2.1 0 0 1-.7 4H23l6.5 1 9-5.3c3-1.7 5.2 1.9 2.5 4l-10 7a6 6 0 0 1-4 .8L13 38Z" fill="url(#palm)"/>
     <rect x="8" y="27" width="7.5" height="13" rx="2" fill="#008950"/>
   </g>
 </svg>

@@ -10,6 +10,7 @@
     return;
   }
 
+  const access = intro.querySelector('.access');
   const badge = intro.querySelector('.badge');
   const photo = intro.querySelector('.badge-portrait');
   const band = intro.querySelector('.lanyard');
@@ -21,10 +22,11 @@
   const image = portrait.querySelector('img').cloneNode();
   const events = new AbortController();
   const listen = (node, type, handler) => node.addEventListener(type, handler, { signal: events.signal });
+  const dropDuration = 560;
   let frame, start, previous, drag, scan, fallback;
-  let width, height, rest, dropHeight, swing, threshold, travel, reach;
+  let width, rest, dropHeight, swing, threshold, travel, reach;
   let x = 0, y = 0, angle = 0, vx = 0, vy = 0, spin = 0;
-  let falling = true;
+  let falling = true, caught = false;
 
   function close() {
     cancelAnimationFrame(frame);
@@ -51,19 +53,38 @@
 
   function measure() {
     width = badge.offsetWidth;
-    height = badge.offsetHeight;
+    const height = badge.offsetHeight;
     rest = badge.offsetTop - reel.offsetHeight / 2;
-    dropHeight = height + badge.offsetTop + 64;
+    dropHeight = access.offsetTop + badge.offsetTop + height + width * .2;
     const gap = reader.offsetTop - badge.offsetTop - height;
     // When the case overlaps the top of the antenna, guide it over the contact symbol.
     threshold = gap + reader.offsetHeight * .34;
     travel = gap + reader.offsetHeight * .75;
-    reach = (badge.parentElement.clientWidth - width) / 2;
+    reach = (access.clientWidth - width) / 2;
     swing = Math.max(0, Math.min(1, (reach - 8) / (width * .48)));
     requestPaint();
   }
 
-  // The reel stays fixed. Its tape runs to the pin on the moving clip.
+  // Lower the whole assembly together. The reader stays mounted on the door.
+  function lowerPass(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / dropDuration));
+    const remaining = (1 - t) ** 3 * (1 + 3 * t);
+    access.style.setProperty('--drop', -dropHeight * remaining + 'px');
+    falling = t < 1;
+    // Grabbing the pass mid-drop hands the swing over to the pointer.
+    if (caught || scan) return;
+    x = width * (.33 * t - .2) * swing;
+    angle = (.17 - .33 * t) * swing;
+    // The clip pulls a little extra tape as the reel comes to a stop.
+    y = Math.min(rest * .32, threshold * .25) * t ** 10;
+    if (!falling) {
+      vx = width * .75 * swing;
+      vy = y * 10 * 1000 / dropDuration;
+      spin = -.75 * swing;
+    }
+  }
+
+  // The tape always runs from the reel's centre to the pin on the moving clip.
   function paint() {
     const drop = Math.max(0, rest + y);
     band.style.height = drop > 0 ? Math.hypot(x, drop) + 'px' : '0px';
@@ -75,22 +96,8 @@
     badge.style.setProperty('--glint', (82 + angle * 165 - lift * 39).toFixed(1) + '%');
   }
 
-  // The initial free fall ends with a tug on the clip. Integrate in small steps
-  // so the fast vertical rebound stays stable on low-refresh displays.
-  function advance(now, dt) {
-    if (falling) {
-      const t = Math.min(1, (now - start) / 440);
-      x = width * (.33 * t - .2) * swing;
-      y = dropHeight * (t * t - 1);
-      angle = (.17 - .33 * t) * swing;
-      if (t === 1) {
-        falling = false;
-        vx = width * .75 * swing;
-        vy = Math.min((height + rest) * 1.35, threshold * 10);
-        spin = -.75 * swing;
-      }
-      return;
-    }
+  // Small steps keep the rebound stable on low-refresh displays.
+  function advance(dt) {
     while (dt > 0) {
       const step = Math.min(dt, 1 / 120);
       const lean = -Math.atan2(x, rest + width * .7);
@@ -106,9 +113,9 @@
 
   function tag() {
     if (scan) return;
-    scan = { start: performance.now(), x, y, angle, duration: drag ? 125 : 320 };
+    const ready = Math.max(performance.now(), start + dropDuration);
+    scan = { start: ready, x, y, angle, duration: drag ? 125 : 320 };
     drag = null;
-    falling = false;
     requestPaint();
   }
 
@@ -149,19 +156,20 @@
     if (!intro.open) return;
     const dt = Math.min(.05, Math.max(0, now - previous) / 1000);
     previous = now;
+    if (falling) lowerPass(now);
     if (scan && !intro.classList.contains('retracting')) return scanFrame(now);
-    if (!drag) advance(now, dt);
+    if (!drag && (!falling || caught)) advance(dt);
     const atRest = !drag && !falling && Math.hypot(x, y, angle * width, vx / 8, vy / 32, spin * width / 12) < .15;
     if (atRest) x = y = angle = vx = vy = spin = 0;
     paint();
-    if (!atRest && !drag) requestPaint();
+    if (falling || (!atRest && !drag)) requestPaint();
   }
 
   function grab(event) {
     if (!event.isPrimary || event.button !== 0 || scan || drag) return;
     badge.setPointerCapture(event.pointerId);
+    caught = true;
     drag = { id: event.pointerId, fromX: event.clientX, fromY: event.clientY, x, y, time: event.timeStamp };
-    falling = false;
     vx = vy = spin = 0;
   }
 
@@ -201,7 +209,7 @@
     root.classList.remove('intro-pending');
     start = previous = performance.now();
     measure();
-    advance(start, 0);
+    lowerPass(start);
     paint();
     listen(window, 'resize', measure);
     listen(window, 'pagehide', close);
