@@ -1,64 +1,56 @@
 /* The pass is sized in em so its hardware, print and photograph scale together. */
 @media screen {
   .intro-pending::before {
-    content: ""; position: fixed; inset: 0; z-index: 10; background: #f7f9f8;
+    content: ""; position: fixed; inset: 0; z-index: 10; background: var(--lobby); filter: saturate(.78);
     pointer-events: none;
   }
 }
 #intro {
   --panel: min(82vw, max(35em, 33vw), 44em);
-  --axis: 50vw;
-  --seam: calc(var(--axis) + var(--panel) / 2);
+  --seam: calc(50vw + var(--panel) / 2);
+  --travel: calc(var(--seam) + 5em);
+  --slide: 1s cubic-bezier(.62,.04,.22,1);
   --safe: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; box-shadow: none;
-  background: transparent;
+  background: #14232059;
   color: var(--ink); font-size: min(16px, 3.3vw, 1.6vh);
   font-size: min(16px, 3.3vw, (100svh - 72px - var(--safe)) / 55);
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 #intro::backdrop { background: transparent; }
 #intro:focus-visible { outline: none; }
-/* The actual page sits behind two panels travelling at equal speeds. */
-#intro::before { content: ""; position: absolute; inset: 0; background: #14232059; }
-#intro.opening::before { opacity: 0; transition: opacity .74s ease-in-out; }
+/* Reveal the sheet along the moving door edges without moving the office behind it. */
+#intro::before, #intro::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--lobby); filter: saturate(.78);
+  transition: clip-path var(--slide);
+}
+#intro::before { clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
+#intro::after { clip-path: inset(0 0 0 var(--seam)); }
+#intro.opening { background-color: transparent; transition: background-color .74s ease-in-out; }
+#intro.opening::before { clip-path: inset(0 calc(100% + 5em) 0 0); }
+#intro.opening::after { clip-path: inset(0 0 0 calc(var(--seam) + var(--travel))); }
 .door {
-  position: absolute; inset-block: 0; overflow: hidden;
-  box-shadow: 0 0 2em #0b1c2566, 0 0 .3em #08191999;
-  transition: transform 1s cubic-bezier(.62,.04,.22,1);
-}
-/* Only the glass stops at the seam. The pass and strap can swing across both doors. */
-.door-left { left: 0; width: var(--seam); overflow: visible; z-index: 1; }
-.door-right { left: var(--seam); right: 0; }
-.opening .door-left { transform: translateX(calc(-100% - 5em)); }
-.opening .door-right { transform: translateX(calc(var(--seam) + 5em)); }
-.door::before {
-  content: ""; position: absolute; inset-block: 0; width: 100vw;
-  background: linear-gradient(105deg,#0b354549, #eeffff15 35%, #effeff13 58%,#042f3938),
-    url("lobby.webp") center / cover no-repeat #94b9bb;
-  filter: saturate(.78);
-}
-.door-left::before { left: 0; clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
-.door-right::before { right: 0; }
-.door-panel, .door-right::after {
   position: absolute; inset-block: 0;
+  box-shadow: 0 0 2em #0b1c2566, 0 0 .3em #08191999;
+  transition: transform var(--slide);
+}
+.door-left { left: 0; width: var(--seam); z-index: 1; }
+.door-right { left: var(--seam); right: 0; }
+.opening .door-left { transform: translateX(calc(-1 * var(--travel))); }
+.opening .door-right { transform: translateX(var(--travel)); }
+.door-panel {
+  position: absolute; inset-block: 0; right: 0; width: var(--panel);
   background: url("brushed.svg"),
     linear-gradient(125deg,#fff0 5%,#fff4 22%,#fff0 32%,#1112 55%,#fff0 88%),
     linear-gradient(90deg,#95999c,#c8c9cb 22%,#e8e6e4 43%,#bbbcbc 76%,#92969a);
-}
-.door-panel {
-  right: 0; width: var(--panel);
-  box-shadow: inset 2px 0 1px #f8faff, inset -2px 0 #fefefebd, inset -5px 0 #666a6c,
-    -2px 0 #42474b, -5px 0 0 #182a2d, -9px 0 3px #061a2266;
-}
-.door-right::after {
-  content: ""; left: 0; width: min(5.6em, 12vw);
-  box-shadow: inset .42em 0 #161b1f, inset .54em 0 #555c60, inset .72em 0 #ddd,
-    inset -.12em 0 #f6fbff, 3px 0 0 #4b5354, 6px 0 0 #1b2728, 10px 0 4px #0003;
+  box-shadow: inset 2px 0 1px #f8faff, inset -2px 0 1px #fefefebd,
+    -2px 0 #42474b, 2px 0 #42474b, -5px 0 #182a2d, 5px 0 #182a2d,
+    -9px 0 3px #061a2266, 9px 0 3px #061a2266;
 }
 @media (max-aspect-ratio: 4/5) {
-  #intro { --axis: 47vw; --panel: min(76vw, 35em); }
-  .door-right::after { width: min(5.6em, 7vw); }
+  #intro { --panel: min(76vw, 35em); }
 }
 .access {
   position: absolute; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); margin-block: auto;
@@ -187,20 +179,11 @@
   .badge-name span { font-size: 1.15em; }
   .intro-open { font-size: 13px; padding: 0 13px; }
 }
-/* A horizontal ID keeps the print legible on phones held sideways. */
-@media (orientation: landscape) and (max-height: 540px) {
-  #intro {
-    --panel: min(82vw, 40em);
-    font-size: min(2vw, (100svh - 72px - var(--safe)) / 42);
-  }
-  .badge { width: 32em; height: 22em; }
-  .badge-portrait { top: 8em; left: 1.5em; margin: 0; }
-  .badge-name { top: 7.5em; left: 13em; width: auto; text-align: left; }
-  .badge-name strong { font-size: 2.45em; }
-  .badge-name span { font-size: 1.4em; }
-  .badge-contact { top: 13.4em; left: 13em; right: 1.5em; justify-content: start; padding-top: .75em; }
-  .badge-contact span { font-size: 1.21em; }
-  .reader { width: 8.4em; height: 10.6em; }
+/* Keep the ID in portrait format and make room by shrinking the reader on short screens. */
+@media (max-height: 540px) {
+  #intro { font-size: min(8.5px, 3.3vw, (100svh - 60px - var(--safe)) / 51); }
+  .access { height: calc(100% - 16px - var(--safe)); }
+  .reader { width: 7.4em; height: 9.3em; }
 }
 @media print, (prefers-reduced-motion: reduce) {
   #intro, .intro-pending::before { display: none; }

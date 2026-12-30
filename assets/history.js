@@ -5,30 +5,35 @@ window.PORTFOLIO = {
     {
       "date": "2026.11 – 2026.12",
       "org": "KOICA (한국국제협력단)",
+      "url": "https://www.koica.go.kr",
       "title": "평가실 초급전문가",
       "note": "평가 대시보드 제작 및 데이터 관리"
     },
     {
       "date": "2025.09 – 현재",
       "org": "주식회사 모두의연구소",
+      "url": "https://modulabs.co.kr",
       "title": "강사",
       "note": ""
     },
     {
       "date": "2023.03 – 현재",
       "org": "(주)생각을코딩하다",
+      "url": "https://codeidea.club",
       "title": "대표 이사",
       "note": "AI 교육 및 소프트웨어 개발"
     },
     {
       "date": "2022.06 – 현재",
       "org": "아롯",
+      "url": "https://arot.company",
       "title": "대표",
       "note": "IoT를 만드는 예술가"
     },
     {
       "date": "2021.01 – 현재",
       "org": "네이버",
+      "url": "https://in.naver.com/dldudcks1779",
       "title": "프로그래머 인플루언서",
       "note": "eXpert IT 개발·외주 전문가"
     }

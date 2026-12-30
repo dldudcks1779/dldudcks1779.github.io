@@ -104,13 +104,8 @@
 .choices button { color: var(--muted); font-size: 15px; font-weight: 500; min-height: 36px; }
 .choices button:hover { text-decoration: underline; }
 .choices button[aria-pressed=true] { color: var(--active); font-weight: 700; }
-#work .choices { gap: 0; margin-right: -8px; }
-#work .choices button { width: 36px; display: grid; place-items: center; color: #90959a; }
-#work .choices .icon { width: 20px; height: 20px; }
-#work .choices button:is(:hover, [aria-pressed=true]) { color: var(--active); }
-#work .choices [aria-pressed=true] .icon path { stroke-width: 2.5; }
-#work:not(.compact) ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
-#work:not(.compact) li { margin: 0; align-content: start; gap: 0 8px; }
+#work ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+#work li { margin: 0; align-content: start; gap: 0 8px; }
 .preview {
   grid-column: 1/-1; position: relative; display: flex; align-items: end; justify-content: center;
   width: 100%; aspect-ratio: 1.76; border-radius: 8px; overflow: hidden;
@@ -132,7 +127,6 @@
 .project .title { font-size: 18px; font-weight: 700; }
 .project .title .icon { color: #545960; width: 17px; height: 17px; }
 .project .detail { margin-top: 7px; font-size: 15px; line-height: 1.6; color: #55585e; }
-.compact .preview { display: none; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
   border: none; border-radius: 12px; width: min(94vw, 1040px, calc((100dvh - 180px) * 1.6));
@@ -153,7 +147,7 @@ dialog::backdrop { background: #17191dcc; }
 @media (max-width: 680px) {
   .choices button { font-size: 14px; }
   .section-controls { gap: 12px; }
-  #work:not(.compact) ul { grid-template-columns: 1fr; gap: 22px; }
+  #work ul { grid-template-columns: 1fr; gap: 22px; }
   .preview { margin-bottom: 12px; }
   .project .title { font-size: 17px; }
   .project .detail { margin-top: 5px; }
@@ -165,7 +159,6 @@ dialog::backdrop { background: #17191dcc; }
 }
 @media (pointer: coarse) {
   .choices button { min-height: 44px; }
-  #work .choices button { width: 44px; }
   .preview .icon { opacity: 1; }
 }
 @media print {

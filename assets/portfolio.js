@@ -31,7 +31,6 @@
     top.append(heading, controls);
   }
 
-  // Keep the contact header, category bar and project gallery in place across views.
   function setupViews() {
     const nav = document.querySelector('.fields');
     const anchors = [...nav.querySelectorAll('a')];
@@ -41,13 +40,14 @@
     const suggestions = form.querySelector('.suggestions');
     const toolbar = document.querySelector('.toolbar');
     const status = document.getElementById('status');
+    const category = document.getElementById('field');
     const year = document.getElementById('year');
     const kind = document.getElementById('activity');
+    for (const group of groups) category.add(new Option(group.name, group.field));
     const years = new Set(groups.flatMap(group => group.items.flatMap(item => item.date.match(/20\d\d/g))));
     for (const value of [...years].sort().reverse()) year.add(new Option(value + '년', value));
     let current = groups[0].field;
     let query = '';
-    let scope;
 
     function paperSection(group) {
       const itemsFor = label => group.items.filter(item => item.kind === label);
@@ -83,7 +83,6 @@
     function updateTabs(active) {
       for (const anchor of anchors) {
         const field = anchor.dataset.field;
-        anchor.href = query ? searchHash(query, field, year.value) : '#' + field;
         if (field === active) anchor.setAttribute('aria-current', 'page');
         else anchor.removeAttribute('aria-current');
       }
@@ -94,6 +93,7 @@
       current = selected.field;
       query = input.value = '';
       toolbar.hidden = true;
+      nav.hidden = false;
       updateTabs(current);
       resume.replaceChildren(categorySection(selected));
     }
@@ -105,33 +105,47 @@
       return Number(start.slice(0, 4)) <= Number(year.value) && Number(year.value) <= last;
     }
 
+    function makeRoomForResults() {
+      const { top, bottom } = form.getBoundingClientRect();
+      if (top > 12 && bottom + 180 > (window.visualViewport?.height ?? innerHeight)) {
+        window.scrollBy({ top: top - 12, behavior: 'instant' });
+      }
+    }
+
     function showResults(params) {
+      nav.hidden = true;
       toolbar.hidden = false;
       input.value = query;
-      scope = groups.find(group => group.field === params.get('field'));
+      const scope = groups.find(group => group.field === params.get('field'));
+      category.value = scope?.field || '';
       year.value = years.has(params.get('year')) ? params.get('year') : '';
       kind.hidden = !scope?.kinds;
       kind.replaceChildren();
       for (const [id, label] of Object.entries(scope?.kinds || {})) {
         kind.add(new Option(label, id, false, id === params.get('kind')));
       }
-      updateTabs(scope?.field);
       const results = document.createDocumentFragment();
       let total = 0;
       for (const group of scope ? [scope] : groups) {
-        const items = group.items.filter(item =>
-          inYear(item.date) && (!kind.value || item.kind === group.kinds[kind.value]) &&
-          matches(item, group, query));
+        let items = group.items.filter(item => inYear(item.date) && matches(item, group, query));
+        if (scope?.kinds) {
+          if (!params.has('kind') && !items.some(item => item.kind === scope.kinds.journal)) {
+            kind.value = 'conference';
+          }
+          items = items.filter(item => item.kind === scope.kinds[kind.value]);
+        }
         if (!items.length) continue;
+        // Pin the chosen suggestion only while viewing that specific search link.
+        if (scope && params.has('item')) {
+          const index = items.indexOf(scope.items[params.get('item')]);
+          if (index > 0) items.unshift(...items.splice(index, 1));
+        }
         total += items.length;
-        const matchesBothKinds = !scope && group.kinds && items.some(item => item.kind !== items[0].kind);
-        const block = matchesBothKinds ? paperSection({ ...group, items }) : section({ ...group, items }, !scope);
-        if (group.field === 'projects') block.classList.add('compact');
-        results.append(block);
+        results.append(section({ ...group, items, search: true }, !scope));
       }
       status.textContent = '“' + query + '” 검색 결과 ' + total + '건';
-      if (scope) status.append(link('모든 분야', searchHash(query, '', year.value)));
       resume.replaceChildren(results);
+      makeRoomForResults();
     }
 
     function readHash() {
@@ -153,7 +167,7 @@
       readHash();
       if (scrolled) main.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
-    for (const container of [nav, suggestions, status]) {
+    for (const container of [nav, suggestions]) {
       container.addEventListener('click', event => {
         const anchor = event.target.closest('a');
         if (!anchor || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
@@ -173,9 +187,12 @@
     });
     input.addEventListener('input', () => {
       if (!input.value && query) navigate('#' + current);
+      if (!suggestions.hidden) makeRoomForResults();
     });
-    for (const filter of [year, kind]) {
-      filter.addEventListener('change', () => navigate(searchHash(query, scope?.field, year.value, kind.value)));
+    for (const filter of [category, year, kind]) {
+      filter.addEventListener('change', () => {
+        navigate(searchHash(query, category.value, year.value, filter === category ? '' : kind.value));
+      });
     }
     document.getElementById('clear-search').addEventListener('click', () => {
       navigate('#' + current);
@@ -188,6 +205,11 @@
       main.focus({ preventScroll: true });
       main.scrollIntoView();
     });
+    document.getElementById('intro').addEventListener('enterportfolio', () => {
+      history.replaceState(null, '', './');
+      readHash();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }, { once: true });
     window.addEventListener('hashchange', readHash);
     readHash();
     if (!resume.childElementCount && !query) display(current);
@@ -269,20 +291,6 @@
       select((activeIndex + direction + total) % total);
       if (tabs.contains(document.activeElement)) tabs.children[activeIndex].focus();
     });
-    const modes = choices('프로젝트 표시 방식');
-    for (const [mode, label] of [['grid', '이미지 보기'], ['list', '목록 보기']]) {
-      const toggle = button('');
-      toggle.setAttribute('aria-label', label);
-      toggle.append(icon(mode));
-      toggle.onclick = () => {
-        pressed(modes, toggle);
-        block.classList.toggle('compact', mode === 'list');
-      };
-      modes.append(toggle);
-    }
-    pressed(modes, modes.firstElementChild);
-    addControls(block, modes);
-
     block.querySelectorAll('.project').forEach((row, i) => {
       const item = group.items[i];
       if (!item.screens?.length) return;

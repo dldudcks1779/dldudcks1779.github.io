@@ -15,56 +15,72 @@
   <meta property="og:image:alt" content="이영찬 프로필 캐릭터">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
-  <link rel="preload" as="image" href="assets/lobby.webp" media="screen and (prefers-reduced-motion: no-preference)">
-  <link rel="stylesheet" href="assets/site.css?v=layout6">
-  <link rel="stylesheet" href="assets/portfolio.css?v=layout1">
-  <link rel="stylesheet" href="assets/intro.css?v=entry5">
+  <link rel="preload" as="image" href="assets/lobby.webp" media="screen">
   <script>
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    // Reset before the first view reads the URL, even when the intro is skipped.
+    if (navigationType === 'reload') {
+      history.scrollRestoration = 'manual';
+      history.replaceState(null, '', './');
+      window.addEventListener('pageshow', () => {
+        // Wait for the browser's reload scroll restoration to finish.
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          history.scrollRestoration = 'auto';
+        });
+      }, { once: true });
+    }
     // Cover the first paint only while the introduction is starting.
     if (matchMedia('screen and (prefers-reduced-motion: no-preference)').matches &&
-        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        navigationType !== 'back_forward') {
       document.documentElement.classList.add('intro-pending');
       setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1800);
     }
   </script>
-  <script defer src="assets/history.js?v=resume7"></script>
+  <link rel="stylesheet" href="assets/site.css?v=layout29">
+  <link rel="stylesheet" href="assets/portfolio.css?v=layout2">
+  <link rel="stylesheet" href="assets/intro.css?v=entry8">
+  <script defer src="assets/history.js?v=resume8"></script>
   <script defer src="assets/activities.js"></script>
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
-  <script defer src="assets/site.js?v=careers1"></script>
-  <script defer src="assets/portfolio.js?v=pass2"></script>
-  <script defer src="assets/intro.js?v=entry2"></script>
+  <script defer src="assets/site.js?v=search2"></script>
+  <script defer src="assets/portfolio.js?v=gallery2"></script>
+  <script defer src="assets/intro.js?v=entry3"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">본문 바로가기</a>
-  <header class="profile wrap">
-    <div class="portrait">
-      <img src="assets/character.png" width="474" height="526" alt="이영찬 프로필 캐릭터" fetchpriority="high">
-    </div>
-    <h1 translate="no">이영찬 <span lang="en">Young Chan Lee</span></h1>
-    <address id="contact" translate="no"></address>
-    <nav class="social" aria-label="외부 채널">
-      <a href="https://github.com/dldudcks1779" data-icon="github" lang="en" translate="no">GitHub</a>
-      <a href="https://www.instagram.com/_ychan2/" data-icon="instagram" lang="en" translate="no" aria-label="Instagram @_ychan2">Instagram</a>
-      <a href="https://blog.naver.com/dldudcks1779" data-icon="blog" lang="en" translate="no">Blog</a>
-    </nav>
-  </header>
-  <form role="search" class="search">
-    <button aria-label="검색하기" type="submit" data-icon="search"></button>
-    <input type="search" name="q" aria-label="이력 검색" placeholder="이력 검색" autocomplete="off" maxlength="100">
-  </form>
-  <nav class="fields" aria-label="이력 카테고리"></nav>
-  <main id="main" class="wrap">
-    <div class="toolbar" hidden>
-      <p id="status" role="status"></p>
-      <div id="filters">
-        <select id="activity" aria-label="논문 유형" hidden></select>
-        <select id="year" aria-label="연도"><option value="">전체 연도</option></select>
+  <div class="paper">
+    <header class="profile wrap">
+      <div class="portrait">
+        <img src="assets/character.png" width="474" height="526" alt="이영찬 프로필 캐릭터" fetchpriority="high">
+      </div>
+      <h1 translate="no">이영찬 <span lang="en">Young Chan Lee</span></h1>
+      <address id="contact" translate="no"></address>
+      <nav class="social" aria-label="외부 채널">
+        <a href="https://github.com/dldudcks1779" data-icon="github" lang="en" translate="no">GitHub</a>
+        <a href="https://www.instagram.com/_ychan2/" data-icon="instagram" lang="en" translate="no" aria-label="Instagram @_ychan2">Instagram</a>
+        <a href="https://blog.naver.com/dldudcks1779" data-icon="blog" lang="en" translate="no">Blog</a>
+      </nav>
+    </header>
+    <form role="search" class="search">
+      <button aria-label="검색하기" type="submit" data-icon="search"></button>
+      <input type="search" name="q" aria-label="이력 검색" placeholder="이력 검색" autocomplete="off" maxlength="100">
+    </form>
+    <nav class="fields" aria-label="이력 카테고리"></nav>
+    <main id="main" class="wrap">
+      <div class="toolbar" hidden>
+        <p id="status" role="status"></p>
+        <div id="filters">
+          <select id="field" aria-label="카테고리"><option value="">모든 분야</option></select>
+          <select id="activity" aria-label="논문 유형" hidden></select>
+          <select id="year" aria-label="연도"><option value="">전체 연도</option></select>
+        </div>
         <button type="button" id="clear-search" data-icon="close">검색 닫기</button>
       </div>
-    </div>
-    <div id="resume"></div>
-    <noscript>이력을 탐색하려면 자바스크립트를 켜 주세요.</noscript>
-  </main>
+      <div id="resume"></div>
+      <noscript>이력을 탐색하려면 자바스크립트를 켜 주세요.</noscript>
+    </main>
+  </div>
   <dialog id="gallery" aria-labelledby="project-title">
     <div class="dialog-head">
       <h2 id="project-title"></h2>

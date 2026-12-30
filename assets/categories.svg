@@ -7,29 +7,17 @@
     <linearGradient id="folder" x2=".15" y2="1">
       <stop stop-color="#ffe58b"/><stop offset="1" stop-color="#ffc43a"/>
     </linearGradient>
-    <linearGradient id="green" x2=".2" y2="1">
-      <stop stop-color="#36df80"/><stop offset="1" stop-color="#04bf5a"/>
+    <linearGradient id="blue" x2=".2" y2="1">
+      <stop stop-color="#62aeff"/><stop offset="1" stop-color="#2162dd"/>
     </linearGradient>
-    <linearGradient id="blue" x2=".35" y2="1">
-      <stop stop-color="#719cff"/><stop offset="1" stop-color="#4270fa"/>
-    </linearGradient>
-    <linearGradient id="ocean" x2=".4" y2="1">
-      <stop stop-color="#79baff"/><stop offset="1" stop-color="#3b70ee"/>
-    </linearGradient>
-    <linearGradient id="indigo" x2=".25" y2="1">
-      <stop stop-color="#829cff"/><stop offset="1" stop-color="#4656d5"/>
-    </linearGradient>
-    <linearGradient id="violet" x2=".25" y2="1">
-      <stop stop-color="#a473ff"/><stop offset="1" stop-color="#7445ef"/>
+    <linearGradient id="forest" x2=".35" y2="1">
+      <stop stop-color="#18b768"/><stop offset="1" stop-color="#007846"/>
     </linearGradient>
     <linearGradient id="gold" x2=".25" y2="1">
       <stop stop-color="#ffda45"/><stop offset="1" stop-color="#ffa20b"/>
     </linearGradient>
     <linearGradient id="coral" x2=".3" y2="1">
       <stop stop-color="#ff8185"/><stop offset="1" stop-color="#ff466b"/>
-    </linearGradient>
-    <linearGradient id="sky" x2=".25" y2="1">
-      <stop stop-color="#54c4ff"/><stop offset="1" stop-color="#188af4"/>
     </linearGradient>
     <linearGradient id="palm" x2=".2" y2="1">
       <stop stop-color="#ffdab6"/><stop offset="1" stop-color="#eb996d"/>
@@ -48,15 +36,15 @@
     <path d="M8.5 16a4 4 0 0 1 4-4h8l4.5 4h12a3.5 3.5 0 0 1 3.5 3.5V35H8.5Z" fill="#f5a313"/>
     <rect x="12" y="18" width="25" height="12" rx="2" fill="#fffdf5"/>
     <rect x="8.5" y="20.5" width="33" height="18.5" rx="3.5" fill="url(#folder)"/>
-    <path d="m20 26.5-4 3.5 4 3.5m10-7 4 3.5-4 3.5m-3.5-8-3 9" fill="none" stroke="#87500a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m20 26.5-4 3.5 4 3.5m10-7 4 3.5-4 3.5m-3.5-8-3 9" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <g id="teaching" transform="translate(100)">
-    <rect x="15" y="9" width="26.5" height="18" rx="2.8" fill="url(#green)"/>
+    <rect x="15" y="9" width="26.5" height="18" rx="2.8" fill="url(#blue)"/>
     <path d="M24 14h12m-6 5h6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
     <g stroke="#fff" stroke-width="2.6" paint-order="stroke">
       <circle cx="13.5" cy="15.5" r="4.5" fill="url(#palm)"/>
-      <path d="M7.5 30v-3.3a5.4 5.4 0 0 1 5.4-5.4h6.8l4.6-4.1a2 2 0 0 1 2.7 3l-5.2 4.7a2 2 0 0 1-1.4.5h-2V30Z" fill="url(#blue)"/>
+      <path d="M7.5 30v-3.3a5.4 5.4 0 0 1 5.4-5.4h6.8l4.6-4.1a2 2 0 0 1 2.7 3l-5.2 4.7a2 2 0 0 1-1.4.5h-2V30Z" fill="url(#forest)"/>
     </g>
     <path d="M9 16a4.6 4.6 0 1 1 9-.8l-3.2-1.3Q13 16 9 16Z" fill="#55372e"/>
     <circle cx="25.8" cy="18.6" r="2.1" fill="#ffc08a"/>
@@ -66,12 +54,12 @@
       <circle cx="37" cy="32" r="3.3" fill="#99522f"/>
     </g>
     <path d="M7.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#gold)"/>
-    <path d="M19.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#sky)"/>
+    <path d="M19.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#blue)"/>
     <path d="M31.5 41a5.5 4.5 0 0 1 11 0Z" fill="url(#coral)"/>
   </g>
 
-  <g id="mentoring" transform="translate(150)" fill="url(#blue)" color="#303858">
-    <path d="M19 8.5h12a4 4 0 0 1 4 4V15a4 4 0 0 1-4 4h-6l-4.5 3.4a.65.65 0 0 1-1-.55V19H19a4 4 0 0 1-4-4v-2.5a4 4 0 0 1 4-4Z" fill="url(#violet)"/>
+  <g id="mentoring" transform="translate(150)" fill="url(#forest)" color="#303858">
+    <path d="M19 8.5h12a4 4 0 0 1 4 4V15a4 4 0 0 1-4 4h-6l-4.5 3.4a.65.65 0 0 1-1-.55V19H19a4 4 0 0 1-4-4v-2.5a4 4 0 0 1 4-4Z" fill="url(#blue)"/>
     <g fill="#fff">
       <circle cx="20.5" cy="13.8" r="1.3"/>
       <circle cx="25" cy="13.8" r="1.3"/>
@@ -86,43 +74,55 @@
   </g>
 
   <g id="judging" transform="translate(200)">
-    <rect x="12" y="11" width="26" height="30" rx="4" fill="#06bc91"/>
-    <rect x="15.5" y="15" width="19" height="22" rx="1.5" fill="#edfffa"/>
-    <rect x="19" y="9" width="12" height="8" rx="2.5" fill="#008164"/>
-    <path d="m19.5 25.5 4 4 7-8" fill="none" stroke="#00b780" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="9" y="11" width="26" height="30" rx="4" fill="url(#blue)"/>
+    <rect x="12.5" y="15" width="19" height="22" rx="1.5" fill="#f0f6ff"/>
+    <rect x="16" y="9" width="12" height="8" rx="2.5" fill="#1c4fae"/>
+    <path d="M16.5 26.5l4 4 7-7" fill="none" stroke="#2162dd" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(27.5 23.5) rotate(45)">
+      <path d="M-3.2-5v-13q0-1.8 1.8-1.8h2.8q1.8 0 1.8 1.8v13L0 0Z" fill="#ffca40" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>
+      <path d="M0-14h3.2v9H0Z" fill="#ff9914"/>
+      <path d="M-3.2-16v-2q0-1.8 1.8-1.8h2.8q1.8 0 1.8 1.8v2Z" fill="#f96664"/>
+      <path d="M-3.2-16h6.4v2h-6.4Z" fill="#304975"/>
+      <path d="M-3.2-5h6.4L0 0Z" fill="#ffd799"/>
+      <path d="M-1.8-2.8h3.6L0 0Z" fill="#263659"/>
+    </g>
   </g>
 
   <g id="research" transform="translate(250)">
-    <path d="M13 8h16l8 8v21q0 3-3 3H13q-3 0-3-3V11q0-3 3-3Z" fill="url(#ocean)"/>
-    <path d="M29 8v6q0 2 2 2h6Z" fill="#214abd"/>
-    <path d="M16 14h7m-7 6h13m-13 5h5m-5 5h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="m36 34 6.2 6.2" stroke="#1e3973" stroke-width="4.6" stroke-linecap="round"/>
-    <circle cx="31.3" cy="29.6" r="7.1" fill="#dffaff" stroke="#17428f" stroke-width="3"/>
-    <path d="M28.4 31.7v-2m3 2v-5m3 5v-3.4" stroke="#1195c5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M13 8h16l8 8v21q0 3-3 3H13q-3 0-3-3V11q0-3 3-3Z" fill="url(#blue)"/>
+    <path d="M29 8v6q0 2 2 2h6Z" fill="#1c4fae"/>
+    <path d="M15.5 14h8m-8 5.5h8m-8 5.5h3m-3 5.5h2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M37 35.5l5.5 5.5" stroke="#303747" stroke-width="4.6" stroke-linecap="round"/>
+    <circle cx="30.5" cy="29" r="9.2" fill="#fff" stroke="#41495b" stroke-width="2.8"/>
+    <rect x="25" y="28" width="3" height="5" rx="1.3" fill="#0abd83"/>
+    <rect x="29" y="23.5" width="3" height="9.5" rx="1.3" fill="#ff596e"/>
+    <rect x="33" y="26" width="3" height="7" rx="1.3" fill="#ff9e14"/>
   </g>
 
   <g id="awards" transform="translate(300)">
     <path d="M16 14h-6c0 9 4 12 10 12m14-12h6c0 9-4 12-10 12" stroke="#ffa61a" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
-    <path d="M22.5 29h5l1.5 8h-8Z" fill="#ff951a"/>
+    <path d="M22.5 29h5q0 4 4 5v2h-13v-2q4-1 4-5Z" fill="#ff951a"/>
     <path d="M14.5 10h21v9.5C35.5 26 31 31 25 31s-10.5-5-10.5-11.5Z" fill="url(#gold)"/>
     <path d="m25 13.6 2 4 4.4.7-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.7Z" fill="white"/>
-    <rect x="16.5" y="36" width="17" height="4.5" rx="1.7" fill="#ffb120"/>
+    <rect x="17.5" y="33.5" width="15" height="3.5" rx="1.5" fill="#ffb120"/>
+    <rect x="15" y="35.5" width="20" height="6" rx="1.5" fill="#2162dd"/>
+    <rect x="20" y="37.2" width="10" height="2.6" rx=".7" fill="#b2d4ff"/>
   </g>
 
   <g id="certifications" transform="translate(350)">
-    <rect x="7.5" y="11" width="35" height="25" rx="3.6" fill="url(#indigo)"/>
-    <rect x="10.6" y="14.1" width="28.8" height="18.8" rx="1.45" fill="#f7f9ff"/>
-    <path d="M18.5 18.6h13m-17 5h9m-9 4.6h6" fill="none" stroke="#6578e7" stroke-width="2.35" stroke-linecap="round"/>
+    <rect x="7.5" y="11" width="35" height="25" rx="3.6" fill="url(#blue)"/>
+    <rect x="10.6" y="14.1" width="28.8" height="18.8" rx="1.45" fill="#f0f6ff"/>
+    <path d="M18.5 18.6h13m-17 5h9m-9 4.6h6" fill="none" stroke="#407fee" stroke-width="2.35" stroke-linecap="round"/>
     <path d="M29.3 31.7h7.5l1.1 9.4-4.8-2.5-4.9 2.5Z" fill="#f35d4d"/>
     <circle cx="33" cy="28.8" r="6.1" fill="#ffa720"/>
     <circle cx="33" cy="28.8" r="3.6" fill="#ffe575"/>
   </g>
 
   <g id="events" transform="translate(400)">
-    <rect x="10" y="13" width="30" height="27" rx="4" fill="#d5eeff"/>
-    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#sky)"/>
-    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#1466c4" stroke-width="3.6" stroke-linecap="round"/>
-    <g fill="#1889e7">
+    <rect x="10" y="13" width="30" height="27" rx="4" fill="#deebff"/>
+    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#blue)"/>
+    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#1c4fae" stroke-width="3.6" stroke-linecap="round"/>
+    <g fill="#407fee">
       <rect x="15" y="24.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="24.5" width="5" height="4.5" rx="1"/><rect x="30" y="24.5" width="5" height="4.5" rx="1"/>
       <rect x="15" y="31.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="31.5" width="5" height="4.5" rx="1"/>
     </g>

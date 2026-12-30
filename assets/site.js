@@ -5,8 +5,6 @@
     search: 'M17 17l5 5M19.5 10.7a8.8 8.8 0 1 1-17.6 0 8.8 8.8 0 0 1 17.6 0',
     copy: 'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h11',
     check: 'M3 12l6 6L21 6',
-    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-    list: 'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
     open: 'M5 19 19 5M7 5h12v12',
     close: 'M5 5l14 14M5 19 19 5',
     expand: 'M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5',
@@ -70,24 +68,37 @@
     return a;
   }
 
-  function record(item, field) {
+  function record(item, group, suggestionUrl) {
+    const { field } = group;
     const career = field === 'profile';
     const project = field === 'projects';
-    const row = el('li', '', career ? 'career' : project ? 'project' : 'item');
     const title = career ? item.org : item.title;
-    const url = project ? item.links[0][1] : item.url;
+    const url = !suggestionUrl && (project ? item.links[0][1] : item.url);
     const heading = el('div', '', 'entry');
     const name = url ? link(title, url, 'title') : el('strong', title, 'title');
     if (project) name.translate = false;
     if (url) name.append(icon('open'));
     heading.append(name);
+    const date = el('span', item.date + (project ? ' 출시' : ''), 'date');
+
+    // Suggestions and submitted results share the same content-first layout.
+    if (suggestionUrl || group.search) {
+      const row = suggestionUrl ? link('', suggestionUrl, 'result') : el('li', '', 'result');
+      const detail = [career ? item.title : item.org, item.role, item.note].filter(Boolean).join(' · ');
+      if (detail) heading.append(el('p', detail, 'detail'));
+      const meta = el('div', '', 'result-meta');
+      meta.append(el('span', group.kinds ? group.name + ' · ' + item.kind : group.name, 'result-field'), date);
+      row.append(heading, meta);
+      return row;
+    }
+
+    const row = el('li', '', career ? 'career' : project ? 'project' : 'item');
     if (career) {
       const role = el('span', '', 'role');
       role.append(el('span', item.title, 'position'));
       if (item.note) role.append(el('span', item.note, 'detail'));
       heading.append(role);
     }
-    const date = el('span', item.date + (project ? ' 출시' : ''), 'date');
     row.append(heading, date);
 
     if (career) return row;
@@ -128,7 +139,7 @@
       toggle.replaceChildren(open ? label : label + ' 보기');
       if (open) toggle.append(el('span', '접기'));
       if (open && !panel.childElementCount) {
-        panel.append(...remaining.map(item => record(item, group.field)));
+        panel.append(...remaining.map(item => record(item, group)));
       }
       panel.inert = !open;
       panel.hidden = false;
@@ -173,7 +184,7 @@
     const oldestFirst = field === 'profile';
     let visible = items;
     if (limited) visible = oldestFirst ? items.slice(-previewSize) : items.slice(0, previewSize);
-    list.replaceChildren(...visible.map(item => record(item, field)));
+    list.replaceChildren(...visible.map(item => record(item, group)));
     if (limited) {
       const remaining = oldestFirst ? items.slice(0, -previewSize) : items.slice(previewSize);
       disclosure(block, group, remaining, open);
@@ -184,10 +195,16 @@
     const { field, items, name } = group;
     const block = el('section', '', 'section');
     block.dataset.category = field;
-    block.id = field === 'projects' ? 'work' : field;
-    const title = el('h2', name, 'section-heading');
-    title.append(el('span', items.length, 'count'));
-    block.append(title, el('ul'));
+    if (group.search) {
+      block.id = 'results-' + field;
+      block.setAttribute('aria-label', name + ' ' + items.length + '건');
+    } else {
+      block.id = field === 'projects' ? 'work' : field;
+      const title = el('h2', name, 'section-heading');
+      title.append(el('span', items.length, 'count'));
+      block.append(title);
+    }
+    block.append(el('ul'));
     renderItems(block, group, preview, open);
     return block;
   }
@@ -210,16 +227,16 @@
     return query.trim().split(/\s+/).every(word => data.includes(keywords(word)));
   }
 
-  function searchHash(q, field, year, kind) {
+  function searchHash(q, field, year, kind, item) {
     const params = new URLSearchParams({ q });
     if (field) params.set('field', field);
     if (year) params.set('year', year);
     if (kind) params.set('kind', kind);
+    if (item !== undefined) params.set('item', item);
     return '#' + params;
   }
 
   function setupSearch() {
-    // Show only fields containing matches. A normal form submission searches all fields.
     const search = document.querySelector('.search');
     const input = search.querySelector('input');
     const suggestions = el('div', '', 'suggestions');
@@ -228,26 +245,21 @@
     function suggest() {
       const q = input.value.trim();
       suggestions.replaceChildren();
+      suggestions.scrollTop = 0;
       let total = 0;
       if (q) {
         for (const group of groups) {
           const items = group.items.filter(item => matches(item, group, q));
           if (!items.length) continue;
           total += items.length;
-          const kinds = group.kinds ? Object.entries(group.kinds) : [['', '']];
-          for (const [id, label] of kinds) {
-            const count = label ? items.filter(item => item.kind === label).length : items.length;
-            if (!count) continue;
-            const title = label ? group.name + ' · ' + label : group.name;
-            const a = link(title, searchHash(q, group.field, '', id));
-            a.append(el('span', count + '건'));
-            suggestions.append(a);
+          for (const item of items.slice(0, 3)) {
+            const kind = group.kinds && Object.keys(group.kinds).find(key => group.kinds[key] === item.kind);
+            const hash = searchHash(q, group.field, '', kind, group.items.indexOf(item));
+            suggestions.append(record(item, group, hash));
           }
         }
         if (total) {
-          const all = link('모든 분야에서 검색', searchHash(q));
-          all.append(el('span', total + '건'));
-          suggestions.prepend(all);
+          suggestions.append(link('검색 결과 ' + total + '건 모두 보기', searchHash(q), 'all-results'));
         } else {
           suggestions.append(el('p', '일치하는 이력이 없습니다.'));
         }

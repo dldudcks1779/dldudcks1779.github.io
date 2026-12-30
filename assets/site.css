@@ -7,7 +7,9 @@
   --active: #00823a;
   --link: #0c43b7;
   --soft: #f5f7f8;
-  --content-width: min(720px, 100% - 48px);
+  --lobby: linear-gradient(105deg,#0b354549, #eeffff15 35%, #effeff13 58%,#042f3938),
+    url("lobby.webp") center / cover no-repeat #94b9bb;
+  --paper: #fff;
   --tile: 52px;
   --nav: calc(var(--tile) + 54px);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "YC Text", "Pretendard Variable", "Malgun Gothic", sans-serif;
@@ -43,9 +45,35 @@ a:hover, button:hover { text-underline-offset: 3px; }
 .icon { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { position: fixed; left: 10px; top: 10px; padding: 10px; z-index: 20; background: white; }
-.wrap, .search, .fields { width: var(--content-width); margin-inline: auto; }
+@media screen {
+  .home::before {
+    content: ""; position: fixed; inset: 0; width: 100vw; z-index: -1;
+    background: var(--lobby); filter: saturate(.78);
+  }
+  .paper {
+    --gutter: clamp(20px, 3vw, 42px);
+    --margin: clamp(24px, 25vw - 170px, 48px);
+    --step: 6px;
+    --back: calc(2 * var(--step));
+    position: relative; right: var(--step); top: var(--step);
+    width: min(816px, 100% - 2 * var(--gutter));
+    margin: clamp(24px, 4vh, 52px) auto;
+    padding: 8px var(--margin) 12px;
+    background: var(--paper); border-radius: 2px;
+    /* Stack toward the lower left, exposing the upper and right edges behind the front sheet. */
+    box-shadow:
+      0 0 0 1px #172f3812, 1px -1px 4px #15263126,
+      var(--step) calc(-1 * var(--step)) 0 var(--paper),
+      var(--step) calc(-1 * var(--step)) 0 1px #172f3817,
+      calc(var(--step) + 1px) calc(-1px - var(--step)) 4px #15263126,
+      var(--back) calc(-1 * var(--back)) 0 var(--paper),
+      var(--back) calc(3px - var(--back)) 9px #0e202d30,
+      var(--step) calc(14px - var(--step)) 36px #0e202d40;
+  }
+}
 .fields {
-  position: sticky; top: 0; z-index: 4; background: #fff;
+  position: sticky; top: 0; z-index: 4; background: var(--paper);
+  margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin);
   display: grid; grid-template-columns: repeat(10, var(--tile)); justify-content: space-between;
   padding-block: 12px 16px;
 }
@@ -67,7 +95,7 @@ a:hover, button:hover { text-underline-offset: 3px; }
 .fields [data-field="volunteering"] { --cell: 9; }
 .fields a::before {
   content: ""; width: var(--tile); height: var(--tile); border-radius: 32%;
-  background: white url("categories.svg?v=6") calc(var(--cell) * 100% / 9) center / 1000% 100% no-repeat;
+  background: white url("categories.svg?v=23") calc(var(--cell) * 100% / 9) center / 1000% 100% no-repeat;
   box-shadow: inset 0 0 0 1px #0000000f, 0 2px 4px #00000012;
 }
 .fields a[aria-current] { color: var(--active); font-weight: 750; }
@@ -87,12 +115,9 @@ a:hover, button:hover { text-underline-offset: 3px; }
   .fields a[aria-current] { text-decoration: underline; }
 }
 
-/* Keep titles above the records so long entries can use the full card width. */
-#resume { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; padding: 8px 0 32px; }
-.section {
-  padding: 24px; border: 1px solid #00000012; border-radius: 16px;
-  background: white; box-shadow: 0 2px 5px #00000008;
-}
+/* Each category shares the margins of the same sheet. */
+#resume { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; padding: 16px 0 32px; }
+.section + .section { padding-top: 24px; border-top: 1px solid var(--rule); }
 .section > h2 { margin-bottom: 20px; }
 .section-heading { display: flex; gap: 8px; align-items: baseline; font-size: 21px; line-height: 1.25; font-weight: 770; }
 .count { font-weight: 680; font-size: 16px; letter-spacing: -.02em; color: var(--active); }
@@ -111,15 +136,16 @@ a.title:hover .icon { color: currentColor; }
   grid-template-columns: minmax(0, 1fr) 148px; align-items: center; align-content: center;
   padding-block: 14px;
 }
-.section .career + .career { margin-top: 0; box-shadow: inset 0 1px #f0f1f2; }
-.career .entry { display: grid; grid-template-columns: minmax(174px, 36%) minmax(0, 1fr); gap: 2px 20px; align-items: center; }
+.section .career + .career { margin-top: 0; box-shadow: inset 0 1px #13261d14; }
+.career .entry { display: grid; grid-template-columns: minmax(190px, 36%) minmax(0, 1fr); gap: 2px 20px; align-items: center; }
+.career a.title { display: flex; align-items: center; justify-self: start; }
 .career .date { text-align: right; }
 .career .position { font-weight: 550; font-size: 16px; color: var(--body); }
 .career .detail { display: block; margin-top: 1px; }
 .continuation { margin-top: 15px; margin-bottom: -10px; }
 .more {
   min-height: 44px; display: flex; align-items: center; gap: 9px;
-  color: var(--active); background: white; font-size: 15px; font-weight: 600;
+  color: var(--active); background: var(--paper); font-size: 15px; font-weight: 600;
 }
 .more::after {
   content: ''; width: 7px; height: 7px; margin: -4px 2px 0; border: solid currentColor;
@@ -149,23 +175,36 @@ a.title:hover .icon { color: currentColor; }
 .search .icon { width: 26px; height: 26px; }
 .search .icon path { stroke-width: 2.7; }
 .suggestions {
-  position: absolute; z-index: 6; inset: calc(100% + 6px) 0 auto;
+  position: absolute; z-index: 6; inset: calc(100% + 6px) -4px auto;
   background: white; border: 1px solid var(--rule); border-radius: 12px;
   padding: 6px 0; box-shadow: 0 3px 12px #00000013; color: var(--body); font-size: 15px;
   max-height: 50dvh; overflow: auto;
 }
-.suggestions a, .suggestions p {
-  display: flex; justify-content: space-between; align-items: center;
-  min-height: 44px; padding: 8px 22px;
+:root:has(.fields[hidden]) { --nav: 0px; }
+.suggestions .result {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 14px;
+  padding: 10px 20px;
 }
-.suggestions a:first-child { font-weight: 650; border-bottom: 1px solid var(--rule); }
+.suggestions .title { font-size: 15.5px; }
+.suggestions .detail { margin-top: 1px; font-size: 14px; }
+.suggestions .detail, .suggestions .title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.suggestions .all-results, .suggestions > p {
+  display: block; padding: 12px; text-align: center; font-size: 14px;
+}
+.suggestions .all-results {
+  position: sticky; bottom: -6px; background: white; border-top: 1px solid var(--rule);
+  color: var(--active); font-weight: 650;
+}
 .suggestions a:hover, .suggestions a:focus-visible { background: var(--soft); }
-.suggestions span { color: var(--active); font-size: 14px; }
-.toolbar { flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+.suggestions a { scroll-margin-bottom: 48px; outline-offset: -2px; }
+.result-meta { display: grid; gap: 2px; justify-items: end; }
+.result-field { color: var(--active); font-size: 14px; font-weight: 600; }
+.suggestions .date { font-size: 13px; }
+.toolbar { flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; }
 #status { color: var(--body); font-size: 16px; font-weight: 600; min-width: 0; }
-#status a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 12px; color: var(--link); }
-#status a:hover { text-decoration: underline; }
-#filters { gap: 8px; flex-wrap: wrap; }
+#filters { gap: 8px; flex-wrap: wrap; margin-left: auto; }
 #clear-search { min-height: 44px; gap: 4px; color: var(--muted); font-size: 14px; }
 #clear-search .icon { width: 16px; }
 select {
@@ -179,7 +218,12 @@ select:hover { border-color: #aaa; background: var(--soft); }
   .fields a { font-size: 14px; }
 }
 @media (max-width: 680px) {
-  :root { --content-width: calc(100% - 40px); --tile: 44px; --nav: calc(2 * var(--tile) + 82px); }
+  :root { --tile: 44px; --nav: calc(2 * var(--tile) + 82px); }
+  .paper {
+    --step: 3px;
+    --gutter: clamp(8px, 2.6vw, 16px); --margin: clamp(14px, 4vw, 24px);
+    margin-block: calc(var(--gutter) * 1.5); padding-block: 0 6px;
+  }
   .fields { grid-template-columns: repeat(5, var(--tile)); padding-block: 8px 14px; row-gap: 12px; }
   .fields a { gap: 5px; line-height: 19px; }
   .search { height: 48px; margin-bottom: 10px; padding-right: 16px; }
@@ -187,8 +231,13 @@ select:hover { border-color: #aaa; background: var(--soft); }
   .search input::placeholder { font-size: 15px; }
   .search button { min-width: 48px; }
   .search .icon { width: 22px; height: 22px; }
-  #resume { padding-bottom: 24px; gap: 14px; }
-  .section { padding: 20px 16px; }
+  .suggestions .result, .section .result { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .suggestions .result { padding: 8px 14px; }
+  .result-meta { display: flex; align-items: baseline; gap: 10px; }
+  .result-field { font-size: 13px; }
+  .toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto; row-gap: 0; padding-top: 0; }
+  #resume { padding: 12px 0 24px; gap: 20px; }
+  .section + .section { padding-top: 20px; }
   .section-heading { font-size: 19px; }
   .section > h2 { margin-bottom: 16px; }
   .section li { column-gap: 8px; }
@@ -203,15 +252,13 @@ select:hover { border-color: #aaa; background: var(--soft); }
   .date { font-size: 13px; }
   .title { font-size: 16.5px; }
   .detail { font-size: 14.5px; }
-  #filters { width: 100%; }
+  #filters { grid-area: 2/1/3/-1; width: 100%; }
   #filters select { padding-inline: 6px; }
   #clear-search { margin-left: auto; }
 }
-@media (max-width: 380px) {
-  .section { padding-inline: 12px; }
-}
 @media (max-width: 370px) {
-  :root { --content-width: calc(100% - 32px); --tile: 40px; }
+  :root { --tile: 40px; }
+  .paper { --gutter: 7px; --margin: 11px; }
   .fields a { font-size: 13px; }
   .career .date { font-size: 12px; }
   .title { font-size: 16px; }
@@ -229,9 +276,9 @@ select:hover { border-color: #aaa; background: var(--soft); }
 }
 @media print {
   .fields, .search, .skip, button, #filters, .icon, dialog { display: none !important; }
-  .wrap { width: 100%; }
+  .paper { margin: 0; padding: 0; }
   #resume, .section { display: block; }
-  .section { padding: 20px 0; border: none; border-radius: 0; border-top: 1px solid var(--rule); }
+  #resume .section { padding: 20px 0; border-top: 1px solid var(--rule); }
   h2 { break-after: avoid; }
   li { break-inside: avoid; }
 }

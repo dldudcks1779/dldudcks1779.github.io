@@ -37,6 +37,13 @@
     intro.remove();
   }
 
+  function enter(skipMotion = false) {
+    // Prepare the first view while the doors still cover the document.
+    intro.dispatchEvent(new Event('enterportfolio'));
+    if (skipMotion) close();
+    else intro.classList.add('opening');
+  }
+
   // The pass shares the public profile's photo, name and contact details.
   function printPass() {
     photo.append(image);
@@ -139,7 +146,7 @@
       previous = performance.now();
       requestPaint();
       fallback = setTimeout(() => {
-        intro.classList.add('opening');
+        enter();
         // Also release the modal if the transition is cancelled by the browser.
         fallback = setTimeout(close, 1300);
       }, 270);
@@ -213,8 +220,8 @@
     paint();
     listen(window, 'resize', measure);
     listen(window, 'pagehide', close);
-    listen(motion, 'change', close);
-    listen(intro, 'cancel', close);
+    listen(motion, 'change', () => enter(true));
+    listen(intro, 'cancel', () => enter(true));
     listen(intro, 'keydown', event => {
       if (event.target === intro && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
