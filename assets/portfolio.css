@@ -1,22 +1,22 @@
 /* Profile and contact details */
 .profile {
   --action-green: #03a94d;
-  display: grid; grid-template-columns: 160px minmax(0, max-content);
+  display: grid; grid-template-columns: 176px minmax(0, max-content);
   grid-template-areas: "portrait name" "portrait contact" "portrait social";
-  justify-content: center; align-items: center; column-gap: 26px; padding: 32px 0 22px;
+  justify-content: center; align-items: center; column-gap: 44px; padding: 32px 0 22px;
 }
-.portrait {
-  grid-area: portrait; width: 100%; aspect-ratio: 1; overflow: hidden;
-  background: var(--soft); border: 1px solid #0000000a; border-radius: 50%;
+.portrait { grid-area: portrait; width: 100%; aspect-ratio: 1; }
+.portrait, .badge-portrait {
+  border-radius: 50%; overflow: hidden; background: linear-gradient(155deg, #f3fbf6, #dbf4e6);
+  box-shadow: inset 0 0 0 1px #193e2c08, 0 0 0 .18em #fff, 0 .13em .46em #14352525;
 }
-.portrait img { display: block; width: 94%; height: auto; margin: 2% auto 0; }
+.portrait img, .badge-portrait img { display: block; width: 94%; height: auto; margin: 2% auto 0; }
 .profile h1 {
   grid-area: name; align-self: end; display: flex; align-items: baseline; flex-wrap: wrap;
   gap: 3px 12px; font-size: 32px; line-height: 1.2; font-weight: 750; letter-spacing: -.045em;
 }
 .profile h1 span { font-size: 16px; font-weight: 420; letter-spacing: -.02em; color: var(--muted); }
 .profile a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; }
-.profile a:hover { text-decoration: underline; }
 .social {
   grid-area: social; align-self: start; display: flex; flex-wrap: wrap;
   column-gap: 32px; color: var(--body); font-size: 15px; font-weight: 500; letter-spacing: -.4px;
@@ -62,7 +62,7 @@
 @media (max-width: 680px) {
   .profile {
     /* Fit the portrait around the space needed for the email and copy button. */
-    grid-template-columns: 1fr minmax(0, 124px) 18px max-content 1fr;
+    grid-template-columns: 1fr minmax(0, 132px) 30px max-content 1fr;
     grid-template-areas: ". portrait . name ." ". portrait . contact ." "social social social social social";
     column-gap: 0; padding: 24px 0 10px;
   }
@@ -80,15 +80,17 @@
   .social .icon { width: 18px; height: 18px; }
 }
 @media (max-width: 519px) {
-  .profile { grid-template-columns: 1fr minmax(0, 116px) 14px max-content 1fr; }
+  .profile { grid-template-columns: 1fr minmax(0, 124px) 22px max-content 1fr; }
   .profile h1 { font-size: 26px; }
   #contact a, .copy { min-height: 36px; }
+  /* Let the copy button's touch target extend into the page margin. */
+  .copy { margin-inline-end: -8px; }
 }
 @media (max-width: 410px) {
   .copy { width: 34px; }
 }
 @media (max-width: 370px) {
-  .profile { grid-template-columns: 1fr minmax(0, 104px) 10px max-content 1fr; }
+  .profile { grid-template-columns: 1fr minmax(0, 112px) 16px max-content 1fr; }
   .profile h1 { font-size: 24px; }
   #contact { font-size: 13px; }
   .social { font-size: 13px; }
@@ -97,12 +99,15 @@
 
 .section-top {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 6px 12px; margin-bottom: 16px;
+  gap: 6px 12px;
 }
 .choices { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.section-controls { gap: 15px; }
+/* Let the heading set the row height while the 44px touch targets extend into the padding. */
+.section-controls { gap: 15px; margin-block: -11px; }
 .choices button { color: var(--muted); font-size: 15px; font-weight: 500; min-height: 36px; }
-.choices button:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .choices button:hover { color: var(--ink); }
+}
 .choices button[aria-pressed=true] { color: var(--active); font-weight: 700; }
 #work ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 #work li { margin: 0; align-content: start; gap: 0 8px; }
@@ -125,7 +130,6 @@
 .preview:is(:hover,:focus-visible) .icon { opacity: 1; }
 .project .date { font-size: 13px; }
 .project .title { font-size: 18px; font-weight: 700; }
-.project .title .icon { color: #545960; width: 17px; height: 17px; }
 .project .detail { margin-top: 7px; font-size: 15px; line-height: 1.6; color: #55585e; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
@@ -137,7 +141,6 @@ dialog::backdrop { background: #17191dcc; }
 .dialog-head { display: flex; align-items: center; gap: 14px; padding-block: 10px; position: sticky; top: 0; background: white; z-index: 1; }
 .dialog-head h2 { font-size: 19px; margin-right: auto; }
 .dialog-head a { color: var(--link); font-size: 15px; font-weight: 550; display: flex; align-items: center; min-height: 44px; }
-.dialog-head a:hover { text-decoration: underline; }
 .close { width: 44px; height: 44px; margin-right: -8px; flex-shrink: 0; }
 .close .icon { width: 24px; height: 24px; }
 .screen { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }

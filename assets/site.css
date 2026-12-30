@@ -41,11 +41,12 @@ input, button, select {
 a, button, select { touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: #03c75a19; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-a:hover, button:hover { text-underline-offset: 3px; }
 .icon { width: 18px; height: 18px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { position: fixed; left: 10px; top: 10px; padding: 10px; z-index: 20; background: white; }
 @media screen {
+  /* Keep the sheet in place when switching between short and long categories. */
+  html:not(:has(#intro)) { scrollbar-gutter: stable; background: var(--lobby) fixed; }
   .home::before {
     content: ""; position: fixed; inset: 0; width: 100vw; z-index: -1;
     background: var(--lobby); filter: saturate(.78);
@@ -62,13 +63,14 @@ a:hover, button:hover { text-underline-offset: 3px; }
     background: var(--paper); border-radius: 2px;
     /* Stack toward the lower left, exposing the upper and right edges behind the front sheet. */
     box-shadow:
-      0 0 0 1px #172f3812, 1px -1px 4px #15263126,
+      0 0 0 1px #172f381a, 1px -1px 4px #1526314a,
       var(--step) calc(-1 * var(--step)) 0 var(--paper),
-      var(--step) calc(-1 * var(--step)) 0 1px #172f3817,
-      calc(var(--step) + 1px) calc(-1px - var(--step)) 4px #15263126,
+      var(--step) calc(-1 * var(--step)) 0 1px #172f381a,
+      calc(var(--step) + 1px) calc(-1px - var(--step)) 4px #15263145,
       var(--back) calc(-1 * var(--back)) 0 var(--paper),
-      var(--back) calc(3px - var(--back)) 9px #0e202d30,
-      var(--step) calc(14px - var(--step)) 36px #0e202d40;
+      var(--back) calc(3px - var(--back)) 10px #0e202d45,
+      1px 4px 8px #0e202d35,
+      var(--step) calc(16px - var(--step)) 34px #0e202d59;
   }
 }
 .fields {
@@ -118,17 +120,24 @@ a:hover, button:hover { text-underline-offset: 3px; }
 /* Each category shares the margins of the same sheet. */
 #resume { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; padding: 16px 0 32px; }
 .section + .section { padding-top: 24px; border-top: 1px solid var(--rule); }
-.section > h2 { margin-bottom: 20px; }
+.section > h2, .section > .section-top { margin-bottom: 20px; }
 .section-heading { display: flex; gap: 8px; align-items: baseline; font-size: 21px; line-height: 1.25; font-weight: 770; }
 .count { font-weight: 680; font-size: 16px; letter-spacing: -.02em; color: var(--active); }
 .section li { display: grid; align-items: baseline; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
 .section li + li { margin-top: 22px; }
 .entry { text-wrap: pretty; }
 .title { font-size: 17px; line-height: 1.48; font-weight: 650; letter-spacing: -.4px; }
-.title .icon { width: 14px; height: 14px; vertical-align: -.03em; margin-left: 5px; color: #778183; }
-a.title:hover { text-decoration: underline; }
-.toolbar:not([hidden]) + #resume a.title { color: var(--link); }
-a.title:hover .icon { color: currentColor; }
+.title .icon { width: .85em; height: .85em; vertical-align: -.06em; margin-left: .28em; color: #808a91; }
+.title .icon path { stroke-width: 2.1; }
+:where(.toolbar:not([hidden]) + #resume) a.title { color: var(--link); }
+@media (hover: hover) {
+  a.title:hover, .profile a:hover, .dialog-head a:hover, #clear-search:hover { color: var(--active); }
+  a.title:hover .icon { color: inherit; }
+  .more:hover { color: #00652e; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.title, .title .icon, .profile a, .dialog-head a { transition: color .15s ease; }
+}
 .date { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .detail { grid-column: 1/-1; margin-top: 3px; font-size: 15px; color: var(--muted); text-wrap: pretty; }
 #profile ul { display: grid; grid-auto-rows: 1fr; margin-block: -14px; }
@@ -151,7 +160,6 @@ a.title:hover .icon { color: currentColor; }
   content: ''; width: 7px; height: 7px; margin: -4px 2px 0; border: solid currentColor;
   border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-.more:hover { text-decoration: underline; }
 .more[aria-expanded=true] {
   width: 100%; position: sticky; top: var(--nav); border-bottom: 1px solid var(--rule); z-index: 2;
 }
@@ -159,7 +167,6 @@ a.title:hover .icon { color: currentColor; }
 .more[aria-expanded=true] span { margin-left: auto; }
 .extra-records { overflow: clip; padding: 19px 0 10px; }
 .extra-records a { scroll-margin-top: 60px; }
-#clear-search:hover { text-decoration: underline; }
 
 .search, .toolbar, #filters, #clear-search { display: flex; align-items: center; }
 .search {
@@ -239,7 +246,7 @@ select:hover { border-color: #aaa; background: var(--soft); }
   #resume { padding: 12px 0 24px; gap: 20px; }
   .section + .section { padding-top: 20px; }
   .section-heading { font-size: 19px; }
-  .section > h2 { margin-bottom: 16px; }
+  .section > h2, .section > .section-top { margin-bottom: 16px; }
   .section li { column-gap: 8px; }
   .section .career { grid-template-columns: minmax(0,1fr) auto; align-items: baseline; }
   .career .entry { display: contents; }
