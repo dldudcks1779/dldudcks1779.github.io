@@ -14,7 +14,7 @@ window.PORTFOLIO = {
       "org": "주식회사 모두의연구소",
       "url": "https://modulabs.co.kr",
       "title": "강사",
-      "note": ""
+      "note": "AI 교육"
     },
     {
       "date": "2023.03 – 현재",

@@ -53,30 +53,64 @@
   #intro { --panel: min(76vw, 35em); }
 }
 .access {
+  --badge-width: 20em;
+  --reel-size: 4.3em;
+  --strap-angle: 19deg;
+  --webbing: repeating-linear-gradient(45deg, #effff81a 0 1px, transparent 1px 2.5px),
+    repeating-linear-gradient(-45deg, #00251417 0 .7px, transparent .7px 2px),
+    linear-gradient(90deg, #005731, #00914d 6%, #10b966 14%, #00a858 52%, #008747 91%, #004828);
   position: absolute; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); margin-block: auto;
   height: min(100% - 28px - var(--safe), 61em + 44px);
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
 }
 .access > * { flex: none; }
-.reel, .lanyard, .badge { translate: 0 var(--drop, 0px); }
-.lanyard, .reel::before {
+.access::before, .access::after, .reel, .lanyard, .badge { translate: 0 var(--drop, 0px); }
+.access::before, .access::after, .lanyard {
   position: absolute; left: 50%; width: 1.4em; margin-left: -.7em;
-  background: repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 3px),
-    linear-gradient(90deg,#006539,#08b75f 12%,#009a4e 86%,#005835);
-  box-shadow: 2px 2px 4px #0c261d55; pointer-events: none;
+  box-shadow: inset .06em 0 .08em #c5ffda4d, inset -.1em 0 .15em #002a1a59,
+    .07em .1em .14em #081c1847, .26em .35em .46em #091b194d;
+  pointer-events: none;
 }
-.lanyard { top: 2.15em; transform-origin: center top; }
+/* Light from the upper left catches the outer weave and fades under the reel. */
+.access::before, .access::after {
+  content: ""; bottom: calc(100% - var(--reel-size) / 2); height: 100vh;
+  transform-origin: center bottom;
+  background: radial-gradient(circle at bottom, #00190fa6 calc(var(--reel-size) / 2), transparent 3em),
+    var(--strap-light), var(--webbing);
+}
+.access::before {
+  rotate: calc(-1 * var(--strap-angle));
+  --strap-light: radial-gradient(ellipse 90% 3.2em at 18% calc(100% - 5em), #caffde52, transparent);
+}
+.access::after {
+  rotate: var(--strap-angle);
+  --strap-light: linear-gradient(90deg, #00281817, #001e1466);
+}
+.lanyard {
+  top: calc(var(--reel-size) / 2); transform-origin: center top;
+  /* Keep contact shadows at the hardware as the highlight follows the exposed tape. */
+  background: radial-gradient(circle at top, #00190f9e calc(var(--reel-size) / 2), transparent 2.85em),
+    linear-gradient(to top, #001d12a6 .75em, transparent 1.2em),
+    radial-gradient(ellipse 85% 35% at 20% calc(50% + .7em), #caffde66, transparent),
+    linear-gradient(90deg, transparent 28%, #001e1466), var(--webbing);
+}
 .reel {
-  position: relative; width: 4.3em; height: 4.3em; border-radius: 50%;
-  background: conic-gradient(from -50deg,#aab0b0,#fafdff 12%,#777e80 34%,#eaedef 55%,#717979 80%,#b4bcc0);
-  box-shadow: 0 0 0 1px #232c30a6, .12em .32em .5em #080f144d;
+  position: relative; z-index: 1; width: var(--reel-size); height: var(--reel-size); border-radius: 50%;
+  background: conic-gradient(from -42deg, #f9fdff, #abb4b7 11%, #5c656a 24%, #e5ebec 38%,
+    #f9fcfc 42%, #8f999c 51%, #575e62 61%, #c4cdcf 74%, #818b90 84%, #f9fdff);
+  box-shadow: inset .05em .06em .06em #ffffffbf, inset -.06em -.09em .08em #08111866,
+    0 0 0 1px #182127ad, .06em .12em .18em #050b1070,
+    .24em .4em .48em -.06em #07111b59, .5em .72em .95em -.14em #0a152133;
 }
-.reel::before { content: ""; bottom: 100%; height: 100vh; }
 .reel::after {
   content: ""; position: absolute; inset: .24em; border-radius: 50%;
-  background: radial-gradient(ellipse at 32% 15%, #383c41, #24272c 58%, #17191c);
-  border: .14em solid #13171a;
-  box-shadow: inset 0 .1em .12em #fff2, 0 0 0 1px #080d11;
+  /* The matte face diffuses the upper light and picks up a faint reflection below. */
+  background: radial-gradient(ellipse 74% 53% at 26% 16%, #e6f3ff2e, transparent 88%),
+    radial-gradient(ellipse 62% 32% at 65% 108%, #b0c0cd26, transparent),
+    linear-gradient(135deg, #34393e, #202329 48%, #101216 86%);
+  border: .14em solid #111519;
+  box-shadow: inset .08em .11em .12em #ffffff38, inset -.14em -.18em .28em #03060b96,
+    0 0 0 1px #080d11, .04em .08em .1em #080d1166;
   transition: border-color .15s, box-shadow .15s;
 }
 .approved .reel::after {
@@ -85,39 +119,48 @@
 }
 .badge {
   --lift: 0; --glint: 82%;
-  position: relative; z-index: 1; width: 20em; height: 32.75em;
+  position: relative; z-index: 1; width: var(--badge-width); height: 32.75em;
   transform-origin: center top; cursor: grab; isolation: isolate;
 }
 .badge:active { cursor: grabbing; }
 .badge > * { position: absolute; pointer-events: none; }
 .badge-case {
   /* Light from the upper left. The contact shadow softens as the sleeve lifts. */
-  --offset: calc(.5em + .55em * var(--lift));
+  --offset: calc(.55em + .7em * var(--lift));
   inset: 4em 0 0; border-radius: 1.35em;
-  background: linear-gradient(135deg, #fff 2%, #d3dddf 36%, #fafdfd 65%, #ccd4d5);
-  box-shadow: inset 0 0 0 1px #fff9, 0 0 0 1px #c3cdce, 0 2px 0 #b6c2c1,
-    .1em .23em .42em -.1em rgb(10 15 26 / calc(.32 - .24 * var(--lift))),
-    var(--offset) calc(1.55 * var(--offset)) calc(2.7 * var(--offset)) -.3em #0a14284f;
+  background: linear-gradient(135deg, #fafefe 5%, #c0cdd0 27%, #eef5f6 42%, #c7d2d5 60%, #f1f6f6 77%, #acbabe);
+  box-shadow: inset .06em .09em .07em #fff, inset -.1em -.14em .14em #36454f59,
+    inset 0 0 0 .065em #f4ffffbf, 0 0 0 .04em #44555e70, .04em .14em .055em #9facb0,
+    .1em .18em .24em -.06em rgb(9 17 23 / calc(.38 - .34 * var(--lift))),
+    calc(.5 * var(--offset)) calc(.82 * var(--offset)) var(--offset) -.2em rgb(13 23 31 / calc(.29 - .18 * var(--lift))),
+    var(--offset) calc(1.6 * var(--offset)) calc(2.6 * var(--offset)) -.32em #0b15244f;
 }
 .badge-case::before {
   content: ""; position: absolute; inset: .42em; border-radius: 1em;
-  background: linear-gradient(155deg, #fff 15%, #fdfefd 75%, #f4f7f5);
-  box-shadow: 0 0 0 1px #25372f10, 0 2px 3px #263f3114;
+  background: linear-gradient(119deg, transparent 29%, #fffa 42%, #fffd 48.5%, #ffffff38 49.5%,
+      transparent 55%, #5266740b 66%, transparent 78%) var(--glint) 0 / 200% 100% no-repeat,
+    linear-gradient(145deg, #e8eef0, #fbfcfc 46%, #f5f7f7 67%, #e5ecee);
+  box-shadow: 0 0 0 .05em #27394440, 0 .08em .035em #fffd,
+    inset .1em .13em .25em #23344024, inset -.055em -.08em .12em #fffb;
 }
 .badge-case::after {
   content: ""; position: absolute; inset: auto .42em .42em; height: 1.22em;
   border-radius: 0 0 1em 1em;
   background: linear-gradient(116deg, #03c75a 0 67%, #01ac55 67% 78%, #00834b 78%);
+  box-shadow: inset .1em -.12em .2em #003a243d;
 }
 .badge-clip {
+  --clip-image: url("clip.svg?v=2");
+  z-index: 1;
   top: -1em; left: 50%; width: 4.5em; height: 7em; margin-left: -2.25em;
-  background: url("clip.svg") center / contain no-repeat;
-  filter: drop-shadow(2px 3px 3px #070f1c66);
+  background: var(--clip-image) center / contain no-repeat;
+  filter: drop-shadow(.055em .09em .08em #06121c59) drop-shadow(.19em .27em .25em #0a142b40);
 }
 .badge-clip::after {
   content: ""; position: absolute; inset: 0;
-  mask: url("clip.svg") center / contain no-repeat;
-  background: linear-gradient(105deg, transparent 41%, #fff9 49%, transparent 55%) var(--glint) 0 / 220% 100% no-repeat;
+  mask: var(--clip-image) center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 36%, #eefbff22 45%, #fff5 49%, transparent 57%)
+    var(--glint) 0 / 220% 100% no-repeat;
 }
 .badge-portrait {
   top: 7.9em; left: 50%; width: 10.25em; height: 10.25em; margin-left: -5.125em;
@@ -136,29 +179,39 @@
 .badge-contact .icon { width: 1.23em; height: 1.23em; }
 .badge::after {
   content: ""; position: absolute; inset: 4em 0 0; pointer-events: none; border-radius: 1.35em;
-  background: linear-gradient(120deg, transparent 27%, #ffffff26 40%, transparent 48%) no-repeat;
-  background-size: 200% 100%; background-position: var(--glint) 0;
+  /* Soften the moving reflection across the portrait and printed details. */
+  background: linear-gradient(119deg, transparent 30%, #fff1 37%, #ffffff52 48%, #ffffff10 50%, transparent 56%)
+    var(--glint) 0 / 200% 100% no-repeat;
+  mask-image: linear-gradient(#000 6%, #0007 27%, #0002 47% 85%, #000a);
 }
 .reader {
-  width: 10em; height: 12.6em; position: relative; border-radius: 1.56em;
-  background: url("brushed.svg"), linear-gradient(130deg,#383a41,#23252c 63%,#171a20);
-  box-shadow: 0 0 0 .1em #16191e, inset 0 0 0 .09em #ffffff38, inset .08em .14em .08em #ffffff4d,
-    inset -.12em -.2em .24em #0009, .08em .25em 0 #101114, .28em .54em .55em #10111669, .6em 1.1em 1.6em #0b0d1266;
+  width: calc(var(--badge-width) * 2 / 3); height: 12.6em; position: relative; border-radius: 1.56em;
+  /* The rounded rim catches the light more sharply than the brushed face. */
+  background: url("brushed.svg"),
+    radial-gradient(ellipse 88% 68% at 17% -4%, #e6f3ff30, transparent 86%),
+    radial-gradient(ellipse 75% 26% at 62% 110%, #a8c1da20, transparent),
+    linear-gradient(126deg, #34383e, #30343b 25%, #20242a 46%, #111419 92%);
+  box-shadow: inset .07em .1em .08em #f0f8ff70, inset .18em .24em .26em #d7eaff14,
+    inset -.13em -.19em .18em #040609b3, inset 0 0 0 .085em #cad5de47,
+    0 0 0 .09em #14181c, .08em .25em .03em .025em #0d1014,
+    .1em .25em .27em .04em #04090f80, .29em .54em .58em -.03em #0a121969,
+    .67em 1.05em 1.55em -.15em #09121c54;
   display: grid; place-items: center; color: #e3e5e8;
 }
 .reader::before {
   content: ""; position: absolute; top: 11%; width: 33%; height: .32em; border-radius: 1em;
-  background: #a6b3b9; box-shadow: 0 0 0 .09em #161a1d;
-  transition: background .12s, box-shadow .12s;
+  background: linear-gradient(#172e3e4d, #f5ffff69 36%, #24405129) #a6b3b9;
+  box-shadow: 0 0 0 .085em #101418, 0 .075em .08em .065em #e7f6ff38, inset .06em .07em .09em #15202b80;
+  transition: background-color .12s, box-shadow .12s;
 }
 .reader::after {
   content: ""; position: absolute; inset: -.1em; border-radius: inherit; opacity: 0;
   box-shadow: 0 0 0 .17em #66ffa8, 0 0 1.3em #00d970, inset 0 0 1em #00ae5c57;
   transition: opacity .15s;
 }
-.reader svg { width: 40%; height: auto; margin-top: 8%; filter: drop-shadow(0 .08em .08em #0008); }
+.reader svg { width: 40%; height: auto; margin-top: 8%; filter: drop-shadow(.04em .08em .06em #03070b99); }
 .approved .reader::after { opacity: 1; }
-.approved .reader::before { background: #bcffb7; box-shadow: 0 0 .6em #53ff91, 0 0 1em #01dc76; }
+.approved .reader::before { background-color: #bcffb7; box-shadow: 0 0 .6em #53ff91, 0 0 1em #01dc76; }
 .approved .reader svg { color: #89ffb2; }
 .intro-open {
   display: flex; justify-content: center; align-items: center; gap: 7px;
@@ -179,11 +232,11 @@
   .badge-name span { font-size: 1.15em; }
   .intro-open { font-size: 13px; padding: 0 13px; }
 }
-/* Keep the ID in portrait format and make room by shrinking the reader on short screens. */
+/* Shorten the reader on short screens while keeping its width proportional to the badge. */
 @media (max-height: 540px) {
   #intro { font-size: min(8.5px, 3.3vw, (100svh - 60px - var(--safe)) / 51); }
   .access { height: calc(100% - 16px - var(--safe)); }
-  .reader { width: 7.4em; height: 9.3em; }
+  .reader { height: 9.3em; }
 }
 @media print, (prefers-reduced-motion: reduce) {
   #intro, .intro-pending::before { display: none; }
