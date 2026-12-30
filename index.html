@@ -15,9 +15,10 @@
   <meta property="og:image:alt" content="이영찬 프로필 캐릭터">
   <link rel="canonical" href="https://dldudcks1779.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=resume3">
+  <link rel="preload" as="image" href="assets/lobby.webp" media="screen and (prefers-reduced-motion: no-preference)">
   <link rel="stylesheet" href="assets/site.css?v=layout1">
   <link rel="stylesheet" href="assets/portfolio.css?v=layout1">
-  <link rel="stylesheet" href="assets/intro.css?v=pass1">
+  <link rel="stylesheet" href="assets/intro.css?v=entry1">
   <script>
     // Cover the first paint only while the introduction is starting.
     if (matchMedia('screen and (prefers-reduced-motion: no-preference)').matches &&
@@ -31,7 +32,7 @@
   <script defer src="assets/projects.js?v=fcd6e3e"></script>
   <script defer src="assets/site.js?v=careers1"></script>
   <script defer src="assets/portfolio.js?v=pass1"></script>
-  <script defer src="assets/intro.js?v=pass1"></script>
+  <script defer src="assets/intro.js?v=entry1"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -75,24 +76,42 @@
     </figure>
     <div class="choices" role="group" aria-label="미리보기 화면"></div>
   </dialog>
-  <dialog id="intro" aria-label="프로필 사원증" aria-describedby="intro-help">
-    <div class="lanyard" aria-hidden="true"></div>
-    <div class="lanyard front" aria-hidden="true"></div>
-    <div class="badge" aria-hidden="true" translate="no">
-      <div class="badge-case"></div>
-      <div class="badge-clip"></div>
-      <div class="badge-heading">
-        <img src="assets/mark.svg" alt="" width="24" height="24">
-        <span>PORTFOLIO</span>
+  <dialog id="intro" aria-label="포트폴리오 출입구" aria-describedby="intro-help">
+    <div class="door door-left">
+      <div class="door-panel">
+        <div class="access">
+          <div class="lanyard" aria-hidden="true"></div>
+          <div class="reel" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path fill="currentColor" d="M6 7h5l5 8 5-8h5l-8 12v6h-4v-6z"/></svg>
+          </div>
+          <div class="badge" aria-hidden="true" translate="no">
+            <div class="badge-case"></div>
+            <div class="badge-clip"></div>
+            <div class="badge-heading">
+              <img src="assets/mark.svg" alt="" width="24" height="24">
+              <span>PORTFOLIO</span>
+            </div>
+            <div class="badge-portrait"></div>
+            <div class="badge-name"></div>
+            <div class="badge-contact"></div>
+          </div>
+          <div class="reader" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 17q3 5 0 10m7-14q6 9 0 18m7-22q9 13 0 26m7-30q12 17 0 34"/>
+              <path d="m8 22 10 10 18-20"/>
+            </svg>
+          </div>
+          <button type="button" class="intro-open" aria-label="사원증을 태그하고 포트폴리오 열기">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 3v13m-6-6 6 6 6-6"/>
+              <path d="m3 10 5 5 9-10"/>
+            </svg>
+            <span id="intro-help" role="status">아래로 당겨 태그하기</span>
+          </button>
+        </div>
       </div>
-      <div class="badge-portrait"></div>
-      <div class="badge-name"></div>
-      <div class="badge-contact"></div>
     </div>
-    <div class="intro-actions">
-      <p id="intro-help">사원증을 당겨 보세요</p>
-      <button type="button" class="intro-skip">건너뛰기 <span aria-hidden="true">→</span></button>
-    </div>
+    <div class="door door-right" aria-hidden="true"></div>
   </dialog>
 </body>
 </html>

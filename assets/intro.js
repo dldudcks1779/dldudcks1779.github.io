@@ -12,18 +12,23 @@
 
   const badge = intro.querySelector('.badge');
   const photo = intro.querySelector('.badge-portrait');
-  const bands = intro.querySelectorAll('.lanyard');
+  const band = intro.querySelector('.lanyard');
+  const reel = intro.querySelector('.reel');
+  const reader = intro.querySelector('.reader');
+  const door = intro.querySelector('.door-left');
+  const hint = intro.querySelector('#intro-help');
   const portrait = document.querySelector('.profile .portrait');
   const image = portrait.querySelector('img').cloneNode();
   const events = new AbortController();
   const listen = (node, type, handler) => node.addEventListener(type, handler, { signal: events.signal });
-  let frame, deadline, start, previous, exit, drag;
-  let width, height, rest, center, swing;
+  let frame, start, previous, drag, scan, fallback;
+  let width, height, rest, dropHeight, swing, threshold, travel, reach;
   let x = 0, y = 0, angle = 0, vx = 0, vy = 0, spin = 0;
-  let falling = true, moved = false;
+  let falling = true;
 
   function close() {
     cancelAnimationFrame(frame);
+    clearTimeout(fallback);
     events.abort();
     root.classList.remove('intro-pending');
     if (intro.open) intro.close();
@@ -47,22 +52,27 @@
   function measure() {
     width = badge.offsetWidth;
     height = badge.offsetHeight;
-    center = intro.clientWidth / 2;
-    rest = (intro.clientHeight - height) / 2 - width * .05;
-    // Limit the initial swing to the space around the card on narrow screens.
-    swing = Math.min(1, (center - width / 2 - 8) / (width * .48));
+    rest = badge.offsetTop - reel.offsetHeight / 2;
+    dropHeight = height + badge.offsetTop + 64;
+    const gap = reader.offsetTop - badge.offsetTop - height;
+    // When the case overlaps the top of the antenna, guide it over the contact symbol.
+    threshold = gap + reader.offsetHeight * .34;
+    travel = gap + reader.offsetHeight * .75;
+    reach = (badge.parentElement.clientWidth - width) / 2;
+    swing = Math.max(0, Math.min(1, (reach - 8) / (width * .48)));
+    requestPaint();
   }
 
-  // Both woven bands end at the same swivel. Their upper ends stay fixed above the viewport.
-  function paint(left, top, tilt, scale = 1) {
-    bands.forEach((band, i) => {
-      const anchor = (i ? -1 : 1) * width * .35;
-      const slope = Math.atan2(left - anchor, Math.max(width * .25, top + width * .52));
-      band.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) rotate(' + slope + 'rad)';
-    });
-    badge.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) perspective(1050px)' +
-      ' rotate(' + tilt + 'rad) rotateY(' + (-tilt * .72) + 'rad) scale(' + scale + ')';
-    badge.style.setProperty('--glint', (80 + tilt * 175) + '%');
+  // The reel stays fixed. Its tape runs to the pin on the moving clip.
+  function paint() {
+    const drop = Math.max(0, rest + y);
+    band.style.height = drop > 0 ? Math.hypot(x, drop) + 'px' : '0px';
+    band.style.transform = 'rotate(' + -Math.atan2(x, drop) + 'rad)';
+    badge.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) perspective(1050px)' +
+      ' rotate(' + angle + 'rad) rotateY(' + (-angle * .72) + 'rad)';
+    const lift = Math.min(1, Math.max(0, y) / travel + Math.abs(angle) * 1.8);
+    badge.style.setProperty('--lift', lift.toFixed(2));
+    badge.style.setProperty('--glint', (82 + angle * 165 - lift * 39).toFixed(1) + '%');
   }
 
   // The initial free fall ends with a tug on the clip. Integrate in small steps
@@ -71,12 +81,12 @@
     if (falling) {
       const t = Math.min(1, (now - start) / 440);
       x = width * (.33 * t - .2) * swing;
-      y = (height + rest + 12) * (t * t - 1);
+      y = dropHeight * (t * t - 1);
       angle = (.17 - .33 * t) * swing;
       if (t === 1) {
         falling = false;
         vx = width * .75 * swing;
-        vy = (height + rest) * 1.75;
+        vy = Math.min((height + rest) * 1.35, threshold * 10);
         spin = -.75 * swing;
       }
       return;
@@ -94,104 +104,124 @@
     }
   }
 
-  function reveal(now) {
-    const target = portrait.getBoundingClientRect();
-    const scale = target.width / photo.offsetWidth;
-    const visible = target.top >= 0 && target.bottom <= intro.clientHeight;
-    exit = {
-      time: now, visible,
-      x: visible ? target.left + target.width / 2 - center : x,
-      y: visible ? target.top - photo.offsetTop * scale : rest - height * .35,
-      scale: visible ? scale : 1
-    };
-    intro.classList.add('revealing');
+  function tag() {
+    if (scan) return;
+    scan = { start: performance.now(), x, y, angle, duration: drag ? 125 : 320 };
+    drag = null;
+    falling = false;
+    requestPaint();
+  }
+
+  function scanFrame(now) {
+    const elapsed = now - scan.start;
+    const t = Math.min(1, Math.max(0, elapsed / scan.duration));
+    const p = t * t * (3 - 2 * t);
+    x = scan.x * (1 - p);
+    y = scan.y + (travel - scan.y) * p;
+    angle = scan.angle * (1 - p);
+    paint();
+    if (t < 1) return requestPaint();
+    if (intro.classList.contains('approved')) return;
+
+    intro.classList.add('approved');
+    hint.textContent = '출입 승인';
+    // Hold the card over the reader before the reel winds it up.
+    fallback = setTimeout(() => {
+      vx = vy = spin = 0;
+      intro.classList.add('retracting');
+      previous = performance.now();
+      requestPaint();
+      fallback = setTimeout(() => {
+        intro.classList.add('opening');
+        // Also release the modal if the transition is cancelled by the browser.
+        fallback = setTimeout(close, 1300);
+      }, 270);
+    }, 310);
+  }
+
+  // Once the badge settles, leave it on screen without running an idle animation.
+  function requestPaint() {
+    if (!frame) frame = requestAnimationFrame(tick);
   }
 
   function tick(now) {
+    frame = 0;
     if (!intro.open) return;
-    const dt = Math.min(.05, (now - previous) / 1000);
+    const dt = Math.min(.05, Math.max(0, now - previous) / 1000);
     previous = now;
-    if (!drag && now >= deadline && !exit) reveal(now);
-    if (exit) {
-      // Hand the circular photo off to the real profile at its current screen position.
-      const t = Math.min(1, (now - exit.time) / 420);
-      const p = t * t * (3 - 2 * t);
-      paint(x + (exit.x - x) * p, rest + y + (exit.y - rest - y) * p,
-        angle * (1 - p), 1 + (exit.scale - 1) * p);
-      if (!exit.visible) photo.style.opacity = 1 - p;
-      if (t === 1) return close();
-    } else {
-      if (!drag) advance(now, dt);
-      paint(x, rest + y, angle);
-    }
-    frame = requestAnimationFrame(tick);
+    if (scan && !intro.classList.contains('retracting')) return scanFrame(now);
+    if (!drag) advance(now, dt);
+    const atRest = !drag && !falling && Math.hypot(x, y, angle * width, vx / 8, vy / 32, spin * width / 12) < .15;
+    if (atRest) x = y = angle = vx = vy = spin = 0;
+    paint();
+    if (!atRest && !drag) requestPaint();
   }
 
   function grab(event) {
-    if (!event.isPrimary || event.button !== 0) return;
-    moved = false;
-    if (exit || event.target !== badge) return;
+    if (!event.isPrimary || event.button !== 0 || scan || drag) return;
     badge.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, left: event.clientX - x, top: event.clientY - y, time: event.timeStamp };
+    drag = { id: event.pointerId, fromX: event.clientX, fromY: event.clientY, x, y, time: event.timeStamp };
     falling = false;
     vx = vy = spin = 0;
   }
 
   function move(event) {
     if (drag?.id !== event.pointerId) return;
-    const dx = event.clientX - drag.left - x;
-    const dy = event.clientY - drag.top - y;
-    if (!moved && Math.hypot(dx, dy) < 5) return;
-    moved = true;
+    const dx = event.clientX - drag.fromX;
+    const dy = event.clientY - drag.fromY;
     const dt = Math.max(8, event.timeStamp - drag.time) / 1000;
-    const limit = center - width * .23;
-    const nextX = Math.max(-limit, Math.min(limit, x + dx));
-    const nextY = Math.max(-rest - width * .45, Math.min(width * .35, y + dy));
+    const nextX = Math.max(-reach, Math.min(reach, drag.x + dx * .55));
+    const nextY = Math.max(-rest * .5, Math.min(travel, drag.y + dy));
     vx = (nextX - x) / dt;
     vy = (nextY - y) / dt;
     x = nextX;
     y = nextY;
-    angle = -.36 * Math.atan2(x, width);
+    angle = -.24 * Math.atan2(x, width);
     drag.time = event.timeStamp;
+    if (y >= threshold && dy > Math.abs(dx) && Math.abs(x) < width * .35) return tag();
+    requestPaint();
   }
 
   function release(event) {
     if (drag?.id !== event.pointerId) return;
     if (event.type !== 'pointerup' || event.timeStamp - drag.time > 60) vx = vy = 0;
-    vx = Math.max(-width * 3, Math.min(width * 3, vx));
-    vy = Math.max(-width * 4, Math.min(width * 4, vy));
+    vx = Math.max(-width * 2, Math.min(width * 2, vx));
+    vy = Math.min(0, Math.max(-width * 3, vy));
     drag = null;
-    deadline = performance.now() + 1550;
+    previous = performance.now();
+    requestPaint();
   }
 
   async function run() {
     printPass();
     await image.decode();
-    if (!root.classList.contains('intro-pending') || motion.matches || document.hidden) return close();
+    if (!root.classList.contains('intro-pending') || motion.matches) return close();
     intro.showModal();
     intro.focus({ preventScroll: true });
     root.classList.remove('intro-pending');
+    start = previous = performance.now();
     measure();
+    advance(start, 0);
+    paint();
     listen(window, 'resize', measure);
     listen(window, 'pagehide', close);
-    listen(document, 'visibilitychange', () => { if (document.hidden) close(); });
     listen(motion, 'change', close);
     listen(intro, 'cancel', close);
     listen(intro, 'keydown', event => {
       if (event.target === intro && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
-        close();
+        tag();
       }
     });
-    listen(intro, 'click', event => { if (!moved || !event.detail) close(); });
-    listen(intro, 'pointerdown', grab);
+    listen(intro.querySelector('.intro-open'), 'click', tag);
+    listen(door, 'transitionend', event => {
+      if (event.target === door && event.propertyName === 'transform') close();
+    });
+    listen(badge, 'pointerdown', grab);
     listen(badge, 'pointermove', move);
     listen(badge, 'pointerup', release);
     listen(badge, 'pointercancel', release);
     listen(badge, 'lostpointercapture', release);
-    start = previous = performance.now();
-    deadline = start + 2150;
-    tick(start);
   }
   run().catch(close);
 })();

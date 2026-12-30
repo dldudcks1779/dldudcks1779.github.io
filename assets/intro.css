@@ -6,45 +6,100 @@
   }
 }
 #intro {
+  --panel: min(82vw, max(35em, 33vw), 44em);
+  --axis: 50vw;
+  --seam: calc(var(--axis) + var(--panel) / 2);
+  --safe: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; box-shadow: none;
   background: transparent;
-  color: var(--ink); font-size: min(16px, 4vw, 2.3vh); font-size: min(16px, 4vw, 2.3svh);
+  color: var(--ink); font-size: min(16px, 3.3vw, 1.6vh);
+  font-size: min(16px, 3.3vw, (100svh - 72px - var(--safe)) / 55);
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 #intro::backdrop { background: transparent; }
 #intro:focus-visible { outline: none; }
-#intro::before {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 46% 38%, #fff 12%, #f8faf9 60%, #edf1f0);
+/* The actual page sits behind two panels travelling at equal speeds. */
+#intro::before { content: ""; position: absolute; inset: 0; background: #14232059; }
+#intro.opening::before { opacity: 0; transition: opacity .74s ease-in-out; }
+.door {
+  position: absolute; inset-block: 0; overflow: hidden;
+  box-shadow: 0 0 2em #0b1c2566, 0 0 .3em #08191999;
+  transition: transform 1s cubic-bezier(.62,.04,.22,1);
 }
-/* Let the photo clear the search field before the page becomes visible. */
-#intro.revealing::before { opacity: 0; transition: opacity .24s ease-in-out .16s; }
-body:has(#intro.revealing) .profile .portrait { visibility: hidden; }
-.revealing .badge-portrait { background: var(--soft); }
-.revealing .lanyard, .revealing .badge > :not(.badge-portrait), .revealing .badge::after,
-.revealing .intro-actions { opacity: 0; transition: opacity .16s ease; }
-.lanyard, .badge {
-  position: absolute; left: 50%; will-change: transform;
+.door-left { left: 0; width: var(--seam); }
+.door-right { left: var(--seam); right: 0; }
+.opening .door-left { transform: translateX(calc(-100% - 5em)); }
+.opening .door-right { transform: translateX(calc(var(--seam) + 5em)); }
+.door::before {
+  content: ""; position: absolute; inset-block: 0; width: 100vw;
+  background: linear-gradient(105deg,#0b354549, #eeffff15 35%, #effeff13 58%,#042f3938),
+    url("lobby.webp") center / cover no-repeat #94b9bb;
+  filter: saturate(.78);
 }
-.lanyard {
-  bottom: 100%; width: 1.95em; height: 130%; margin-left: -.975em;
-  transform-origin: center bottom; pointer-events: none;
-  background: #028447 url("strap.svg") center bottom / 100% auto repeat-y;
-  box-shadow: 2px 2px 5px #102f2024, 10px 8px 24px #0c38291c;
+.door-left::before { left: 0; }
+.door-right::before { right: 0; }
+.door-panel, .door-right::after {
+  position: absolute; inset-block: 0;
+  background: url("brushed.svg"),
+    linear-gradient(125deg,#fff0 5%,#fff4 22%,#fff0 32%,#1112 55%,#fff0 88%),
+    linear-gradient(90deg,#95999c,#c8c9cb 22%,#e8e6e4 43%,#bbbcbc 76%,#92969a);
 }
-.lanyard:not(.front) { filter: brightness(.78); }
+.door-panel {
+  right: 0; width: var(--panel);
+  box-shadow: inset 2px 0 1px #f8faff, inset -2px 0 #fefefebd, inset -5px 0 #666a6c,
+    -2px 0 #42474b, -5px 0 0 #182a2d, -9px 0 3px #061a2266;
+}
+.door-right::after {
+  content: ""; left: 0; width: min(5.6em, 12vw);
+  box-shadow: inset .42em 0 #161b1f, inset .54em 0 #555c60, inset .72em 0 #ddd,
+    inset -.12em 0 #f6fbff, 3px 0 0 #4b5354, 6px 0 0 #1b2728, 10px 0 4px #0003;
+}
+@media (max-aspect-ratio: 4/5) {
+  #intro { --axis: 47vw; --panel: min(76vw, 35em); }
+  .door-right::after { width: min(5.6em, 7vw); }
+}
+.access {
+  position: absolute; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); margin-block: auto;
+  height: min(100% - 28px - var(--safe), 61em + 44px);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.access > * { flex: none; }
+.lanyard, .reel::before {
+  position: absolute; left: 50%; width: 1.4em; margin-left: -.7em;
+  background: repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#006539,#08b75f 12%,#009a4e 86%,#005835);
+  box-shadow: 2px 2px 4px #0c261d55; pointer-events: none;
+}
+.lanyard { top: 2.15em; transform-origin: center top; }
+.reel {
+  position: relative; width: 4.3em; height: 4.3em; border-radius: 50%;
+  display: grid; place-items: center; color: white;
+  background: conic-gradient(from -50deg,#aab0b0,#fafdff 12%,#777e80 34%,#eaedef 55%,#717979 80%,#b4bcc0);
+  box-shadow: 0 0 0 1px #232c30a6, .12em .32em .5em #080f144d;
+}
+.reel::before { content: ""; bottom: 100%; height: 100vh; }
+.reel svg {
+  width: 86%; height: 86%; padding: .32em; border-radius: 50%; background: #272b30;
+  box-shadow: inset 0 .8em 1em #fff2, inset 0 0 0 1px #080d11;
+  transition: background-color .15s;
+}
+.approved .reel svg { background-color: #00893e; }
 .badge {
-  top: 0; width: 20em; height: 32.75em; margin-left: -10em;
+  --lift: 0; --glint: 82%;
+  position: relative; z-index: 1; width: 20em; height: 32.75em;
   transform-origin: center top; cursor: grab; isolation: isolate;
 }
 .badge:active { cursor: grabbing; }
 .badge > * { position: absolute; pointer-events: none; }
 .badge-case {
+  /* Light from the upper left. The contact shadow softens as the sleeve lifts. */
+  --offset: calc(.5em + .55em * var(--lift));
   inset: 4em 0 0; border-radius: 1.35em;
   background: linear-gradient(135deg, #fff 2%, #d3dddf 36%, #fafdfd 65%, #ccd4d5);
   box-shadow: inset 0 0 0 1px #fff9, 0 0 0 1px #c3cdce, 0 2px 0 #b6c2c1,
-    0 .5em .7em -.3em #15291e26, .75em 1.65em 3.3em -.55em #112d222b;
+    .1em .23em .42em -.1em rgb(10 15 26 / calc(.32 - .24 * var(--lift))),
+    var(--offset) calc(1.55 * var(--offset)) calc(2.7 * var(--offset)) -.3em #0a14284f;
 }
 .badge-case::before {
   content: ""; position: absolute; inset: .42em; border-radius: 1em;
@@ -59,7 +114,12 @@ body:has(#intro.revealing) .profile .portrait { visibility: hidden; }
 .badge-clip {
   top: -1em; left: 50%; width: 4.5em; height: 7em; margin-left: -2.25em;
   background: url("clip.svg") center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px #0c241e30);
+  filter: drop-shadow(2px 3px 3px #070f1c66);
+}
+.badge-clip::after {
+  content: ""; position: absolute; inset: 0;
+  mask: url("clip.svg") center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 41%, #fff9 49%, transparent 55%) var(--glint) 0 / 220% 100% no-repeat;
 }
 .badge-heading {
   top: 5.72em; left: 1.78em; right: 1.78em;
@@ -84,20 +144,64 @@ body:has(#intro.revealing) .profile .portrait { visibility: hidden; }
 .badge-contact .icon { width: 1.23em; height: 1.23em; }
 .badge::after {
   content: ""; position: absolute; inset: 4em 0 0; pointer-events: none; border-radius: 1.35em;
-  background: linear-gradient(120deg, transparent 24%, #fff4 40%, transparent 48%) no-repeat;
-  background-size: 200% 100%; background-position: var(--glint, 70%) 0;
+  background: linear-gradient(120deg, transparent 27%, #ffffff26 40%, transparent 48%) no-repeat;
+  background-size: 200% 100%; background-position: var(--glint) 0;
 }
-.intro-actions {
-  position: absolute; left: 50%; transform: translateX(-50%); bottom: max(3.5%, env(safe-area-inset-bottom));
-  display: flex; align-items: center; gap: 5px; font-size: 14px; color: #616a65; white-space: nowrap;
+.reader {
+  width: 10em; height: 12.6em; position: relative; border-radius: 1.56em;
+  background: url("brushed.svg"), linear-gradient(130deg,#383a41,#23252c 63%,#171a20);
+  box-shadow: 0 0 0 .1em #16191e, inset 0 0 0 .09em #ffffff38, inset .08em .14em .08em #ffffff4d,
+    inset -.12em -.2em .24em #0009, .08em .25em 0 #101114, .28em .54em .55em #10111669, .6em 1.1em 1.6em #0b0d1266;
+  display: grid; place-items: center; color: #e3e5e8;
 }
-#intro-help { padding: 0 15px; border-right: 1px solid #d3dbd8; line-height: 1; }
-.intro-skip { padding: 0 12px; min-height: 44px; font-weight: 600; color: #33423b; border-radius: 24px; }
-.intro-skip span { margin-left: 5px; }
-.intro-skip:hover { background: #132a1e0a; color: var(--ink); }
-@media (max-height: 480px) {
-  .intro-actions { left: auto; transform: none; right: 2%; bottom: 2%; }
-  #intro-help { display: none; }
+.reader::before {
+  content: ""; position: absolute; top: 11%; width: 33%; height: .32em; border-radius: 1em;
+  background: #a6b3b9; box-shadow: 0 0 0 .09em #161a1d;
+  transition: background .12s, box-shadow .12s;
+}
+.reader::after {
+  content: ""; position: absolute; inset: -.1em; border-radius: inherit; opacity: 0;
+  box-shadow: 0 0 0 .17em #66ffa8, 0 0 1.3em #00d970, inset 0 0 1em #00ae5c57;
+  transition: opacity .15s;
+}
+.reader svg { width: 40%; height: auto; margin-top: 8%; filter: drop-shadow(0 .08em .08em #0008); }
+.approved .reader::after { opacity: 1; }
+.approved .reader::before { background: #bcffb7; box-shadow: 0 0 .6em #53ff91, 0 0 1em #01dc76; }
+.approved .reader svg { color: #89ffb2; }
+.intro-open {
+  display: flex; justify-content: center; align-items: center; gap: 7px;
+  height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border-radius: 26px; color: #223126; background: #fffffff7;
+  box-shadow: 0 2px 8px #0002, 0 0 0 1px #0001;
+}
+.intro-open svg {
+  width: 18px; height: 18px; stroke: var(--active); stroke-width: 2.1;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+.approved .intro-open { background: var(--active); color: white; }
+.approved .intro-open svg { stroke: currentColor; }
+.approved :is(.intro-open,.reader) path:first-child,
+#intro:not(.approved) :is(.intro-open,.reader) path:last-child { display: none; }
+@media (max-height: 690px) {
+  .badge-contact span { font-size: 1.06em; }
+  .badge-name span { font-size: 1.15em; }
+  .intro-open { font-size: 13px; padding: 0 13px; }
+}
+/* A horizontal ID keeps the print legible on phones held sideways. */
+@media (orientation: landscape) and (max-height: 540px) {
+  #intro {
+    --panel: min(82vw, 40em);
+    font-size: min(2vw, (100svh - 72px - var(--safe)) / 42);
+  }
+  .badge { width: 32em; height: 22em; }
+  .badge-heading { top: 5.5em; left: 1.5em; right: 1.5em; }
+  .badge-portrait { top: 8em; left: 1.5em; margin: 0; }
+  .badge-name { top: 7.5em; left: 13em; width: auto; text-align: left; }
+  .badge-name strong { font-size: 2.45em; }
+  .badge-name span { font-size: 1.4em; }
+  .badge-contact { top: 13.4em; left: 13em; right: 1.5em; justify-content: start; padding-top: .75em; }
+  .badge-contact span { font-size: 1.21em; }
+  .reader { width: 8.4em; height: 10.6em; }
 }
 @media print, (prefers-reduced-motion: reduce) {
   #intro, .intro-pending::before { display: none; }
