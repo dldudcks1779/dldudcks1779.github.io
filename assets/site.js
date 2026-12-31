@@ -79,13 +79,28 @@
     if (project) name.translate = false;
     if (url) name.append(icon('open'));
     heading.append(name);
-    const date = el('span', item.date + (project ? ' 출시' : ''), 'date');
+    const date = el('span', item.date, 'date');
+
+    function appendDetail(parent, label) {
+      if (!label && !item.note) return;
+      const detail = el('p', label, 'detail');
+      if (item.blogUrl && !suggestionUrl) {
+        const sources = el('span', item.note, 'paper-sources');
+        const blog = link('블로그 요약', item.blogUrl);
+        blog.setAttribute('aria-label', title + ' 블로그 요약');
+        blog.append(icon('open'));
+        sources.append(' · ', blog);
+        detail.append(sources);
+      } else if (item.note) {
+        detail.append(label ? ' · ' : '', item.note);
+      }
+      parent.append(detail);
+    }
 
     // Suggestions and submitted results share the same content-first layout.
     if (suggestionUrl || group.search) {
       const row = suggestionUrl ? link('', suggestionUrl, 'result') : el('li', '', 'result');
-      const detail = [career ? item.title : item.org, item.role, item.note].filter(Boolean).join(' · ');
-      if (detail) heading.append(el('p', detail, 'detail'));
+      appendDetail(heading, career ? item.title : item.org);
       const meta = el('div', '', 'result-meta');
       meta.append(el('span', group.kinds ? group.name + ' · ' + item.kind : group.name, 'result-field'), date);
       row.append(heading, meta);
@@ -102,12 +117,7 @@
     row.append(heading, date);
 
     if (career) return row;
-    const detail = project ? item.note : [
-      item.org,
-      item.role,
-      item.note
-    ].filter(Boolean).join(' · ');
-    if (detail) row.append(el('p', detail, 'detail'));
+    appendDetail(row, project ? '' : item.org);
     return row;
   }
 
@@ -225,7 +235,7 @@
   }
 
   function matches(item, group, query) {
-    const data = [group.name, item.kind, item.title, item.org, item.note, item.role, item.date]
+    const data = [group.name, item.kind, item.title, item.org, item.note, item.date]
       .filter(Boolean).map(keywords).join(' ');
     return query.trim().split(/\s+/).every(word => data.includes(keywords(word)));
   }

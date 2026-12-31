@@ -636,29 +636,25 @@ window.PORTFOLIO = {
   "papers": [
     {
       "date": "2024",
-      "org": "Applied Sciences",
-      "role": "제1저자",
+      "org": "Applied Sciences (MDPI)",
       "title": "GLBRF: Group-Based Lightweight Human Behavior Recognition Framework in Video Camera",
       "url": "https://doi.org/10.3390/app14062424"
     },
     {
       "date": "2021",
-      "org": "Multimedia Tools and Applications",
-      "role": "공동저자",
+      "org": "Multimedia Tools and Applications (Springer)",
       "title": "Network virtualization for real-time processing of object detection using deep learning",
       "url": "https://doi.org/10.1007/s11042-020-09603-0"
     },
     {
       "date": "2020",
-      "org": "Journal of Platform Technology (JPT)",
-      "role": "공동저자",
+      "org": "Journal of Platform Technology (ICT플랫폼학회)",
       "title": "공공 WiFi 지역을 경유하는 경로 찾기 시스템 구현",
       "url": "https://doi.org/10.23023/JPT.2020.8.2.010"
     },
     {
       "date": "2019",
-      "org": "Journal of Internet Computing and Services (JICS)",
-      "role": "제1저자",
+      "org": "Journal of Internet Computing and Services (한국인터넷정보학회)",
       "title": "사물인터넷을 위한 신경망 기반의 지능형 액세스 포인트 시스템의 구현",
       "url": "https://doi.org/10.7472/jksii.2019.20.5.95"
     }

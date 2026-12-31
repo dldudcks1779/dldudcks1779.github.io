@@ -187,34 +187,44 @@ window.ACTIVITIES = {
   ],
   conferences: [
     {
-      date: "2021",
-      org: "한국통신학회 동계종합학술발표회",
+      date: "2021.02",
+      org: "2021년도 한국통신학회 동계종합학술발표회 논문집",
       title: "비콘 및 생체인증 기술 기반 전자출입명부 시스템",
-      note: "공동 저자 · 논문집 927–928쪽"
+      note: "927–928쪽",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547838",
+      blogUrl: "https://blog.naver.com/dldudcks1779/223612771120"
     },
     {
-      date: "2021",
-      org: "한국통신학회 동계종합학술발표회",
+      date: "2021.02",
+      org: "2021년도 한국통신학회 동계종합학술발표회 논문집",
       title: "효율적인 제설작업을 위한 제설 우선순위 결정 시스템",
-      note: "공동 저자 · 논문집 929–930쪽"
+      note: "929–930쪽",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547839",
+      blogUrl: "https://blog.naver.com/dldudcks1779/223612783430"
     },
     {
-      date: "2020",
-      org: "한국정보과학회 한국컴퓨터종합학술대회",
+      date: "2020.07",
+      org: "한국정보과학회 2020 한국컴퓨터종합학술대회 논문집",
       title: "딥러닝 모델을 활용한 실시간 어린이 교통사고예방 시스템",
-      note: "공동 저자 · 논문집 323–325쪽"
+      note: "323–325쪽",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874427",
+      blogUrl: "https://blog.naver.com/dldudcks1779/223612741394"
     },
     {
-      date: "2020",
-      org: "한국정보과학회 한국컴퓨터종합학술대회",
+      date: "2020.07",
+      org: "한국정보과학회 2020 한국컴퓨터종합학술대회 논문집",
       title: "신속한 대피를 위한 GPS, RSSI 기반 지진 비상대피 안내 시스템",
-      note: "공동 저자 · 논문집 1342–1344쪽"
+      note: "1342–1344쪽",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874770",
+      blogUrl: "https://blog.naver.com/dldudcks1779/223612750479"
     },
     {
-      date: "2020",
-      org: "한국통신학회 동계종합학술발표회",
+      date: "2020.02",
+      org: "2020년도 한국통신학회 동계종합학술발표회 논문집",
       title: "WiFi를 활용한 무선 랜 구축 재난대응 로봇",
-      note: "공동 저자 · 논문집 782–784쪽"
+      note: "782–784쪽",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09346542",
+      blogUrl: "https://blog.naver.com/dldudcks1779/223612724250"
     }
   ],
   volunteering: [
