@@ -12,6 +12,7 @@
 
   const access = intro.querySelector('.access');
   const badge = intro.querySelector('.badge');
+  const clip = badge.querySelector('.badge-clip');
   const photo = intro.querySelector('.badge-portrait');
   const band = intro.querySelector('.lanyard');
   const reel = intro.querySelector('.reel');
@@ -25,7 +26,9 @@
   const dropDuration = 560;
   let frame, start, previous, drag, scan, fallback;
   let width, rest, dropHeight, swing, threshold, travel, reach;
+  let anchorHeight, anchorSpread, clearance;
   let x = 0, y = 0, angle = 0, vx = 0, vy = 0, spin = 0;
+  const hub = { x: 0, y: 0, vx: 0, vy: 0 };
   let falling = true, caught = false;
 
   function close() {
@@ -62,6 +65,9 @@
     width = badge.offsetWidth;
     const height = badge.offsetHeight;
     rest = badge.offsetTop - reel.offsetHeight / 2;
+    anchorHeight = access.offsetTop + reel.offsetHeight / 2;
+    anchorSpread = anchorHeight * Math.tan(19 * Math.PI / 180);
+    clearance = Math.max(0, badge.offsetTop + clip.offsetTop - reel.offsetHeight);
     dropHeight = access.offsetTop + badge.offsetTop + height + width * .2;
     const gap = reader.offsetTop - badge.offsetTop - height;
     // When the case overlaps the top of the antenna, guide it over the contact symbol.
@@ -91,12 +97,42 @@
     }
   }
 
-  // The tape always runs from the reel's centre to the pin on the moving clip.
+  // A short, damped pull on the upper straps. Most of the travel stays below the reel.
+  function followReel(dt) {
+    const limit = Math.max(1, Math.min(anchorSpread * .9, width * .075));
+    const extension = Math.hypot(x, rest + y) - rest;
+    const tx = limit * Math.tanh(.24 * x / limit);
+    const ty = limit * Math.tanh(.15 * extension / limit);
+    while (dt > 0) {
+      const step = Math.min(dt, 1 / 120);
+      hub.vx += (500 * (tx - hub.x) - 35 * hub.vx) * step;
+      hub.vy += (500 * (ty - hub.y) - 35 * hub.vy) * step;
+      hub.x += hub.vx * step;
+      hub.y += hub.vy * step;
+      dt -= step;
+    }
+    if (Math.hypot(tx - hub.x, ty - hub.y, hub.vx / 22, hub.vy / 22) > .04) return true;
+    hub.x = tx;
+    hub.y = ty;
+    hub.vx = hub.vy = 0;
+    return false;
+  }
+
   function paint() {
-    const drop = Math.max(0, rest + y);
-    band.style.height = drop > 0 ? Math.hypot(x, drop) + 'px' : '0px';
-    band.style.transform = 'rotate(' + -Math.atan2(x, drop) + 'rad)';
-    badge.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) perspective(1050px)' +
+    // Keep the two top anchors fixed while the bottom ends meet at the moving hub.
+    const rise = anchorHeight + hub.y;
+    access.style.setProperty('--reel-x', hub.x + 'px');
+    access.style.setProperty('--reel-y', hub.y + 'px');
+    access.style.setProperty('--strap-left', Math.atan2(-anchorSpread - hub.x, rise) + 'rad');
+    access.style.setProperty('--strap-right', Math.atan2(anchorSpread - hub.x, rise) + 'rad');
+
+    // Stop the clip below the reel, including during the rewind after approval.
+    const clipY = Math.max(y, hub.y - clearance);
+    const dx = x - hub.x;
+    const dy = rest + clipY - hub.y;
+    band.style.height = Math.hypot(dx, dy) + 'px';
+    band.style.transform = 'rotate(' + -Math.atan2(dx, dy) + 'rad)';
+    badge.style.transform = 'translate3d(' + x + 'px,' + clipY + 'px,0) perspective(1050px)' +
       ' rotate(' + angle + 'rad) rotateY(' + (-angle * .72) + 'rad)';
     const lift = Math.min(1, Math.max(0, y) / travel + Math.abs(angle) * 1.8);
     badge.style.setProperty('--lift', lift.toFixed(2));
@@ -133,7 +169,6 @@
     x = scan.x * (1 - p);
     y = scan.y + (travel - scan.y) * p;
     angle = scan.angle * (1 - p);
-    paint();
     if (t < 1) return requestPaint();
     if (intro.classList.contains('approved')) return;
 
@@ -153,7 +188,7 @@
     }, 310);
   }
 
-  // Once the badge settles, leave it on screen without running an idle animation.
+  // Stop requesting frames once both the badge and the reel settle.
   function requestPaint() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
@@ -164,12 +199,15 @@
     const dt = Math.min(.05, Math.max(0, now - previous) / 1000);
     previous = now;
     if (falling) lowerPass(now);
-    if (scan && !intro.classList.contains('retracting')) return scanFrame(now);
-    if (!drag && (!falling || caught)) advance(dt);
-    const atRest = !drag && !falling && Math.hypot(x, y, angle * width, vx / 8, vy / 32, spin * width / 12) < .15;
+    const scanning = scan && !intro.classList.contains('retracting');
+    if (scanning) scanFrame(now);
+    const free = !scanning && !drag && (!falling || caught);
+    if (free) advance(dt);
+    const atRest = free && !falling && Math.hypot(x, y, angle * width, vx / 8, vy / 32, spin * width / 12) < .15;
     if (atRest) x = y = angle = vx = vy = spin = 0;
+    const reelMoving = followReel(dt);
     paint();
-    if (falling || (!atRest && !drag)) requestPaint();
+    if (falling || (free && !atRest) || reelMoving) requestPaint();
   }
 
   function grab(event) {

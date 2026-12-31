@@ -23,14 +23,6 @@
     }
   }
 
-  function addControls(block, controls) {
-    const heading = block.querySelector('h2');
-    const top = el('div', '', 'section-top');
-    heading.before(top);
-    controls.classList.add('section-controls');
-    top.append(heading, controls);
-  }
-
   function setupViews() {
     const nav = document.querySelector('.fields');
     const anchors = [...nav.querySelectorAll('a')];
@@ -60,12 +52,14 @@
         option.onclick = () => {
           pressed(controls, option);
           const items = itemsFor(label);
-          block.querySelector('.count').textContent = items.length;
           renderItems(block, { ...group, items }, false);
         };
         controls.append(option);
       }
-      addControls(block, controls);
+      controls.classList.add('section-controls');
+      const count = block.querySelector('.count');
+      count.setAttribute('aria-live', 'polite');
+      count.after(controls);
       return block;
     }
 

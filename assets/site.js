@@ -178,6 +178,8 @@
 
   function renderItems(block, group, preview, open = false) {
     const { field, items } = group;
+    const count = block.querySelector('.count');
+    if (count) count.textContent = '총 ' + items.length + '건';
     const list = block.querySelector('ul');
     block.querySelector('.continuation')?.remove();
     const limited = preview && items.length > previewSize;
@@ -200,9 +202,10 @@
       block.setAttribute('aria-label', name + ' ' + items.length + '건');
     } else {
       block.id = field === 'projects' ? 'work' : field;
-      const title = el('h2', name, 'section-heading');
-      title.append(el('span', items.length, 'count'));
-      block.append(title);
+      const top = el('div', '', 'section-top');
+      top.append(el('h2', name, 'section-heading'));
+      if (field !== 'profile') top.append(el('span', '', 'count'));
+      block.append(top);
     }
     block.append(el('ul'));
     renderItems(block, group, preview, open);

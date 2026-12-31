@@ -55,7 +55,6 @@
 .access {
   --badge-width: 20em;
   --reel-size: 4.3em;
-  --strap-angle: 19deg;
   --webbing: repeating-linear-gradient(45deg, #effff81a 0 1px, transparent 1px 2.5px),
     repeating-linear-gradient(-45deg, #00251417 0 .7px, transparent .7px 2px),
     linear-gradient(90deg, #005731, #00914d 6%, #10b966 14%, #00a858 52%, #008747 91%, #004828);
@@ -64,7 +63,10 @@
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
 }
 .access > * { flex: none; }
-.access::before, .access::after, .reel, .lanyard, .badge { translate: 0 var(--drop, 0px); }
+.badge { translate: 0 var(--drop, 0px); }
+.access::before, .access::after, .reel, .lanyard {
+  translate: var(--reel-x, 0px) calc(var(--drop, 0px) + var(--reel-y, 0px));
+}
 .access::before, .access::after, .lanyard {
   position: absolute; left: 50%; width: 1.4em; margin-left: -.7em;
   box-shadow: inset .06em 0 .08em #c5ffda4d, inset -.1em 0 .15em #002a1a59,
@@ -79,11 +81,11 @@
     var(--strap-light), var(--webbing);
 }
 .access::before {
-  rotate: calc(-1 * var(--strap-angle));
+  rotate: var(--strap-left);
   --strap-light: radial-gradient(ellipse 90% 3.2em at 18% calc(100% - 5em), #caffde52, transparent);
 }
 .access::after {
-  rotate: var(--strap-angle);
+  rotate: var(--strap-right);
   --strap-light: linear-gradient(90deg, #00281817, #001e1466);
 }
 .lanyard {

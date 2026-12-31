@@ -97,14 +97,16 @@
   .social a { gap: 4px; }
 }
 
-.section-top {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 6px 12px;
-}
 .choices { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-/* Let the heading set the row height while the 44px touch targets extend into the padding. */
-.section-controls { gap: 15px; margin-block: -11px; }
+.section-controls { margin: -10px 0 -10px auto; flex-wrap: nowrap; gap: 0; }
 .choices button { color: var(--muted); font-size: 15px; font-weight: 500; min-height: 36px; }
+.section-controls button { font-size: 14px; min-height: 44px; }
+.section-controls button:first-child { padding: 0 12px 0 6px; }
+.section-controls button + button { position: relative; padding-left: 12px; }
+.section-controls button + button::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: .85em;
+  transform: translateY(-50%) skewX(-15deg); background: #c9cfce;
+}
 @media (hover: hover) {
   .choices button:hover { color: var(--ink); }
 }
@@ -149,7 +151,6 @@ dialog::backdrop { background: #17191dcc; }
 #gallery .choices { justify-content: center; margin-top: 6px; }
 @media (max-width: 680px) {
   .choices button { font-size: 14px; }
-  .section-controls { gap: 12px; }
   #work ul { grid-template-columns: 1fr; gap: 22px; }
   .preview { margin-bottom: 12px; }
   .project .title { font-size: 17px; }
