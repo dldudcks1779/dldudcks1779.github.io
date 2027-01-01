@@ -93,52 +93,60 @@ window.ACTIVITIES = {
   ],
   awards: [
     {
-      date: "2021.12",
-      org: "ICT플랫폼학회",
+      date: "2021.11.08 – 2021.12.18",
+      org: "(사)ICT플랫폼학회",
       title: "자율배송 운행데이터 데이터톤 2021",
-      note: "AI 모델 개발 부문 장려상"
+      note: "AI모델개발부문 장려상",
+      url: "https://blog.naver.com/dldudcks1779/223616334316"
     },
     {
-      date: "2021.12",
-      org: "경북테크노파크",
+      date: "2021.07.01 – 2021.12.01",
+      org: "(재)경북테크노파크",
       title: "경북형 SW인력양성 및 일자리창출 사업 성과공유대회",
-      note: "장려상 · 화재 현장 이미지를 전송하는 알림 시스템 FIAS"
+      note: "장려상",
+      url: "https://blog.naver.com/dldudcks1779/223616297822"
     },
     {
-      date: "2020.05",
+      date: "2020.05.11 – 2020.05.29",
       org: "대구경북과학기술원(DGIST)",
-      title: "대구·경북 아이디어톤",
-      note: "SW 설계 부문 최우수상 · 인구 분산 유도 및 마스크 착용 알림 시스템"
+      title: "2020 대구·경북 아이디어톤",
+      note: "SW설계 부문 최우수상",
+      url: "https://blog.naver.com/dldudcks1779/223615698008"
     },
     {
-      date: "2019.11",
-      org: "DGB금융그룹",
+      date: "2019.11.29 – 2019.11.30",
+      org: "DGB 금융그룹",
       title: "DCU 소프트웨어 대전 SW 해커톤·아이디어톤",
-      note: "대상 · 모바일 뱅킹 앱과 웹의 UI·UX 개선 제안"
+      note: "대상",
+      url: "https://blog.naver.com/dldudcks1779/223614395033"
     },
     {
-      date: "2018.12",
+      date: "2018.07.02 – 2018.08.09",
       org: "대구가톨릭대학교",
-      title: "지역특화산업 육성을 위한 창조명품형 Eyewear 인력양성 프로그램",
-      note: "우수상"
+      title: "지역특화산업 육성을 위한 창조명품형 Eyewear 인력양성 사업단 프로그램",
+      note: "우수상",
+      url: "https://blog.naver.com/dldudcks1779/223614177663"
     },
     {
-      date: "2018.07",
-      org: "한국우편사업진흥원",
-      title: "IT 육성장학생",
-      note: "2018년 장학생 선정"
+      date: "2018.07.13",
+      org: "한국우편사업진흥원(POSA)",
+      title: "2018년 IT 육성장학생",
+      note: "장학생 선정",
+      url: "https://blog.naver.com/dldudcks1779/223614167121"
     },
     {
-      date: "2017.12",
+      date: "2017.11.22 – 2017.11.30",
+      org: "대구가톨릭대학교 교양교육원 글쓰기말하기센터",
+      title: "2017학년도 스피치 경연대회",
+      note: "장려상",
+      url: "https://blog.naver.com/dldudcks1779/223614089199"
+    },
+    {
+      date: "2017.09.18 – 2017.11.24",
       org: "대구가톨릭대학교 교수학습개발센터",
       title: "학습 노하우 공모전",
-      note: "장려상 · 리눅스 학습 활동"
-    },
-    {
-      date: "2017.12",
-      org: "대구가톨릭대학교 교양교육원 글쓰기말하기센터",
-      title: "스피치 경연대회",
-      note: "장려상"
+      note: "장려상",
+      url: "https://blog.naver.com/dldudcks1779/223613510815"
     }
   ],
   certifications: [
@@ -190,41 +198,36 @@ window.ACTIVITIES = {
       date: "2021.02",
       org: "2021년도 한국통신학회 동계종합학술발표회 논문집",
       title: "비콘 및 생체인증 기술 기반 전자출입명부 시스템",
-      note: "927–928쪽",
-      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547838",
-      blogUrl: "https://blog.naver.com/dldudcks1779/223612771120"
+      note: "927–928",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547838"
     },
     {
       date: "2021.02",
       org: "2021년도 한국통신학회 동계종합학술발표회 논문집",
       title: "효율적인 제설작업을 위한 제설 우선순위 결정 시스템",
-      note: "929–930쪽",
-      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547839",
-      blogUrl: "https://blog.naver.com/dldudcks1779/223612783430"
+      note: "929–930",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547839"
     },
     {
       date: "2020.07",
       org: "한국정보과학회 2020 한국컴퓨터종합학술대회 논문집",
       title: "딥러닝 모델을 활용한 실시간 어린이 교통사고예방 시스템",
-      note: "323–325쪽",
-      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874427",
-      blogUrl: "https://blog.naver.com/dldudcks1779/223612741394"
+      note: "323–325",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874427"
     },
     {
       date: "2020.07",
       org: "한국정보과학회 2020 한국컴퓨터종합학술대회 논문집",
       title: "신속한 대피를 위한 GPS, RSSI 기반 지진 비상대피 안내 시스템",
-      note: "1342–1344쪽",
-      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874770",
-      blogUrl: "https://blog.naver.com/dldudcks1779/223612750479"
+      note: "1342–1344",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874770"
     },
     {
       date: "2020.02",
       org: "2020년도 한국통신학회 동계종합학술발표회 논문집",
       title: "WiFi를 활용한 무선 랜 구축 재난대응 로봇",
-      note: "782–784쪽",
-      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09346542",
-      blogUrl: "https://blog.naver.com/dldudcks1779/223612724250"
+      note: "782–784",
+      url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09346542"
     }
   ],
   volunteering: [

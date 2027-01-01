@@ -84,16 +84,7 @@
     function appendDetail(parent, label) {
       if (!label && !item.note) return;
       const detail = el('p', label, 'detail');
-      if (item.blogUrl && !suggestionUrl) {
-        const sources = el('span', item.note, 'paper-sources');
-        const blog = link('블로그 요약', item.blogUrl);
-        blog.setAttribute('aria-label', title + ' 블로그 요약');
-        blog.append(icon('open'));
-        sources.append(' · ', blog);
-        detail.append(sources);
-      } else if (item.note) {
-        detail.append(label ? ' · ' : '', item.note);
-      }
+      if (item.note) detail.append(label ? ' · ' : '', item.note);
       parent.append(detail);
     }
 
