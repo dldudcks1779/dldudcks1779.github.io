@@ -5,12 +5,17 @@
   grid-template-areas: "portrait name" "portrait contact" "portrait social";
   justify-content: center; align-items: center; column-gap: 44px; padding: 32px 0 22px;
 }
-.portrait { grid-area: portrait; width: 100%; aspect-ratio: 1; }
+.portrait {
+  grid-area: portrait; position: relative; width: 100%; min-width: 0; aspect-ratio: 1;
+  appearance: none; cursor: default; -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
 .portrait, .badge-portrait {
   border-radius: 50%; overflow: hidden; background: linear-gradient(155deg, #f3fbf6, #dbf4e6);
   box-shadow: inset 0 0 0 1px #193e2c08, 0 0 0 .18em #fff, 0 .13em .46em #14352525;
 }
 .portrait img, .badge-portrait img { display: block; width: 94%; height: auto; margin: 2% auto 0; }
+.portrait img { position: absolute; top: 0; left: 3%; pointer-events: none; }
 .profile h1 {
   grid-area: name; align-self: end; display: flex; align-items: baseline; flex-wrap: wrap;
   gap: 3px 12px; font-size: 32px; line-height: 1.2; font-weight: 750; letter-spacing: -.045em;

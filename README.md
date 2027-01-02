@@ -1,6 +1,6 @@
 # 이영찬 이력서 및 포트폴리오
 
-[이력서](https://dldudcks1779.github.io/) · [이력서 PDF](https://dldudcks1779.github.io/resume.pdf) · [GitHub 프로필](https://github.com/dldudcks1779)
+[이력서](https://dldudcks1779.github.io/) · [GitHub 프로필](https://github.com/dldudcks1779)
 
 경력, 프로젝트, 강의, 멘토링, 심사, 논문, 수상 및 수료 기록을 정리한 개인 사이트입니다. 정적 HTML과 CSS, JavaScript로 구성되며 GitHub Pages에서 제공합니다.
 
@@ -12,11 +12,19 @@
 
 홈 검색창에 입력하면 일치하는 이력의 제목과 내용이 먼저 표시됩니다. 제안을 선택하면 해당 이력이 맨 위에 나오고, Enter를 누르면 모든 분야를 검색합니다. 같은 화면에서 검색 결과를 분야와 연도로 좁힐 수 있습니다. 검색과 필터 처리는 브라우저에서 수행합니다.
 
+## 이력서 PDF
+
+출입문을 연 뒤 프로필 사진을 3초 동안 누르면 브라우저가 `이력서.pdf`를 만들어 저장합니다. 키보드로는 사진에 초점을 맞추고 Enter 또는 Space를 3초 동안 누릅니다. 손을 일찍 떼거나 사진 밖으로 옮기면 취소됩니다. 사진과 페이지에는 진행 표시나 다운로드 안내가 나타나지 않습니다.
+
+[다운로드 동작](assets/resume-download.js)이 화면과 같은 데이터 전체를 [PDF 생성 코드](assets/resume-pdf.mjs)에 넘깁니다. 서버나 AI 호출 없이 브라우저의 Web Worker에서 표 높이와 페이지 수를 계산합니다. 실제 증명사진과 생년월일이 포함되며, 길게 누르는 동작은 접근 권한을 제한하지 않습니다.
+
+현재 탭이나 검색 결과에 관계없이 경력, 학력, 프로젝트, 강의, 멘토링, 심사, 학술지 논문을 모두 담습니다. 경력은 시작일이 이른 순서로, 학력을 비롯한 나머지 분야는 최신순으로 표시합니다. 프로젝트, 강의, 멘토링, 심사는 표 위에 시작 연도를 별도로 표시합니다. 날짜는 `YYYY`, `YYYY.MM`, `YYYY.MM.DD`, 기간은 `YYYY.MM – YYYY.MM` 또는 `YYYY.MM – 현재` 형태로 입력합니다. PDF에서는 같은 해에 끝나는 활동도 `2025.03 ~ 2025.08`처럼 연도와 월을 모두 표기합니다.
+
 ## 기록 관리
 
 | 파일 | 내용 |
 | --- | --- |
-| [이력](assets/history.js) | 연락처, 경력, 강의, 멘토링, 심사, 학술지 논문 |
+| [이력](assets/history.js) | 연락처, 경력, 학력(PDF 전용), 강의, 멘토링, 심사, 학술지 논문 |
 | [프로젝트](assets/projects.js) | 출시 연월, 서비스 설명과 공개 주소, 미리보기 파일과 설명 |
 | [활동](assets/activities.js) | 수상, 수료, 보관용 학술대회 논문 |
 | [공통 화면](assets/site.js) | 분야별 정렬, 검색 제안, 최근 기록과 목록 펼치기·접기 |
@@ -36,8 +44,10 @@
 
 [프로젝트 미리보기](assets/previews)는 실제 서비스 공개 화면을 1440×900 크기로 저장한 이미지입니다. KOICA는 [국가별 탐색](https://koica-dashboard.web.app/)과 [상세 분석](https://koica-dashboard.web.app/detail), [mind-pdf](https://mind-pdf.web.app/)는 첫 화면과 예시 문서 편집 화면을 사용합니다. 데스크톱과 모바일에서 미리보기를 누르면 화면을 확대하고 다른 장면을 고를 수 있습니다.
 
-다운로드용 PDF에는 경력, 프로젝트, 강의, 멘토링, 심사, 논문만 싣습니다. 웹 프로필과 공유 미리보기에는 [캐릭터](assets/character.png)를 사용하고, PDF에는 실제 사진을 사용합니다. 웹 데이터와 PDF는 별도로 관리합니다. 해당 이력을 갱신한 뒤에는 공개용 PDF도 갱신하고 위의 PDF 링크에서 파일을 확인합니다. 증빙 자료와 개인 문서 원본은 저장소에 올리지 않습니다.
+이력이나 프로젝트를 수정할 때는 [index.html](index.html)에서 해당 스크립트의 버전 값(`?v=`)도 변경합니다. 갱신된 페이지에서 받는 PDF에 변경 사항이 자동 반영됩니다. 기존 고정 주소용 `resume.pdf`는 별도 사본입니다. 그 주소도 갱신하려면 생성된 파일을 같은 이름으로 교체합니다. 증빙 자료와 개인 문서 원본은 저장소에 올리지 않습니다.
 
 ## 글꼴
 
 한글에는 [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)와 사이트에서 쓰는 문자를 추린 YC Text를 사용합니다. 두 글꼴에는 [SIL 오픈 폰트 라이선스 1.1](assets/fonts/OFL.txt)이 적용됩니다.
+
+PDF에는 같은 Pretendard에서 굵기 400을 고정해 WOFF로 변환한 YC Resume을 사용합니다. PDFKit 0.22.0의 브라우저용 `pdfkit.standalone.mjs`를 Terser로 압축해 [라이선스](assets/vendor/pdfkit-LICENSE.txt)와 함께 보관합니다.
