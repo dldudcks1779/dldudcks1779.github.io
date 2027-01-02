@@ -10,7 +10,7 @@
   --lobby: linear-gradient(105deg,#0b354549, #eeffff15 35%, #effeff13 58%,#042f3938),
     url("lobby.webp") center / cover no-repeat #94b9bb;
   --paper: #fff;
-  --tile: 72px;
+  --tile: 64px;
   --nav: calc(var(--tile) + 56px);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "YC Text", "Pretendard Variable", "Malgun Gothic", sans-serif;
   color: var(--ink); background: #fff;
@@ -84,7 +84,7 @@ button:disabled { cursor: default; }
 .fields a {
   justify-self: center; width: max-content; min-width: 48px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 12px;
-  color: var(--body); font-size: 18px; line-height: 22px; font-weight: 500; letter-spacing: -.4px; white-space: nowrap;
+  color: var(--body); font-size: 16px; line-height: 22px; font-weight: 500; letter-spacing: -.4px; white-space: nowrap;
 }
 /* Each field uses a 50 × 50 cell of the same SVG, independent of its position in the menu. */
 .fields [data-field="profile"] { --cell: 0; }
@@ -234,11 +234,11 @@ select {
 select:hover { border-color: #aaa; background: var(--soft); }
 
 @media (max-width: 1000px) {
-  :root { --tile: 64px; }
-  .fields a { font-size: 16px; }
+  :root { --tile: 56px; }
+  .fields a { font-size: 14px; }
 }
 @media (max-width: 680px) {
-  :root { --tile: 60px; --nav: calc(2 * var(--tile) + 86px); }
+  :root { --nav: calc(2 * var(--tile) + 86px); }
   .paper {
     --step: 3px;
     --gutter: clamp(8px, 2.6vw, 16px); --margin: clamp(14px, 4vw, 24px);
