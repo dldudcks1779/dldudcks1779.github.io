@@ -27,25 +27,18 @@
   document.querySelectorAll('[data-icon]').forEach(node => node.prepend(icon(node.dataset.icon)));
 
   const { email, phone, careers, lectures, mentoring, papers } = window.PORTFOLIO;
-  const { awards, certifications, conferences, volunteering, events } = window.ACTIVITIES;
+  const { awards, certifications } = window.ACTIVITIES;
   const previewSize = 5;
 
-  const tag = (items, kind) => items.map(item => ({ kind, ...item }));
   const groups = [
     { field: 'profile', name: '경력', items: careers },
     { field: 'projects', name: '프로젝트', items: window.PROJECTS },
     { field: 'teaching', name: '강의', items: lectures },
     { field: 'mentoring', name: '멘토링', items: mentoring.filter(item => item.kind !== '심사') },
     { field: 'judging', name: '심사', items: mentoring.filter(item => item.kind === '심사') },
-    {
-      field: 'research', name: '논문',
-      items: [...tag(papers, '학술지'), ...tag(conferences, '학술대회')],
-      kinds: { journal: '학술지', conference: '학술대회' }
-    },
+    { field: 'research', name: '논문', items: papers.map(item => ({ ...item, kind: '학술지' })) },
     { field: 'awards', name: '수상', items: awards },
-    { field: 'certifications', name: '수료', items: certifications },
-    { field: 'events', name: '행사', items: events },
-    { field: 'volunteering', name: '봉사', items: volunteering }
+    { field: 'certifications', name: '수료', items: certifications }
   ];
 
   // Keep the source order for ties. The first year/month is the start of a range.
@@ -93,7 +86,7 @@
       const row = suggestionUrl ? link('', suggestionUrl, 'result') : el('li', '', 'result');
       appendDetail(heading, career ? item.title : item.org);
       const meta = el('div', '', 'result-meta');
-      meta.append(el('span', group.kinds ? group.name + ' · ' + item.kind : group.name, 'result-field'), date);
+      meta.append(el('span', group.name, 'result-field'), date);
       row.append(heading, meta);
       return row;
     }
@@ -231,11 +224,10 @@
     return query.trim().split(/\s+/).every(word => data.includes(keywords(word)));
   }
 
-  function searchHash(q, field, year, kind, item) {
+  function searchHash(q, field, year, item) {
     const params = new URLSearchParams({ q });
     if (field) params.set('field', field);
     if (year) params.set('year', year);
-    if (kind) params.set('kind', kind);
     if (item !== undefined) params.set('item', item);
     return '#' + params;
   }
@@ -257,8 +249,7 @@
           if (!items.length) continue;
           total += items.length;
           for (const item of items.slice(0, 3)) {
-            const kind = group.kinds && Object.keys(group.kinds).find(key => group.kinds[key] === item.kind);
-            const hash = searchHash(q, group.field, '', kind, group.items.indexOf(item));
+            const hash = searchHash(q, group.field, '', group.items.indexOf(item));
             suggestions.append(record(item, group, hash));
           }
         }
@@ -292,7 +283,7 @@
     });
   }
 
-  window.resumeUI = { groups, el, link, icon, section, renderItems, matches, searchHash };
+  window.resumeUI = { groups, el, link, icon, section, matches, searchHash };
   setupSearch();
   const mail = link(email, 'mailto:' + email);
   const call = link(phone, 'tel:+82' + phone.replace(/\D/g, '').slice(1));
@@ -301,6 +292,8 @@
   mail.setAttribute('aria-label', '이메일 ' + email);
   call.setAttribute('aria-label', '전화 ' + phone);
   const emailGroup = el('span', '', 'email');
+  const phoneGroup = el('span', '', 'phone');
   emailGroup.append(mail);
-  document.getElementById('contact').append(emailGroup, call);
+  phoneGroup.append(call);
+  document.getElementById('contact').append(emailGroup, phoneGroup);
 })();

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="50" viewBox="0 0 500 50">
-  <!-- Ten 50 × 50 cells. Order is mapped by data-field in site.css. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="50" viewBox="0 0 400 50">
+  <!-- Eight 50 × 50 cells. Order is mapped by data-field in site.css. -->
   <defs>
     <linearGradient id="leather" x2=".2" y2="1">
       <stop stop-color="#965f42"/><stop offset="1" stop-color="#693d29"/>
@@ -116,21 +116,5 @@
     <path d="M29.3 31.7h7.5l1.1 9.4-4.8-2.5-4.9 2.5Z" fill="#f35d4d"/>
     <circle cx="33" cy="28.8" r="6.1" fill="#ffa720"/>
     <circle cx="33" cy="28.8" r="3.6" fill="#ffe575"/>
-  </g>
-
-  <g id="events" transform="translate(400)">
-    <rect x="10" y="13" width="30" height="27" rx="4" fill="#deebff"/>
-    <path d="M10 17a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v4H10Z" fill="url(#blue)"/>
-    <path d="M18 10.5v5.2m14-5.2v5.2" stroke="#1c4fae" stroke-width="3.6" stroke-linecap="round"/>
-    <g fill="#407fee">
-      <rect x="15" y="24.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="24.5" width="5" height="4.5" rx="1"/><rect x="30" y="24.5" width="5" height="4.5" rx="1"/>
-      <rect x="15" y="31.5" width="5" height="4.5" rx="1"/><rect x="22.5" y="31.5" width="5" height="4.5" rx="1"/>
-    </g>
-  </g>
-
-  <g id="volunteering" transform="translate(450)">
-    <path d="M26 26.5c-2.5-2-10-6.8-10-12 0-5.8 6.5-7.6 10-3.1 3.5-4.5 10-2.7 10 3.1 0 5.2-7.5 10-10 12" fill="url(#coral)"/>
-    <path d="M13 29h3l4-2a4 4 0 0 1 3 0l6 2a2.1 2.1 0 0 1-.7 4H23l6.5 1 9-5.3c3-1.7 5.2 1.9 2.5 4l-10 7a6 6 0 0 1-4 .8L13 38Z" fill="url(#palm)"/>
-    <rect x="8" y="27" width="7.5" height="13" rx="2" fill="#008950"/>
   </g>
 </svg>

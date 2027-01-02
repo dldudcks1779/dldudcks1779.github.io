@@ -1,41 +1,50 @@
-/* The pass is sized in em so its hardware, print and photograph scale together. */
-@media screen {
-  .intro-pending::before {
-    content: ""; position: fixed; inset: 0; z-index: 10; background: var(--lobby); filter: saturate(.78);
-    pointer-events: none;
+/* The paper and the solid doors share the same travel distance and clock. */
+.home {
+  --safe: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  --intro-unit: min(16px, 3.3vw, 1.6vh);
+  --panel: min(82vw, max(35 * var(--intro-unit), 33vw), 44 * var(--intro-unit));
+  --seam: calc(50vw + var(--panel) / 2);
+  --travel: calc(var(--seam) + 5 * var(--intro-unit));
+  --door-duration: 1s;
+  --slide: var(--door-duration) cubic-bezier(.62,.04,.22,1);
+}
+@supports (height: 100svh) {
+  .home { --intro-unit: min(16px, 3.3vw, (100svh - 72px - var(--safe)) / 55); }
+}
+@media (max-aspect-ratio: 4/5) {
+  .home { --panel: min(76vw, 35 * var(--intro-unit)); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro-pending .paper { opacity: 0; }
+  /* The front sheet is offset to the left by one paper step. */
+  .home:has(#intro[open]) .paper {
+    --gap-center: calc(50% + var(--step) + var(--panel) / 2);
+    --gap: 0px;
+    clip-path: inset(-80px calc(100% - var(--gap-center) - var(--gap)) -80px calc(var(--gap-center) - var(--gap)));
+    opacity: 0;
+  }
+  .home:has(#intro.opening) .paper {
+    --gap: var(--travel);
+    opacity: 1;
+    transition: clip-path var(--slide), opacity var(--door-duration) ease-in-out;
   }
 }
+/* The pass is sized in em so its hardware, print and photograph scale together. */
 #intro {
-  --panel: min(82vw, max(35em, 33vw), 44em);
-  --seam: calc(50vw + var(--panel) / 2);
-  --travel: calc(var(--seam) + 5em);
-  --slide: 1s cubic-bezier(.62,.04,.22,1);
-  --safe: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom));
-  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  position: fixed; inset: 0; width: 100vw; height: 100%; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; box-shadow: none;
-  background: #14232059;
-  color: var(--ink); font-size: min(16px, 3.3vw, 1.6vh);
-  font-size: min(16px, 3.3vw, (100svh - 72px - var(--safe)) / 55);
+  background: transparent;
+  color: var(--ink); font-size: var(--intro-unit);
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 #intro::backdrop { background: transparent; }
 #intro:focus-visible { outline: none; }
-/* Reveal the sheet along the moving door edges without moving the office behind it. */
-#intro::before, #intro::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: var(--lobby); filter: saturate(.78);
-  transition: clip-path var(--slide);
-}
-#intro::before { clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
-#intro::after { clip-path: inset(0 0 0 var(--seam)); }
-#intro.opening { background-color: transparent; transition: background-color .74s ease-in-out; }
-#intro.opening::before { clip-path: inset(0 calc(100% + 5em) 0 0); }
-#intro.opening::after { clip-path: inset(0 0 0 calc(var(--seam) + var(--travel))); }
 .door {
   position: absolute; inset-block: 0;
   box-shadow: 0 0 2em #0b1c2566, 0 0 .3em #08191999;
   transition: transform var(--slide);
 }
+.approved .door { will-change: transform; }
 .door-left { left: 0; width: var(--seam); z-index: 1; }
 .door-right { left: var(--seam); right: 0; }
 .opening .door-left { transform: translateX(calc(-1 * var(--travel))); }
@@ -48,9 +57,6 @@
   box-shadow: inset 2px 0 1px #f8faff, inset -2px 0 1px #fefefebd,
     -2px 0 #42474b, 2px 0 #42474b, -5px 0 #182a2d, 5px 0 #182a2d,
     -9px 0 3px #061a2266, 9px 0 3px #061a2266;
-}
-@media (max-aspect-ratio: 4/5) {
-  #intro { --panel: min(76vw, 35em); }
 }
 .access {
   --badge-width: 20em;
@@ -248,10 +254,12 @@
 }
 /* Shorten the reader on short screens while keeping its width proportional to the badge. */
 @media (max-height: 540px) {
-  #intro { font-size: min(8.5px, 3.3vw, (100svh - 60px - var(--safe)) / 51); }
+  @supports (height: 100svh) {
+    .home { --intro-unit: min(8.5px, 3.3vw, (100svh - 60px - var(--safe)) / 51); }
+  }
   .access { height: calc(100% - 16px - var(--safe)); }
   .reader { height: 9.3em; }
 }
 @media print, (prefers-reduced-motion: reduce) {
-  #intro, .intro-pending::before { display: none; }
+  #intro { display: none; }
 }

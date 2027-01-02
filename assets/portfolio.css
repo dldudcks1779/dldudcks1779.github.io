@@ -33,7 +33,7 @@
 }
 #contact a { gap: 8px; }
 #contact a .icon { width: 19px; height: 19px; }
-.email { display: flex; align-items: center; }
+#contact > span { display: flex; align-items: center; }
 .copy {
   display: grid; place-items: center; width: 36px; height: 36px; flex: none;
   color: var(--muted); border-radius: 6px; -webkit-tap-highlight-color: transparent;
@@ -98,15 +98,7 @@
 }
 
 .choices { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.section-controls { margin: -10px 0 -10px auto; flex-wrap: nowrap; gap: 0; }
 .choices button { color: var(--muted); font-size: 15px; font-weight: 500; min-height: 36px; }
-.section-controls button { font-size: 14px; min-height: 44px; }
-.section-controls button:first-child { padding: 0 12px 0 6px; }
-.section-controls button + button { position: relative; padding-left: 12px; }
-.section-controls button + button::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: .85em;
-  transform: translateY(-50%) skewX(-15deg); background: #c9cfce;
-}
 @media (hover: hover) {
   .choices button:hover { color: var(--ink); }
 }

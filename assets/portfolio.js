@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { groups, el, link, icon, section, renderItems, matches, searchHash } = window.resumeUI;
+  const { groups, el, link, icon, section, matches, searchHash } = window.resumeUI;
   const resume = document.getElementById('resume');
   const gallery = document.getElementById('gallery');
 
@@ -8,13 +8,6 @@
     const node = el('button', text, className);
     node.type = 'button';
     return node;
-  }
-
-  function choices(label) {
-    const box = el('div', '', 'choices');
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', label);
-    return box;
   }
 
   function pressed(box, active) {
@@ -34,38 +27,13 @@
     const status = document.getElementById('status');
     const category = document.getElementById('field');
     const year = document.getElementById('year');
-    const kind = document.getElementById('activity');
     for (const group of groups) category.add(new Option(group.name, group.field));
     const years = new Set(groups.flatMap(group => group.items.flatMap(item => item.date.match(/20\d\d/g))));
     for (const value of [...years].sort().reverse()) year.add(new Option(value + '년', value));
     let current = groups[0].field;
     let query = '';
 
-    function paperSection(group) {
-      const itemsFor = label => group.items.filter(item => item.kind === label);
-      const block = section({ ...group, items: itemsFor(group.kinds.journal) }, false);
-      const controls = choices(group.name + ' 구분');
-      for (const [id, label] of Object.entries(group.kinds)) {
-        const option = button(label);
-        option.dataset.kind = id;
-        option.setAttribute('aria-pressed', String(id === 'journal'));
-        option.onclick = () => {
-          pressed(controls, option);
-          const items = itemsFor(label);
-          renderItems(block, { ...group, items }, false);
-        };
-        controls.append(option);
-      }
-      controls.classList.add('section-controls');
-      const count = block.querySelector('.count');
-      count.setAttribute('aria-live', 'polite');
-      count.after(controls);
-      return block;
-    }
-
     function categorySection(group) {
-      // Only the paper list starts fresh each time the category opens.
-      if (group.kinds) return paperSection(group);
       if (!blocks.has(group.field)) {
         const block = section(group, false);
         if (group.field === 'projects') projectGallery(block, group);
@@ -113,21 +81,10 @@
       const scope = groups.find(group => group.field === params.get('field'));
       category.value = scope?.field || '';
       year.value = years.has(params.get('year')) ? params.get('year') : '';
-      kind.hidden = !scope?.kinds;
-      kind.replaceChildren();
-      for (const [id, label] of Object.entries(scope?.kinds || {})) {
-        kind.add(new Option(label, id, false, id === params.get('kind')));
-      }
       const results = document.createDocumentFragment();
       let total = 0;
       for (const group of scope ? [scope] : groups) {
         let items = group.items.filter(item => inYear(item.date) && matches(item, group, query));
-        if (scope?.kinds) {
-          if (!params.has('kind') && !items.some(item => item.kind === scope.kinds.journal)) {
-            kind.value = 'conference';
-          }
-          items = items.filter(item => item.kind === scope.kinds[kind.value]);
-        }
         if (!items.length) continue;
         // Pin the chosen suggestion only while viewing that specific search link.
         if (scope && params.has('item')) {
@@ -150,7 +107,6 @@
       query = (params.get('q') || '').trim().slice(0, input.maxLength);
       if (query) return showResults(params);
       if (hash === 'work') return display('projects');
-      if (hash === 'activities') return display('events');
       display(hash);
     }
 
@@ -183,9 +139,9 @@
       if (!input.value && query) navigate('#' + current);
       if (!suggestions.hidden) makeRoomForResults();
     });
-    for (const filter of [category, year, kind]) {
+    for (const filter of [category, year]) {
       filter.addEventListener('change', () => {
-        navigate(searchHash(query, category.value, year.value, filter === category ? '' : kind.value));
+        navigate(searchHash(query, category.value, year.value));
       });
     }
     document.getElementById('clear-search').addEventListener('click', () => {
@@ -209,31 +165,31 @@
     if (!resume.childElementCount && !query) display(current);
   }
 
-  function copyAddress() {
-    const email = document.querySelector('#contact .email');
+  function addCopyButton(field, label) {
+    const row = document.querySelector('#contact .' + field);
     const copy = button('', 'copy');
     const copyIcon = icon('copy');
     const checkIcon = icon('check');
     checkIcon.classList.add('copy-check');
     copy.append(copyIcon);
-    copy.setAttribute('aria-label', '이메일 주소 복사');
+    copy.setAttribute('aria-label', label + ' 복사');
     const message = el('span', '', 'copy-message');
     message.setAttribute('role', 'status');
-    email.append(copy, message);
+    row.append(copy, message);
     let timer;
     copy.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(window.PORTFOLIO.email);
+        await navigator.clipboard.writeText(window.PORTFOLIO[field]);
         copy.replaceChildren(checkIcon);
-        message.textContent = '이메일 주소를 복사했습니다.';
+        message.textContent = label + '를 복사했습니다.';
       } catch {
         copy.replaceChildren(copyIcon);
         const range = document.createRange();
-        range.selectNodeContents(email.querySelector('a'));
+        range.selectNodeContents(row.querySelector('a'));
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        message.textContent = '이메일 주소를 선택했습니다. 직접 복사해 주세요.';
+        message.textContent = label + '를 선택했습니다. 직접 복사해 주세요.';
       }
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -333,5 +289,6 @@
         event.clientY < rect.top || event.clientY > rect.bottom) gallery.close();
   });
   setupViews();
-  copyAddress();
+  addCopyButton('email', '이메일 주소');
+  addCopyButton('phone', '전화번호');
 })();

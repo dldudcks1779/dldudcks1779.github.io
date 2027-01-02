@@ -45,20 +45,22 @@ button:disabled { cursor: default; }
 .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { position: fixed; left: 10px; top: 10px; padding: 10px; z-index: 20; background: white; }
 @media screen {
-  /* Keep the sheet in place when switching between short and long categories. */
-  html:not(:has(#intro)) { scrollbar-gutter: stable; background: var(--lobby) fixed; }
+  /* One fixed office fills the viewport, including when no scrollbar is needed. */
   .home::before {
     content: ""; position: fixed; inset: 0; width: 100vw; z-index: -1;
     background: var(--lobby); filter: saturate(.78);
   }
   .paper {
+    --sheet-width: 816px;
     --gutter: clamp(20px, 3vw, 42px);
     --margin: clamp(24px, 25vw - 170px, 48px);
     --step: 6px;
     --back: calc(2 * var(--step));
     position: relative; right: var(--step); top: var(--step);
-    width: min(816px, 100% - 2 * var(--gutter));
-    margin: clamp(24px, 4vh, 52px) auto;
+    width: min(var(--sheet-width), 100% - 2 * var(--gutter));
+    /* Center against the viewport so a scrollbar on long lists doesn't move the sheet. */
+    margin-block: clamp(24px, 4vh, 52px);
+    margin-inline-start: max(var(--gutter), (100vw - var(--sheet-width)) / 2);
     padding: 8px var(--margin) 12px;
     background: var(--paper); border-radius: 2px;
     /* Stack toward the lower left, exposing the upper and right edges behind the front sheet. */
@@ -76,7 +78,7 @@ button:disabled { cursor: default; }
 .fields {
   position: sticky; top: 0; z-index: 4; background: var(--paper);
   margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin);
-  display: grid; grid-template-columns: repeat(10, var(--tile)); justify-content: space-between;
+  display: grid; grid-template-columns: repeat(8, var(--tile)); justify-content: space-between;
   padding-block: 12px 16px;
 }
 .fields a {
@@ -93,11 +95,9 @@ button:disabled { cursor: default; }
 .fields [data-field="research"] { --cell: 5; }
 .fields [data-field="awards"] { --cell: 6; }
 .fields [data-field="certifications"] { --cell: 7; }
-.fields [data-field="events"] { --cell: 8; }
-.fields [data-field="volunteering"] { --cell: 9; }
 .fields a::before {
   content: ""; width: var(--tile); height: var(--tile); border-radius: 32%;
-  background: white url("categories.svg?v=23") calc(var(--cell) * 100% / 9) center / 1000% 100% no-repeat;
+  background: white url("categories.svg?v=24") calc(var(--cell) * 100% / 7) center / 800% 100% no-repeat;
   box-shadow: inset 0 0 0 1px #0000000f, 0 2px 4px #00000012;
 }
 .fields a[aria-current] { color: var(--active); font-weight: 750; }
@@ -244,7 +244,7 @@ select:hover { border-color: #aaa; background: var(--soft); }
     --gutter: clamp(8px, 2.6vw, 16px); --margin: clamp(14px, 4vw, 24px);
     margin-block: calc(var(--gutter) * 1.5); padding-block: 0 6px;
   }
-  .fields { grid-template-columns: repeat(5, var(--tile)); padding-block: 8px 14px; row-gap: 12px; }
+  .fields { grid-template-columns: repeat(4, var(--tile)); padding-block: 8px 14px; row-gap: 12px; }
   .fields a { gap: 5px; line-height: 19px; }
   .search { height: 48px; margin-bottom: 10px; padding-right: 16px; }
   .search input { font-size: 16px; }
